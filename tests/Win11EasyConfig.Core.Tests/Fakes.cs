@@ -71,16 +71,30 @@ internal sealed class FakeRegistryService : IRegistryService
     public IReadOnlyList<string> GetSubKeyNames(string keyPath) => [];
 }
 
-/// <summary>Command runner that never executes anything; launches are recorded.</summary>
+/// <summary>Command runner that never executes anything; commands and launches are recorded.</summary>
 internal sealed class FakeCommandRunner : ICommandRunner
 {
     public List<string> Launched { get; } = [];
 
-    public Task<CommandResult> RunCmdAsync(string command, CancellationToken cancellationToken = default) =>
-        Task.FromResult(new CommandResult(0, string.Empty, string.Empty));
+    public List<string> CmdCommands { get; } = [];
 
-    public Task<CommandResult> RunPowerShellAsync(string command, CancellationToken cancellationToken = default) =>
-        Task.FromResult(new CommandResult(0, string.Empty, string.Empty));
+    public List<string> PowerShellCommands { get; } = [];
+
+    public Func<string, CancellationToken, Task<CommandResult>>? PowerShellHandler { get; set; }
+
+    public Task<CommandResult> RunCmdAsync(string command, CancellationToken cancellationToken = default)
+    {
+        CmdCommands.Add(command);
+        return Task.FromResult(new CommandResult(0, string.Empty, string.Empty));
+    }
+
+    public Task<CommandResult> RunPowerShellAsync(string command, CancellationToken cancellationToken = default)
+    {
+        PowerShellCommands.Add(command);
+        return PowerShellHandler is not null
+            ? PowerShellHandler(command, cancellationToken)
+            : Task.FromResult(new CommandResult(0, string.Empty, string.Empty));
+    }
 
     public void Launch(string fileName, string? arguments = null) =>
         Launched.Add(string.IsNullOrEmpty(arguments) ? fileName : $"{fileName} {arguments}");
@@ -108,9 +122,11 @@ internal static class TestCatalog
     /// Builds the real catalog on top of fakes. <see cref="WindowsInfoService"/> and
     /// <see cref="ShellService"/> are stateless readers, so the real ones are fine here.
     /// </summary>
-    public static TweakCatalog Create(FakeRegistryService? registry = null) =>
+    public static TweakCatalog Create(
+        FakeRegistryService? registry = null,
+        FakeCommandRunner? commandRunner = null) =>
         new(registry ?? new FakeRegistryService(),
-            new FakeCommandRunner(),
+            commandRunner ?? new FakeCommandRunner(),
             new FakeWindowsServiceManager(),
             new WindowsInfoService(),
             new ShellService());

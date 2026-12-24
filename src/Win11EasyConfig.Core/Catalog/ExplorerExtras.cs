@@ -15,9 +15,7 @@ internal static class ExplorerExtras
     private const string SearchKey = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search";
     private const string ClassicMenuKey = @"HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}";
 
-    public static IEnumerable<IChoiceSetting> CreateChoices(
-        IRegistryService registry,
-        ShellService shell)
+    public static IEnumerable<IChoiceSetting> CreateChoices(IRegistryService registry)
     {
         yield return new RegistryChoiceSetting(
             "explorer.launchTo", "打开资源管理器时打开", TweakCategory.Explorer, registry,
@@ -44,7 +42,6 @@ internal static class ExplorerExtras
                         registry.DeleteKeyTree(ClassicMenuKey);
                     }
 
-                    shell.RestartExplorer();
                     return Task.FromResult(TweakApplyResult.Ok());
                 }
                 catch (Exception ex)
@@ -82,8 +79,7 @@ internal static class ExplorerExtras
                 new ChoiceOption("任务栏已满时合并", 1),
                 new ChoiceOption("从不合并", 2)
             ],
-            fallbackIndex: 0,
-            afterApply: () => { shell.RestartExplorer(); return Task.CompletedTask; })
+            fallbackIndex: 0)
         {
             Effect = EffectScope.RestartExplorer
         };

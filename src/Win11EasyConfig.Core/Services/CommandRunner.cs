@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text;
 using Win11EasyConfig.Core.Abstractions;
 
@@ -10,11 +11,30 @@ namespace Win11EasyConfig.Core.Services;
 /// </summary>
 public sealed class CommandRunner : ICommandRunner
 {
-    public Task<CommandResult> RunCmdAsync(string command, CancellationToken cancellationToken = default) =>
-        RunAsync("cmd.exe", $"/d /c {command}", cancellationToken);
+    private static readonly Encoding Utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+    private static readonly Encoding CmdEncoding = ResolveOemEncoding();
 
-    public Task<CommandResult> RunPowerShellAsync(string command, CancellationToken cancellationToken = default) =>
-        RunAsync("powershell.exe", $"-NoLogo -NoProfile -NonInteractive -Command \"{command}\"", cancellationToken);
+    [DllImport("kernel32.dll")]
+    private static extern uint GetOEMCP();
+
+    public Task<CommandResult> RunCmdAsync(string command, CancellationToken cancellationToken = default) =>
+        RunAsync("cmd.exe", $"/d /c {command}", CmdEncoding, cancellationToken);
+
+    public Task<CommandResult> RunPowerShellAsync(string command, CancellationToken cancellationToken = default)
+    {
+        // Force UTF-8 output and pass the script via -EncodedCommand so quotes and non-ASCII
+        // characters never get mangled by the command-line parser or the system OEM code page.
+        var wrapped =
+            "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); " +
+            "$OutputEncoding = [System.Text.UTF8Encoding]::new($false); " +
+            command;
+        var encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(wrapped));
+        return RunAsync(
+            "powershell.exe",
+            $"-NoLogo -NoProfile -NonInteractive -EncodedCommand {encoded}",
+            Utf8NoBom,
+            cancellationToken);
+    }
 
     public void Launch(string fileName, string? arguments = null)
     {
@@ -28,7 +48,29 @@ public sealed class CommandRunner : ICommandRunner
         Process.Start(startInfo);
     }
 
-    private static async Task<CommandResult> RunAsync(string fileName, string arguments, CancellationToken cancellationToken)
+    private static Encoding ResolveOemEncoding()
+    {
+        try
+        {
+            var oemCodePage = (int)GetOEMCP();
+            if (oemCodePage > 0)
+            {
+                return CodePagesEncodingProvider.Instance.GetEncoding(oemCodePage) ?? Utf8NoBom;
+            }
+        }
+        catch
+        {
+            // Fall back to UTF-8 if code page resolution fails on an unusual host.
+        }
+
+        return Utf8NoBom;
+    }
+
+    private static async Task<CommandResult> RunAsync(
+        string fileName,
+        string arguments,
+        Encoding outputEncoding,
+        CancellationToken cancellationToken)
     {
         var startInfo = new ProcessStartInfo
         {
@@ -38,8 +80,8 @@ public sealed class CommandRunner : ICommandRunner
             CreateNoWindow = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            StandardOutputEncoding = Encoding.UTF8,
-            StandardErrorEncoding = Encoding.UTF8
+            StandardOutputEncoding = outputEncoding,
+            StandardErrorEncoding = outputEncoding
         };
 
         using var process = new Process { StartInfo = startInfo, EnableRaisingEvents = true };

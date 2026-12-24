@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Settings;
 
 namespace Win11EasyConfig.App.ViewModels.Settings;
@@ -8,17 +9,25 @@ namespace Win11EasyConfig.App.ViewModels.Settings;
 public sealed partial class NumericSettingViewModel : SettingItemViewModel
 {
     private readonly INumericSetting _numeric;
+    private readonly Action<string, EffectScope>? _onApplied;
 
     [ObservableProperty]
     public partial double Value { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowSuccessStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowErrorStatus))]
     public partial string? StatusMessage { get; set; }
 
-    public NumericSettingViewModel(INumericSetting numeric)
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowSuccessStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowErrorStatus))]
+    public partial bool IsError { get; set; }
+
+    public NumericSettingViewModel(INumericSetting numeric, Action<string, EffectScope>? onApplied = null)
     {
         _numeric = numeric;
+        _onApplied = onApplied;
     }
 
     public override string Id => _numeric.Id;
@@ -35,7 +44,19 @@ public sealed partial class NumericSettingViewModel : SettingItemViewModel
 
     public int Maximum => _numeric.Maximum;
 
-    public bool HasStatus => !string.IsNullOrEmpty(StatusMessage);
+    public string EffectLabel => _numeric.Effect switch
+    {
+        EffectScope.RestartExplorer => "需重启资源管理器",
+        EffectScope.SignOut => "需注销后生效",
+        EffectScope.Reboot => "需重启电脑",
+        _ => "立即生效"
+    };
+
+    public bool ShowEffectBadge => _numeric.Effect != EffectScope.Immediate;
+
+    public bool ShowSuccessStatus => !IsError && !string.IsNullOrEmpty(StatusMessage);
+
+    public bool ShowErrorStatus => IsError && !string.IsNullOrEmpty(StatusMessage);
 
     public override async Task RefreshAsync(CancellationToken cancellationToken = default)
     {
@@ -59,15 +80,24 @@ public sealed partial class NumericSettingViewModel : SettingItemViewModel
     {
         IsBusy = true;
         StatusMessage = null;
+        IsError = false;
 
         try
         {
-            var result = await _numeric.ApplyAsync((int)Math.Round(Value)).ConfigureAwait(true);
-            StatusMessage = result.Success ? "已应用" : result.Message;
+            var clamped = Math.Clamp((int)Math.Round(Value), Minimum, Maximum);
+            var result = await _numeric.ApplyAsync(clamped).ConfigureAwait(true);
+            IsError = !result.Success;
+            StatusMessage = result.Success ? (result.Message ?? "已应用") : result.Message;
             Value = await _numeric.GetValueAsync().ConfigureAwait(true);
+
+            if (result.Success)
+            {
+                _onApplied?.Invoke(Id, _numeric.Effect);
+            }
         }
         catch (Exception ex)
         {
+            IsError = true;
             StatusMessage = ex.Message;
         }
         finally

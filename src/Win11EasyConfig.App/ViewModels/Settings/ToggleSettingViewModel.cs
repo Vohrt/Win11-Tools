@@ -13,6 +13,7 @@ namespace Win11EasyConfig.App.ViewModels.Settings;
 public sealed partial class ToggleSettingViewModel : SettingItemViewModel
 {
     private readonly ITweak _tweak;
+    private readonly Action<string, EffectScope>? _onApplied;
     private bool _suppressApply;
 
     /// <summary>Raised after a refresh or apply changes the observed on/off state.</summary>
@@ -28,9 +29,10 @@ public sealed partial class ToggleSettingViewModel : SettingItemViewModel
     [NotifyPropertyChangedFor(nameof(HasError))]
     public partial string? ErrorMessage { get; set; }
 
-    public ToggleSettingViewModel(ITweak tweak)
+    public ToggleSettingViewModel(ITweak tweak, Action<string, EffectScope>? onApplied = null)
     {
         _tweak = tweak;
+        _onApplied = onApplied;
     }
 
     public override string Id => _tweak.Id;
@@ -106,6 +108,7 @@ public sealed partial class ToggleSettingViewModel : SettingItemViewModel
     {
         IsBusy = true;
         ErrorMessage = null;
+        var previousState = CurrentState;
 
         try
         {
@@ -118,6 +121,11 @@ public sealed partial class ToggleSettingViewModel : SettingItemViewModel
             // Re-read so the UI always reflects reality, even when the write was silently blocked.
             var state = await _tweak.GetStateAsync().ConfigureAwait(true);
             SetStateWithoutApplying(state);
+
+            if (result.Success && state != previousState && state != TweakState.Unknown)
+            {
+                _onApplied?.Invoke(Id, _tweak.Effect);
+            }
         }
         catch (Exception ex)
         {

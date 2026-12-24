@@ -8,22 +8,38 @@ namespace Win11EasyConfig.App.ViewModels.Settings;
 public sealed partial class ActionCommandViewModel : ObservableObject
 {
     private readonly IActionCommand _command;
+    private readonly Action<string>? _onExecuted;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanExecute))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowSuccessStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowErrorStatus))]
     public partial string? StatusMessage { get; set; }
 
-    public ActionCommandViewModel(IActionCommand command)
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowSuccessStatus))]
+    [NotifyPropertyChangedFor(nameof(ShowErrorStatus))]
+    public partial bool IsError { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsHighlighted { get; set; }
+
+    public ActionCommandViewModel(IActionCommand command, Action<string>? onExecuted = null)
     {
         _command = command;
+        _onExecuted = onExecuted;
     }
 
     public string Id => _command.Id;
 
     public string Title => _command.Title;
+
+    public string? Description => _command.Description;
+
+    public bool HasDescription => !string.IsNullOrWhiteSpace(_command.Description);
 
     public string? ConfirmationMessage => _command.ConfirmationMessage;
 
@@ -31,20 +47,37 @@ public sealed partial class ActionCommandViewModel : ObservableObject
 
     public bool IsDestructive => _command.IsDestructive;
 
-    public bool HasStatus => !string.IsNullOrEmpty(StatusMessage);
+    public bool CanExecute => !IsBusy;
+
+    public bool ShowSuccessStatus => !IsError && !string.IsNullOrEmpty(StatusMessage);
+
+    public bool ShowErrorStatus => IsError && !string.IsNullOrEmpty(StatusMessage);
 
     public async Task ExecuteAsync()
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         IsBusy = true;
         StatusMessage = null;
+        IsError = false;
 
         try
         {
             var result = await _command.ExecuteAsync().ConfigureAwait(true);
+            IsError = !result.Success;
             StatusMessage = result.Success ? result.Message ?? "完成" : result.Message;
+
+            if (result.Success)
+            {
+                _onExecuted?.Invoke(Id);
+            }
         }
         catch (Exception ex)
         {
+            IsError = true;
             StatusMessage = ex.Message;
         }
         finally

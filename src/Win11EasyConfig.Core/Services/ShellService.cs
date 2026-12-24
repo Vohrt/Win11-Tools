@@ -59,4 +59,21 @@ public sealed class ShellService
             }
         }
     }
+
+    /// <summary>Signs out the current Windows user session.</summary>
+    public void SignOut() => StartHidden("shutdown.exe", "/l");
+
+    /// <summary>Restarts Windows immediately.</summary>
+    public void RestartComputer() => StartHidden("shutdown.exe", "/r /t 0");
+
+    private static void StartHidden(string fileName, string arguments)
+    {
+        using var process = Process.Start(new ProcessStartInfo
+        {
+            FileName = fileName,
+            Arguments = arguments,
+            UseShellExecute = false,
+            CreateNoWindow = true
+        });
+    }
 }

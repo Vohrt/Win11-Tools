@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.ViewModels.Settings;
 using Win11EasyConfig.Core.Catalog;
 using Win11EasyConfig.Core.Models;
@@ -17,6 +18,7 @@ namespace Win11EasyConfig.App.ViewModels;
 public sealed partial class CategoryPageViewModel : ObservableObject
 {
     private readonly TweakCatalog _catalog;
+    private readonly PendingEffectsService _pendingEffects;
     private readonly Dictionary<string, ToggleSettingViewModel> _togglesById =
         new(StringComparer.OrdinalIgnoreCase);
 
@@ -29,9 +31,10 @@ public sealed partial class CategoryPageViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsLoading { get; set; }
 
-    public CategoryPageViewModel(TweakCatalog catalog)
+    public CategoryPageViewModel(TweakCatalog catalog, PendingEffectsService pendingEffects)
     {
         _catalog = catalog;
+        _pendingEffects = pendingEffects;
     }
 
     public ObservableCollection<ToggleSettingViewModel> Toggles { get; } = [];
@@ -50,7 +53,7 @@ public sealed partial class CategoryPageViewModel : ObservableObject
 
     public bool HasActionGroups => ActionGroups.Count > 0;
 
-    public async Task InitializeAsync(TweakCategory category, string header, string? subtitle = null)
+    public void Populate(TweakCategory category, string header, string? subtitle = null, string? highlightSettingId = null)
     {
         Header = header;
         Subtitle = subtitle;
@@ -63,7 +66,10 @@ public sealed partial class CategoryPageViewModel : ObservableObject
 
         foreach (var tweak in _catalog.TweaksIn(category))
         {
-            var vm = new ToggleSettingViewModel(tweak);
+            var vm = new ToggleSettingViewModel(tweak, _pendingEffects.Record)
+            {
+                IsHighlighted = IsMatch(tweak.Id, highlightSettingId)
+            };
             vm.StateChanged += RecomputeEnablement;
             Toggles.Add(vm);
             _togglesById[vm.Id] = vm;
@@ -71,28 +77,82 @@ public sealed partial class CategoryPageViewModel : ObservableObject
 
         foreach (var choice in _catalog.ChoicesIn(category))
         {
-            Choices.Add(new ChoiceSettingViewModel(choice));
+            Choices.Add(new ChoiceSettingViewModel(choice, _pendingEffects.Record)
+            {
+                IsHighlighted = IsMatch(choice.Id, highlightSettingId)
+            });
         }
 
         foreach (var numeric in _catalog.NumericsIn(category))
         {
-            Numerics.Add(new NumericSettingViewModel(numeric));
+            Numerics.Add(new NumericSettingViewModel(numeric, _pendingEffects.Record)
+            {
+                IsHighlighted = IsMatch(numeric.Id, highlightSettingId)
+            });
         }
 
         foreach (var group in _catalog.ActionsIn(category).GroupBy(a => a.GroupName))
         {
             ActionGroups.Add(new ActionGroupViewModel(
                 group.Key,
-                group.Select(a => new ActionCommandViewModel(a))));
+                group.Select(a => new ActionCommandViewModel(a, OnActionExecuted)
+                {
+                    IsHighlighted = IsMatch(a.Id, highlightSettingId)
+                })));
         }
 
         OnPropertyChanged(nameof(HasToggles));
         OnPropertyChanged(nameof(HasChoices));
         OnPropertyChanged(nameof(HasNumerics));
         OnPropertyChanged(nameof(HasActionGroups));
+    }
 
+    public async Task InitializeAsync(
+        TweakCategory category,
+        string header,
+        string? subtitle = null,
+        string? highlightSettingId = null)
+    {
+        Populate(category, header, subtitle, highlightSettingId);
         await RefreshAsync().ConfigureAwait(true);
     }
+
+    public void Highlight(string? settingId)
+    {
+        foreach (var item in Toggles)
+        {
+            item.IsHighlighted = IsMatch(item.Id, settingId);
+        }
+
+        foreach (var item in Choices)
+        {
+            item.IsHighlighted = IsMatch(item.Id, settingId);
+        }
+
+        foreach (var item in Numerics)
+        {
+            item.IsHighlighted = IsMatch(item.Id, settingId);
+        }
+
+        foreach (var group in ActionGroups)
+        {
+            foreach (var action in group.Commands)
+            {
+                action.IsHighlighted = IsMatch(action.Id, settingId);
+            }
+        }
+    }
+
+    private void OnActionExecuted(string actionId)
+    {
+        if (string.Equals(actionId, "action.restartExplorer", StringComparison.OrdinalIgnoreCase))
+        {
+            _pendingEffects.ClearExplorerPending();
+        }
+    }
+
+    private static bool IsMatch(string id, string? target) =>
+        !string.IsNullOrEmpty(target) && string.Equals(id, target, StringComparison.OrdinalIgnoreCase);
 
     [RelayCommand]
     public async Task RefreshAsync()

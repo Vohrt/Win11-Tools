@@ -19,6 +19,9 @@ public abstract partial class SettingItemViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsBusy { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsHighlighted { get; set; }
+
     public bool ShowDisabledReason => !IsAvailable && !string.IsNullOrEmpty(DisabledReason);
 
     public abstract string Id { get; }

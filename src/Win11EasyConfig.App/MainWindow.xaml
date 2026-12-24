@@ -3,10 +3,15 @@
     x:Class="Win11EasyConfig.App.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Win11EasyConfig.App"
     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     mc:Ignorable="d"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
 
     <Grid x:Name="RootGrid" RowDefinitions="Auto,*">
 
@@ -28,6 +33,31 @@
             PaneDisplayMode="Left"
             OpenPaneLength="248"
             SelectionChanged="NavView_SelectionChanged">
+
+            <muxc:NavigationView.AutoSuggestBox>
+                <AutoSuggestBox
+                    x:Name="GlobalSearchBox"
+                    PlaceholderText="搜索设置或应用…"
+                    QueryIcon="Find"
+                    TextChanged="GlobalSearchBox_TextChanged"
+                    SuggestionChosen="GlobalSearchBox_SuggestionChosen"
+                    QuerySubmitted="GlobalSearchBox_QuerySubmitted">
+                    <AutoSuggestBox.ItemTemplate>
+                        <DataTemplate x:DataType="local:SearchEntry">
+                            <StackPanel Padding="0,4" Spacing="1">
+                                <TextBlock
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    Text="{x:Bind Title}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="{x:Bind PageLabel}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </AutoSuggestBox.ItemTemplate>
+                </AutoSuggestBox>
+            </muxc:NavigationView.AutoSuggestBox>
 
             <muxc:NavigationView.MenuItems>
                 <muxc:NavigationViewItem Content="系统设置" Tag="System">
@@ -95,7 +125,36 @@
                 </muxc:NavigationViewItem>
             </muxc:NavigationView.MenuItems>
 
-            <Frame x:Name="ContentFrame" />
+            <Grid RowDefinitions="Auto,*">
+                <muxc:InfoBar
+                    Grid.Row="0"
+                    Margin="28,8,28,0"
+                    Title="存在待生效的更改"
+                    Severity="Warning"
+                    IsClosable="True"
+                    IsOpen="{x:Bind PendingEffects.IsBarOpen, Mode=OneWay}"
+                    Message="{x:Bind PendingEffects.SummaryMessage, Mode=OneWay}"
+                    Closed="PendingBar_Closed">
+                    <muxc:InfoBar.Content>
+                        <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
+                            <Button
+                                Click="OnRestartExplorerClick"
+                                Content="重启文件资源管理器"
+                                Visibility="{x:Bind PendingEffects.ShowRestartExplorerAction, Mode=OneWay}" />
+                            <Button
+                                Click="OnSignOutClick"
+                                Content="注销重新登录"
+                                Visibility="{x:Bind PendingEffects.ShowSignOutAction, Mode=OneWay}" />
+                            <Button
+                                Click="OnRebootClick"
+                                Content="立即重启电脑"
+                                Visibility="{x:Bind PendingEffects.ShowRebootAction, Mode=OneWay}" />
+                        </StackPanel>
+                    </muxc:InfoBar.Content>
+                </muxc:InfoBar>
+
+                <Frame x:Name="ContentFrame" Grid.Row="1" />
+            </Grid>
         </muxc:NavigationView>
     </Grid>
 </Window>

@@ -65,6 +65,8 @@ public interface INumericSetting
 
     TweakCategory Category { get; }
 
+    EffectScope Effect { get; }
+
     int Minimum { get; }
 
     int Maximum { get; }
@@ -92,6 +94,8 @@ public sealed class NumericSetting(
     public string? Description { get; init; }
 
     public TweakCategory Category { get; } = category;
+
+    public EffectScope Effect { get; init; } = EffectScope.Immediate;
 
     public int Minimum { get; } = minimum;
 

@@ -9,6 +9,25 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
 
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="ProvisionedBadgeBackgroundBrush" Color="#F3EAFB" />
+                    <SolidColorBrush x:Key="ProvisionedBadgeForegroundBrush" Color="#7A34C9" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="ProvisionedBadgeBackgroundBrush" Color="#332152" />
+                    <SolidColorBrush x:Key="ProvisionedBadgeForegroundBrush" Color="#D5B3FF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="ProvisionedBadgeBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ProvisionedBadgeForegroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
     <Grid Margin="28,12,28,0" RowDefinitions="Auto,Auto,Auto,Auto,*">
 
         <!-- Header -->
@@ -24,7 +43,7 @@
             <Button Grid.Column="1" VerticalAlignment="Top" Command="{x:Bind ViewModel.RefreshCommand}" Content="刷新状态" />
         </Grid>
 
-        <!-- Scope + options -->
+        <!-- Scope + options + search & status filter -->
         <Border
             Grid.Row="1"
             Padding="16,12"
@@ -48,6 +67,29 @@
                     <CheckBox Content="卸载时同时移除预配置" IsChecked="{x:Bind ViewModel.AlsoRemoveProvisioned, Mode=TwoWay}" />
                     <CheckBox Content="卸载前询问" IsChecked="{x:Bind ViewModel.AskBeforeUninstall, Mode=TwoWay}" />
                 </StackPanel>
+
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                    <TextBox
+                        Grid.Column="0"
+                        PlaceholderText="搜索应用名称、说明或包名…"
+                        Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <muxc:RadioButtons
+                        x:Name="StatusFilterSelector"
+                        Grid.Column="1"
+                        MaxColumns="3"
+                        SelectedIndex="0"
+                        SelectionChanged="OnStatusFilterSelectionChanged">
+                        <RadioButton Content="全部" MinWidth="56" />
+                        <RadioButton Content="{x:Bind ViewModel.PresentFilterLabel, Mode=OneWay}" MinWidth="72" />
+                        <RadioButton Content="{x:Bind ViewModel.AbsentFilterLabel, Mode=OneWay}" MinWidth="72" />
+                    </muxc:RadioButtons>
+                    <TextBlock
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind ViewModel.FilterSummary, Mode=OneWay}" />
+                </Grid>
             </StackPanel>
         </Border>
 
@@ -62,109 +104,119 @@
         <muxc:ProgressBar Grid.Row="3" Margin="0,0,0,8" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
 
         <!-- App grid: wide horizontal cards, wrapping into responsive columns -->
-        <ScrollViewer Grid.Row="4" Padding="0,0,12,24" VerticalScrollBarVisibility="Auto">
-            <muxc:ItemsRepeater ItemsSource="{x:Bind ViewModel.Apps}">
-                <muxc:ItemsRepeater.Layout>
-                    <muxc:UniformGridLayout
-                        ItemsStretch="Fill"
-                        MinColumnSpacing="12"
-                        MinItemHeight="112"
-                        MinItemWidth="348"
-                        MinRowSpacing="12" />
-                </muxc:ItemsRepeater.Layout>
-                <muxc:ItemsRepeater.ItemTemplate>
-                    <DataTemplate x:DataType="vm:StoreAppItemViewModel">
-                        <Border
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8">
-                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="12,10">
+        <Grid Grid.Row="4">
+            <ScrollViewer Padding="0,0,12,24" VerticalScrollBarVisibility="Auto">
+                <muxc:ItemsRepeater ItemsSource="{x:Bind ViewModel.Apps}">
+                    <muxc:ItemsRepeater.Layout>
+                        <muxc:UniformGridLayout
+                            ItemsStretch="Fill"
+                            MinColumnSpacing="12"
+                            MinItemHeight="112"
+                            MinItemWidth="348"
+                            MinRowSpacing="12" />
+                    </muxc:ItemsRepeater.Layout>
+                    <muxc:ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:StoreAppItemViewModel">
+                            <Border
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="12,10">
 
-                                <!-- Round avatar with the app's first character -->
-                                <Border
-                                    Grid.Column="0"
-                                    Width="46"
-                                    Height="46"
-                                    Background="{x:Bind AvatarBrush}"
-                                    CornerRadius="23"
-                                    VerticalAlignment="Top">
-                                    <TextBlock
-                                        FontSize="17"
-                                        FontWeight="SemiBold"
-                                        Foreground="White"
-                                        HorizontalAlignment="Center"
-                                        Text="{x:Bind AvatarText}"
-                                        VerticalAlignment="Center" />
-                                </Border>
+                                    <!-- Round avatar with the app's first character -->
+                                    <Border
+                                        Grid.Column="0"
+                                        Width="46"
+                                        Height="46"
+                                        Background="{x:Bind AvatarBrush}"
+                                        CornerRadius="23"
+                                        VerticalAlignment="Top">
+                                        <TextBlock
+                                            FontSize="17"
+                                            FontWeight="SemiBold"
+                                            Foreground="White"
+                                            HorizontalAlignment="Center"
+                                            Text="{x:Bind AvatarText}"
+                                            VerticalAlignment="Center" />
+                                    </Border>
 
-                                <!-- Name + state pill, one-line description, actions -->
-                                <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
-                                    <StackPanel Orientation="Horizontal" Spacing="8" ToolTipService.ToolTip="{x:Bind Name}">
+                                    <!-- Name + state pill, one-line description, actions -->
+                                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" ToolTipService.ToolTip="{x:Bind Name}">
+                                            <TextBlock
+                                                MaxLines="1"
+                                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                Text="{x:Bind Name}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <Grid MinWidth="56" VerticalAlignment="Center">
+                                                <Border Padding="8,2" CornerRadius="10" HorizontalAlignment="Center"
+                                                        Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}"
+                                                        Visibility="{x:Bind ShowGreen, Mode=OneWay}">
+                                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorSuccessBrush}" Text="{x:Bind StatusText, Mode=OneWay}" />
+                                                </Border>
+                                                <Border Padding="8,2" CornerRadius="10" HorizontalAlignment="Center"
+                                                        Background="{ThemeResource ProvisionedBadgeBackgroundBrush}"
+                                                        Visibility="{x:Bind ShowPurple, Mode=OneWay}">
+                                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource ProvisionedBadgeForegroundBrush}" Text="{x:Bind StatusText, Mode=OneWay}" />
+                                                </Border>
+                                                <Border Padding="8,2" CornerRadius="10" HorizontalAlignment="Center"
+                                                        Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                                                        Visibility="{x:Bind ShowNeutral, Mode=OneWay}">
+                                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind StatusText, Mode=OneWay}" />
+                                                </Border>
+                                            </Grid>
+                                        </StackPanel>
+
                                         <TextBlock
                                             MaxLines="1"
-                                            Style="{StaticResource BodyStrongTextBlockStyle}"
-                                            Text="{x:Bind Name}"
-                                            TextTrimming="CharacterEllipsis" />
-                                        <Grid MinWidth="56" VerticalAlignment="Center">
-                                            <Border Padding="8,2" CornerRadius="10" HorizontalAlignment="Center"
-                                                    Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}"
-                                                    Visibility="{x:Bind ShowGreen, Mode=OneWay}">
-                                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorSuccessBrush}" Text="{x:Bind StatusText, Mode=OneWay}" />
-                                            </Border>
-                                            <Border Padding="8,2" CornerRadius="10" HorizontalAlignment="Center"
-                                                    Background="#F3EAFB"
-                                                    Visibility="{x:Bind ShowPurple, Mode=OneWay}">
-                                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="#7A34C9" Text="{x:Bind StatusText, Mode=OneWay}" />
-                                            </Border>
-                                            <Border Padding="8,2" CornerRadius="10" HorizontalAlignment="Center"
-                                                    Background="{ThemeResource ControlFillColorSecondaryBrush}"
-                                                    Visibility="{x:Bind ShowNeutral, Mode=OneWay}">
-                                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind StatusText, Mode=OneWay}" />
-                                            </Border>
-                                        </Grid>
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Text="{x:Bind Description}"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTipService.ToolTip="{x:Bind Description}"
+                                            Visibility="{x:Bind HasDescription}" />
+
+                                        <StackPanel Margin="0,2,0,0" Orientation="Horizontal" Spacing="6">
+                                            <Button
+                                                MinHeight="28"
+                                                Padding="12,2"
+                                                FontSize="12"
+                                                Command="{x:Bind InstallCommand}"
+                                                Content="安装"
+                                                IsEnabled="{x:Bind InstallEnabled, Mode=OneWay}"
+                                                Visibility="{x:Bind ShowInstall, Mode=OneWay}" />
+                                            <Button
+                                                MinHeight="28"
+                                                Padding="12,2"
+                                                FontSize="12"
+                                                Click="OnUninstallClick"
+                                                Content="{x:Bind UninstallLabel, Mode=OneWay}"
+                                                IsEnabled="{x:Bind UninstallEnabled, Mode=OneWay}" />
+                                        </StackPanel>
                                     </StackPanel>
 
-                                    <TextBlock
-                                        MaxLines="1"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        Text="{x:Bind Description}"
-                                        TextTrimming="CharacterEllipsis"
-                                        ToolTipService.ToolTip="{x:Bind Description}"
-                                        Visibility="{x:Bind HasDescription}" />
+                                    <muxc:ProgressRing
+                                        Grid.Column="2"
+                                        Width="18"
+                                        Height="18"
+                                        IsActive="{x:Bind IsBusy, Mode=OneWay}"
+                                        Visibility="{x:Bind IsBusy, Mode=OneWay}"
+                                        VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </muxc:ItemsRepeater.ItemTemplate>
+                </muxc:ItemsRepeater>
+            </ScrollViewer>
 
-                                    <StackPanel Margin="0,2,0,0" Orientation="Horizontal" Spacing="6">
-                                        <Button
-                                            MinHeight="28"
-                                            Padding="12,2"
-                                            FontSize="12"
-                                            Command="{x:Bind InstallCommand}"
-                                            Content="安装"
-                                            IsEnabled="{x:Bind InstallEnabled, Mode=OneWay}"
-                                            Visibility="{x:Bind ShowInstall, Mode=OneWay}" />
-                                        <Button
-                                            MinHeight="28"
-                                            Padding="12,2"
-                                            FontSize="12"
-                                            Click="OnUninstallClick"
-                                            Content="{x:Bind UninstallLabel, Mode=OneWay}"
-                                            IsEnabled="{x:Bind UninstallEnabled, Mode=OneWay}" />
-                                    </StackPanel>
-                                </StackPanel>
-
-                                <muxc:ProgressRing
-                                    Grid.Column="2"
-                                    Width="18"
-                                    Height="18"
-                                    IsActive="{x:Bind IsBusy, Mode=OneWay}"
-                                    Visibility="{x:Bind IsBusy, Mode=OneWay}"
-                                    VerticalAlignment="Center" />
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </muxc:ItemsRepeater.ItemTemplate>
-            </muxc:ItemsRepeater>
-        </ScrollViewer>
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource BodyTextBlockStyle}"
+                Text="没有匹配当前筛选条件的应用。"
+                Visibility="{x:Bind ViewModel.IsEmptyResult, Mode=OneWay}" />
+        </Grid>
     </Grid>
 </Page>

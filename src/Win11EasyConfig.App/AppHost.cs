@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.ViewModels;
 using Win11EasyConfig.Core.Abstractions;
 using Win11EasyConfig.Core.Catalog;
@@ -29,6 +30,9 @@ public static class AppHost
         services.AddSingleton<WindowsInfoService>();
         services.AddSingleton<ShellService>();
         services.AddSingleton<TweakCatalog>();
+
+        // App services (session-only, no persistence)
+        services.AddSingleton<PendingEffectsService>();
 
         // Feature services
         services.AddSingleton<EdgeService>();

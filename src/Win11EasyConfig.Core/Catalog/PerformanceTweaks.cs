@@ -28,7 +28,8 @@ internal static class PerformanceTweaks
     public static IEnumerable<ITweak> Create(
         TweakFactory factory,
         ICommandRunner runner,
-        IWindowsServiceManager services)
+        IWindowsServiceManager services,
+        MemoryAgentSnapshotReader mmAgentReader)
     {
         yield return new HibernationTweak(runner)
         {
@@ -50,20 +51,20 @@ internal static class PerformanceTweaks
         };
 
         yield return MemoryAgentTweak.Create(
-            runner, "performance.memoryCompression", "内存压缩", "MemoryCompression", "mc",
+            runner, mmAgentReader, "performance.memoryCompression", "内存压缩", "MemoryCompression", "mc",
             "压缩内存页以减少物理内存占用，代价是少量 CPU 开销。");
 
         yield return MemoryAgentTweak.Create(
-            runner, "performance.appPrelaunch", "应用预启动", "ApplicationPreLaunch", "ApplicationPreLaunch",
+            runner, mmAgentReader, "performance.appPrelaunch", "应用预启动", "ApplicationPreLaunch", "ApplicationPreLaunch",
             "提前在后台预启动应用以加快打开速度。");
 
         yield return MemoryAgentTweak.Create(
-            runner, "performance.appPrefetch", "应用启动预取（只读）", "ApplicationLaunchPrefetching", null,
-            "系统的应用启动预取状态。原程序中此项仅供查看，不可更改。",
+            runner, mmAgentReader, "performance.appPrefetch", "应用启动预取（只读）", "ApplicationLaunchPrefetching", null,
+            "系统的应用启动预取状态。此项仅供查看，不可更改。",
             isReadOnly: true);
 
         yield return MemoryAgentTweak.Create(
-            runner, "performance.pageCombining", "内存页面合并", "PageCombining", "PageCombining",
+            runner, mmAgentReader, "performance.pageCombining", "内存页面合并", "PageCombining", "PageCombining",
             "合并内容相同的内存页以节省内存。");
 
         yield return factory.Value(
@@ -80,48 +81,42 @@ internal static class PerformanceTweaks
             description: "允许通过远程桌面（RDP）连接到本机。");
 
         yield return factory.Custom(
-            "performance.disableUcpd", "禁止微软 UCPD 驱动", TweakCategory.Performance,
-            reg => reg.GetInt(UcpdServiceKey, "Start") == 4 ? TweakState.On : TweakState.Off,
-            [RegistryWrite.Int(UcpdServiceKey, "Start", 4)],
+            "performance.disableUcpd", "微软 UCPD 保护驱动", TweakCategory.Performance,
+            reg => reg.GetInt(UcpdServiceKey, "Start") == 4 ? TweakState.Off : TweakState.On,
             [RegistryWrite.Int(UcpdServiceKey, "Start", 2)],
-            description: "UCPD 驱动会拦截对部分注册表项的修改。若某些设置总是失败，可禁用它并重启电脑后再试。",
+            [RegistryWrite.Int(UcpdServiceKey, "Start", 4)],
+            description: "UCPD 驱动会拦截对部分注册表项的修改。若某些设置总是失败，可关闭它并重启电脑后再试。",
             effect: EffectScope.Reboot);
     }
 
-    public static IEnumerable<INumericSetting> CreateNumeric(ICommandRunner runner, IRegistryService registry)
+    public static IEnumerable<INumericSetting> CreateNumeric(
+        ICommandRunner runner,
+        IRegistryService registry,
+        MemoryAgentSnapshotReader mmAgentReader)
     {
         yield return new NumericSetting(
             "performance.maxPrefetchFiles", "最大预取文件数", TweakCategory.Performance,
             minimum: 1, maximum: 8192,
             read: async () =>
             {
-                var result = await runner.RunPowerShellAsync("Get-MMAgent").ConfigureAwait(false);
-                foreach (var line in result.Output.Split('\n'))
-                {
-                    var trimmed = line.Trim();
-                    if (!trimmed.StartsWith("MaxOperationAPIFiles", StringComparison.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
-
-                    var separator = trimmed.IndexOf(':');
-                    if (separator >= 0 && int.TryParse(trimmed[(separator + 1)..].Trim(), out var parsed))
-                    {
-                        return parsed;
-                    }
-                }
-
-                return 512;
+                var snapshot = await mmAgentReader.GetSnapshotAsync().ConfigureAwait(false);
+                return snapshot.TryGetValue("MaxOperationAPIFiles", out var raw)
+                       && int.TryParse(raw, out var parsed)
+                    ? parsed
+                    : 512;
             },
             write: async value =>
             {
+                mmAgentReader.Invalidate();
                 var result = await runner.RunPowerShellAsync($"Set-MMAgent -MaxOperationAPIFiles {value}").ConfigureAwait(false);
+                mmAgentReader.Invalidate();
                 return string.IsNullOrWhiteSpace(result.StandardError)
                     ? TweakApplyResult.Ok()
                     : TweakApplyResult.Fail(result.StandardError.Trim());
             })
         {
             Description = "Operation Recorder 可记录的最大预取文件数量。",
+            Effect = EffectScope.Reboot,
             RequiresOn = [SysMainId]
         };
 
@@ -149,7 +144,8 @@ internal static class PerformanceTweaks
                 }
             })
         {
-            Description = "更改远程桌面监听端口，并同步创建对应的防火墙规则。重启后生效。"
+            Description = "更改远程桌面监听端口，并同步创建对应的防火墙规则。重启后生效。",
+            Effect = EffectScope.Reboot
         };
     }
 
@@ -226,13 +222,122 @@ internal sealed class HibernationTweak(ICommandRunner runner)
 }
 
 /// <summary>
-/// Windows memory agent (MMAgent) features, all probed through a single <c>Get-MMAgent</c> call
-/// and all gated on the SysMain service running.
+/// Coalesces concurrent <c>Get-MMAgent</c> probes into a single PowerShell invocation so
+/// refreshing the Performance page does not spawn five separate PowerShell processes.
+/// </summary>
+internal sealed class MemoryAgentSnapshotReader(ICommandRunner runner)
+{
+    private const long CacheWindowMs = 300;
+
+    private readonly Lock _gate = new();
+    private Task<IReadOnlyDictionary<string, string>>? _inFlight;
+    private IReadOnlyDictionary<string, string>? _cachedValues;
+    private long _cachedAtTick;
+
+    public Task<IReadOnlyDictionary<string, string>> GetSnapshotAsync(CancellationToken cancellationToken = default)
+    {
+        Task<IReadOnlyDictionary<string, string>> task;
+
+        lock (_gate)
+        {
+            if (_cachedValues is not null && Environment.TickCount64 - _cachedAtTick <= CacheWindowMs)
+            {
+                return Task.FromResult(_cachedValues);
+            }
+
+            if (_inFlight is not null)
+            {
+                task = _inFlight;
+            }
+            else
+            {
+                Task<IReadOnlyDictionary<string, string>>? created = null;
+                created = FetchAsync(() => created!);
+                _inFlight = created;
+                task = created;
+            }
+        }
+
+        return cancellationToken.CanBeCanceled ? task.WaitAsync(cancellationToken) : task;
+    }
+
+    public void Invalidate()
+    {
+        lock (_gate)
+        {
+            _inFlight = null;
+            _cachedValues = null;
+            _cachedAtTick = 0;
+        }
+    }
+
+    private async Task<IReadOnlyDictionary<string, string>> FetchAsync(
+        Func<Task<IReadOnlyDictionary<string, string>>> selfAccessor)
+    {
+        try
+        {
+            var result = await runner.RunPowerShellAsync("Get-MMAgent").ConfigureAwait(false);
+            var parsed = Parse(result.Output);
+
+            lock (_gate)
+            {
+                if (ReferenceEquals(_inFlight, selfAccessor()))
+                {
+                    _cachedValues = parsed;
+                    _cachedAtTick = Environment.TickCount64;
+                    _inFlight = null;
+                }
+            }
+
+            return parsed;
+        }
+        catch
+        {
+            lock (_gate)
+            {
+                if (ReferenceEquals(_inFlight, selfAccessor()))
+                {
+                    _inFlight = null;
+                }
+            }
+
+            throw;
+        }
+    }
+
+    private static IReadOnlyDictionary<string, string> Parse(string output)
+    {
+        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var line in output.Split('\n'))
+        {
+            var trimmed = line.Trim();
+            var separator = trimmed.IndexOf(':');
+            if (separator <= 0)
+            {
+                continue;
+            }
+
+            var key = trimmed[..separator].Trim();
+            var value = trimmed[(separator + 1)..].Trim();
+            if (key.Length > 0)
+            {
+                values[key] = value;
+            }
+        }
+
+        return values;
+    }
+}
+
+/// <summary>
+/// Windows memory agent (MMAgent) features, all probed through a shared
+/// <see cref="MemoryAgentSnapshotReader"/> and all gated on the SysMain service running.
 /// </summary>
 internal static class MemoryAgentTweak
 {
     public static ITweak Create(
         ICommandRunner runner,
+        MemoryAgentSnapshotReader reader,
         string id,
         string title,
         string propertyName,
@@ -240,34 +345,13 @@ internal static class MemoryAgentTweak
         string description,
         bool isReadOnly = false)
     {
-        return new PowerShellStateTweak(
+        return new MemoryAgentPropertyTweak(
             id,
             title,
             TweakCategory.Performance,
             runner,
-            probeCommand: "Get-MMAgent",
-            probeParser: result =>
-            {
-                foreach (var line in result.Output.Split('\n'))
-                {
-                    var trimmed = line.Trim();
-                    if (!trimmed.StartsWith(propertyName, StringComparison.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
-
-                    var separator = trimmed.IndexOf(':');
-                    if (separator < 0)
-                    {
-                        continue;
-                    }
-
-                    var value = trimmed[(separator + 1)..].Trim();
-                    return value.Equals("True", StringComparison.OrdinalIgnoreCase) ? TweakState.On : TweakState.Off;
-                }
-
-                return TweakState.Unknown;
-            },
+            reader,
+            propertyName,
             onCommand: switchName is null ? null : $"Enable-MMAgent -{switchName}",
             offCommand: switchName is null ? null : $"Disable-MMAgent -{switchName}")
         {
@@ -279,14 +363,14 @@ internal static class MemoryAgentTweak
     }
 }
 
-/// <summary>Like <see cref="CommandTweak"/> but runs through PowerShell.</summary>
-internal sealed class PowerShellStateTweak(
+/// <summary>One boolean property from <c>Get-MMAgent</c>, backed by the shared snapshot reader.</summary>
+internal sealed class MemoryAgentPropertyTweak(
     string id,
     string title,
     TweakCategory category,
     ICommandRunner runner,
-    string probeCommand,
-    Func<CommandResult, TweakState> probeParser,
+    MemoryAgentSnapshotReader reader,
+    string propertyName,
     string? onCommand,
     string? offCommand) : TweakBase(id, title, category)
 {
@@ -294,8 +378,13 @@ internal sealed class PowerShellStateTweak(
     {
         try
         {
-            var result = await runner.RunPowerShellAsync(probeCommand, cancellationToken).ConfigureAwait(false);
-            return probeParser(result);
+            var snapshot = await reader.GetSnapshotAsync(cancellationToken).ConfigureAwait(false);
+            if (!snapshot.TryGetValue(propertyName, out var value))
+            {
+                return TweakState.Unknown;
+            }
+
+            return value.Equals("True", StringComparison.OrdinalIgnoreCase) ? TweakState.On : TweakState.Off;
         }
         catch (OperationCanceledException)
         {
@@ -317,7 +406,9 @@ internal sealed class PowerShellStateTweak(
 
         try
         {
+            reader.Invalidate();
             var result = await runner.RunPowerShellAsync(command, cancellationToken).ConfigureAwait(false);
+            reader.Invalidate();
             return string.IsNullOrWhiteSpace(result.StandardError)
                 ? TweakApplyResult.Ok()
                 : TweakApplyResult.Fail(result.StandardError.Trim());

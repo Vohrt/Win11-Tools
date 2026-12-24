@@ -6,7 +6,8 @@ namespace Win11EasyConfig.Core.Catalog;
 
 /// <summary>
 /// "隐私设置" — telemetry, search and personalisation switches.
-/// Each toggle is phrased so that "on" means the privacy-friendly choice.
+/// Every toggle follows positive feature semantics: "on" enables the Windows feature,
+/// "off" disables it.
 /// </summary>
 internal static class PrivacyTweaks
 {
@@ -24,25 +25,20 @@ internal static class PrivacyTweaks
 
     public static IEnumerable<ITweak> Create(TweakFactory factory, WindowsInfoService windowsInfo)
     {
-        yield return factory.Custom(
-            "privacy.cloudSearch", "搜索界面禁止云内容搜索", TweakCategory.Privacy,
-            reg => reg.GetInt(SearchPolicyKey, "AllowCloudSearch") == 0 ? TweakState.On : TweakState.Off,
-            [RegistryWrite.Int(SearchPolicyKey, "AllowCloudSearch", 0)],
-            [RegistryWrite.Delete(SearchPolicyKey, "AllowCloudSearch")],
-            description: "云搜索内容来源包括 OneDrive、SharePoint、Outlook、必应等。");
+        yield return factory.Policy(
+            "privacy.cloudSearch", "允许搜索界面进行云内容搜索", TweakCategory.Privacy,
+            SearchPolicyKey, "AllowCloudSearch", offValue: 0,
+            description: "建议关闭。云搜索内容来源包括 OneDrive、SharePoint、Outlook、必应等。");
 
-        yield return factory.Custom(
-            "privacy.webSearch", "搜索界面禁止 Web 搜索（当前用户）", TweakCategory.Privacy,
-            reg => reg.GetInt(SearchKey, "BingSearchEnabled") == 0 ? TweakState.On : TweakState.Off,
-            [RegistryWrite.Int(SearchKey, "BingSearchEnabled", 0)],
-            [RegistryWrite.Delete(SearchKey, "BingSearchEnabled")],
-            description: "仅从界面隐藏 Web 搜索结果。若要彻底阻止搜索内容上传，请另外添加防火墙规则。");
+        yield return factory.Policy(
+            "privacy.webSearch", "允许搜索界面进行 Web 搜索（当前用户）", TweakCategory.Privacy,
+            SearchKey, "BingSearchEnabled", offValue: 0,
+            description: "建议关闭。关闭后从界面隐藏 Web 搜索结果；若要彻底阻止搜索内容上传，请另外添加下方防火墙规则。");
 
-        yield return factory.Custom(
-            "privacy.searchHistory", "禁止本地存储搜索历史记录", TweakCategory.Privacy,
-            reg => reg.GetInt(SearchSettingsKey, "IsDeviceSearchHistoryEnabled") == 0 ? TweakState.On : TweakState.Off,
-            [RegistryWrite.Int(SearchSettingsKey, "IsDeviceSearchHistoryEnabled", 0)],
-            [RegistryWrite.Delete(SearchSettingsKey, "IsDeviceSearchHistoryEnabled")]);
+        yield return factory.Policy(
+            "privacy.searchHistory", "允许本地存储搜索历史记录", TweakCategory.Privacy,
+            SearchSettingsKey, "IsDeviceSearchHistoryEnabled", offValue: 0,
+            description: "建议关闭，避免在设备上保存搜索历史。");
 
         yield return factory.Value(
             "privacy.advertisingId", "允许应用使用广告 ID 展示个性化广告", TweakCategory.Privacy,
@@ -85,36 +81,37 @@ internal static class PrivacyTweaks
             description: "建议关闭。");
 
         yield return factory.Custom(
-            "privacy.deliveryOptimization", "禁止 Windows 更新传递优化", TweakCategory.Privacy,
-            reg => reg.GetInt(DeliveryOptimizationKey, "DownloadMode") == 0 ? TweakState.On : TweakState.Off,
-            [RegistryWrite.Int(DeliveryOptimizationKey, "DownloadMode", 0)],
+            "privacy.deliveryOptimization", "允许 Windows 更新传递优化（P2P 上传）", TweakCategory.Privacy,
+            reg => reg.GetInt(DeliveryOptimizationKey, "DownloadMode") == 0 ? TweakState.Off : TweakState.On,
             [RegistryWrite.Int(DeliveryOptimizationKey, "DownloadMode", 1)],
-            description: "关闭后本机不再作为更新分发的上传源，可节省上行带宽。");
+            [RegistryWrite.Int(DeliveryOptimizationKey, "DownloadMode", 0)],
+            description: "建议关闭。关闭后本机不再作为更新分发的上传源，可节省上行带宽。");
 
         var displayVersion = windowsInfo.GetVersion().DisplayVersion;
         yield return factory.Custom(
-            "privacy.blockFeatureUpdate", $"禁止 Windows 大版本更新（锁定在 {displayVersion}）", TweakCategory.Privacy,
+            "privacy.blockFeatureUpdate", $"接收 Windows 大版本功能更新（关闭则锁定在 {displayVersion}）", TweakCategory.Privacy,
             reg => reg.GetInt(WindowsUpdatePolicyKey, "TargetReleaseVersion") == 1
                    && reg.GetString(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo") == displayVersion
-                ? TweakState.On
-                : TweakState.Off,
+                ? TweakState.Off
+                : TweakState.On,
             onWrites:
-            [
-                RegistryWrite.Int(WindowsUpdatePolicyKey, "TargetReleaseVersion", 1),
-                RegistryWrite.String(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo", displayVersion)
-            ],
-            offWrites:
             [
                 RegistryWrite.Delete(WindowsUpdatePolicyKey, "TargetReleaseVersion"),
                 RegistryWrite.Delete(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo")
             ],
-            description: "把功能更新锁定在当前版本，例如阻止 23H2 自动升级到 24H2。");
+            offWrites:
+            [
+                RegistryWrite.Int(WindowsUpdatePolicyKey, "TargetReleaseVersion", 1),
+                RegistryWrite.String(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo", displayVersion)
+            ],
+            description: "关闭后将把功能更新锁定在当前版本（例如阻止 23H2 自动升级到 24H2），仍可正常接收当前版本的安全补丁。");
 
         yield return factory.Custom(
-            "privacy.excludeMrt", "Windows 更新不包括恶意软件删除工具", TweakCategory.Privacy,
-            reg => (reg.GetInt(MrtPolicyKey, "DontOfferThroughWUAU") ?? 0) > 0 ? TweakState.On : TweakState.Off,
+            "privacy.excludeMrt", "通过 Windows 更新推送恶意软件删除工具（MRT）", TweakCategory.Privacy,
+            reg => (reg.GetInt(MrtPolicyKey, "DontOfferThroughWUAU") ?? 0) > 0 ? TweakState.Off : TweakState.On,
+            [RegistryWrite.Delete(MrtPolicyKey, "DontOfferThroughWUAU")],
             [RegistryWrite.Int(MrtPolicyKey, "DontOfferThroughWUAU", 1)],
-            [RegistryWrite.Delete(MrtPolicyKey, "DontOfferThroughWUAU")]);
+            description: "关闭后 Windows 更新将不再附带推送恶意软件删除工具。");
 
         yield return factory.Custom(
             "privacy.inkingDictionary", "自定义墨迹书写和键入词典", TweakCategory.Privacy,

@@ -25,6 +25,8 @@ public sealed class TweakCatalog
         WindowsInfoService windowsInfo,
         ShellService shell)
     {
+        var mmAgentReader = new MemoryAgentSnapshotReader(commandRunner);
+
         _tweaks = new Lazy<IReadOnlyList<ITweak>>(() =>
         {
             var factory = new TweakFactory(registry);
@@ -34,15 +36,15 @@ public sealed class TweakCatalog
                 .. AdvancedTweaks.Create(factory, commandRunner),
                 .. ExplorerTweaks.Create(factory, registry, windowsInfo),
                 .. PrivacyTweaks.Create(factory, windowsInfo),
-                .. PerformanceTweaks.Create(factory, commandRunner, serviceManager)
+                .. PerformanceTweaks.Create(factory, commandRunner, serviceManager, mmAgentReader)
             ];
         });
 
         _choices = new Lazy<IReadOnlyList<IChoiceSetting>>(() =>
-            [.. ExplorerExtras.CreateChoices(registry, shell)]);
+            [.. ExplorerExtras.CreateChoices(registry)]);
 
         _numerics = new Lazy<IReadOnlyList<INumericSetting>>(() =>
-            [.. PerformanceTweaks.CreateNumeric(commandRunner, registry)]);
+            [.. PerformanceTweaks.CreateNumeric(commandRunner, registry, mmAgentReader)]);
 
         _actions = new Lazy<IReadOnlyList<IActionCommand>>(() =>
         [

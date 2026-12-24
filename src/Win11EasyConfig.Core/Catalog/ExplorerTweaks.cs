@@ -68,36 +68,39 @@ internal static class ExplorerTweaks
             ExplorerKey, "ShowCloudFilesInQuickAccess", onValue: 1, offValue: 0, defaultWhenMissing: 1);
 
         yield return factory.Custom(
-            "explorer.removeShortcutArrow", "去除快捷方式的小箭头", TweakCategory.Explorer,
-            reg => reg.GetString(ShellIconsKey, "29") == BlankIcon ? TweakState.On : TweakState.Off,
-            [RegistryWrite.String(ShellIconsKey, "29", BlankIcon)],
+            "explorer.removeShortcutArrow", "显示快捷方式的小箭头", TweakCategory.Explorer,
+            reg => reg.GetString(ShellIconsKey, "29") == BlankIcon ? TweakState.Off : TweakState.On,
             [RegistryWrite.Delete(ShellIconsKey, "29")],
+            [RegistryWrite.String(ShellIconsKey, "29", BlankIcon)],
+            description: "关闭后可去除快捷方式图标左下角的小箭头。",
             effect: EffectScope.RestartExplorer);
 
         yield return factory.Custom(
-            "explorer.removeShieldIcon", "去除程序图标的盾牌标识", TweakCategory.Explorer,
-            reg => reg.GetString(ShellIconsKey, "77") == BlankIcon ? TweakState.On : TweakState.Off,
-            [RegistryWrite.String(ShellIconsKey, "77", BlankIcon)],
+            "explorer.removeShieldIcon", "显示程序图标的管理员盾牌标识", TweakCategory.Explorer,
+            reg => reg.GetString(ShellIconsKey, "77") == BlankIcon ? TweakState.Off : TweakState.On,
             [RegistryWrite.Delete(ShellIconsKey, "77")],
+            [RegistryWrite.String(ShellIconsKey, "77", BlankIcon)],
+            description: "关闭后可去除需要管理员权限的程序图标上的盾牌角标。",
             effect: EffectScope.RestartExplorer);
 
         yield return factory.Custom(
-            "explorer.noShortcutText", "创建快捷方式时不添加“快捷方式”文字", TweakCategory.Explorer,
+            "explorer.noShortcutText", "创建快捷方式时自动添加“快捷方式”后缀", TweakCategory.Explorer,
             reg =>
             {
                 var value = reg.GetBinary(ExplorerKey, "link");
-                return value is { Length: 4 } && value.All(b => b == 0) ? TweakState.On : TweakState.Off;
+                return value is { Length: 4 } && value.All(b => b == 0) ? TweakState.Off : TweakState.On;
             },
-            [RegistryWrite.Binary(ExplorerKey, "link", new byte[4])],
             [RegistryWrite.Delete(ExplorerKey, "link")],
+            [RegistryWrite.Binary(ExplorerKey, "link", new byte[4])],
+            description: "关闭后新建快捷方式时不再在文件名后自动添加“ - 快捷方式”。",
             effect: EffectScope.RestartExplorer);
 
         yield return factory.Custom(
-            "explorer.disableOneDrive", "禁止使用 OneDrive", TweakCategory.Explorer,
-            reg => (reg.GetInt(OneDrivePolicyKey, "DisableFileSyncNGSC") ?? 0) >= 1 ? TweakState.On : TweakState.Off,
-            [RegistryWrite.Int(OneDrivePolicyKey, "DisableFileSyncNGSC", 1)],
+            "explorer.disableOneDrive", "启用 OneDrive 文件同步", TweakCategory.Explorer,
+            reg => (reg.GetInt(OneDrivePolicyKey, "DisableFileSyncNGSC") ?? 0) >= 1 ? TweakState.Off : TweakState.On,
             [RegistryWrite.Delete(OneDrivePolicyKey, "DisableFileSyncNGSC")],
-            description: "通过组策略禁用 OneDrive 文件同步。",
+            [RegistryWrite.Int(OneDrivePolicyKey, "DisableFileSyncNGSC", 1)],
+            description: "关闭后将通过组策略禁用 OneDrive 文件同步。不使用 OneDrive 时建议关闭。",
             effect: EffectScope.SignOut);
 
         yield return factory.Custom(

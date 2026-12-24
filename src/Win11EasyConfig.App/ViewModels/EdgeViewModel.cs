@@ -28,9 +28,10 @@ public sealed partial class EdgeViewModel : ObservableObject
     public partial string UserWebView2Status { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial bool StartupBoostDisabled { get; set; }
+    public partial bool StartupBoostEnabled { get; set; } = true;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsIdle))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty]
@@ -43,6 +44,8 @@ public sealed partial class EdgeViewModel : ObservableObject
     {
         _edge = edge;
     }
+
+    public bool IsIdle => !IsBusy;
 
     public bool HasMessage => !string.IsNullOrEmpty(Message);
 
@@ -68,31 +71,34 @@ public sealed partial class EdgeViewModel : ObservableObject
     [RelayCommand]
     private Task InstallWebView2() => RunAsync(() => _edge.InstallWebView2Async(), "已启动 WebView2 运行时安装程序。");
 
-    [RelayCommand]
-    private Task DisableAutoUpdate() =>
+    public Task DisableAutoUpdateAsync() =>
         RunAsync(() => _edge.DisableAutoUpdateAsync(), "已删除 Edge 更新服务与计划任务。");
 
-    [RelayCommand]
-    private Task UninstallGlobalWebView2() =>
+    public Task UninstallGlobalWebView2Async() =>
         RunAsync(async () =>
         {
             var ok = await _edge.UninstallGlobalWebView2Async().ConfigureAwait(true);
             Message = ok ? "已卸载全局 WebView2 运行时。" : "未检测到全局 WebView2 运行时。";
         }, successMessage: null);
 
-    partial void OnStartupBoostDisabledChanged(bool value)
+    partial void OnStartupBoostEnabledChanged(bool value)
     {
         if (_suppressBoostApply)
         {
             return;
         }
 
-        _edge.SetStartupBoostDisabled(value);
-        Message = value ? "已禁用 Edge 启动增强。" : "已恢复 Edge 启动增强默认设置。";
+        _edge.SetStartupBoostEnabled(value);
+        Message = value ? "已恢复 Edge 启动增强默认设置。" : "已禁用 Edge 启动增强。";
     }
 
     private async Task RunAsync(Func<Task> action, string? successMessage)
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         IsBusy = true;
         Message = null;
         try
@@ -127,7 +133,7 @@ public sealed partial class EdgeViewModel : ObservableObject
             UserWebView2Status = overview.UserWebView2.DisplayStatus;
 
             _suppressBoostApply = true;
-            StartupBoostDisabled = overview.StartupBoostDisabled;
+            StartupBoostEnabled = overview.StartupBoostEnabled;
             _suppressBoostApply = false;
         }
         catch (Exception ex)

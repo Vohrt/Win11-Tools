@@ -1,16 +1,42 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.Views;
+using Win11EasyConfig.Core.Catalog;
+using Win11EasyConfig.Core.Features;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Services;
 
 namespace Win11EasyConfig.App;
 
+/// <summary>One global search result pointing to a setting, Store app or dedicated page.</summary>
+public sealed record SearchEntry(
+    string Title,
+    string PageLabel,
+    string PageTag,
+    string SearchableText,
+    string? SettingId = null,
+    string? AppQuery = null)
+{
+    public override string ToString() => Title;
+}
+
 public sealed partial class MainWindow : Window
 {
+    private readonly ShellService _shell;
+    private readonly List<SearchEntry> _searchIndex;
+    private string? _pendingHighlightId;
+    private string? _pendingAppQuery;
+
+    public PendingEffectsService PendingEffects { get; }
+
     public MainWindow()
     {
+        PendingEffects = AppHost.GetRequiredService<PendingEffectsService>();
+        _shell = AppHost.GetRequiredService<ShellService>();
+        _searchIndex = BuildSearchIndex(AppHost.GetRequiredService<TweakCatalog>());
+
         InitializeComponent();
 
         Title = "Windows11 轻松设置";
@@ -31,6 +57,11 @@ public sealed partial class MainWindow : Window
             return;
         }
 
+        var highlightId = _pendingHighlightId;
+        var appQuery = _pendingAppQuery;
+        _pendingHighlightId = null;
+        _pendingAppQuery = null;
+
         switch (tag)
         {
             case "SystemInfo":
@@ -40,7 +71,7 @@ public sealed partial class MainWindow : Window
                 ContentFrame.Navigate(typeof(EdgePage), null, new EntranceNavigationTransitionInfo());
                 return;
             case "Apps":
-                ContentFrame.Navigate(typeof(AppsPage), null, new EntranceNavigationTransitionInfo());
+                ContentFrame.Navigate(typeof(AppsPage), appQuery, new EntranceNavigationTransitionInfo());
                 return;
         }
 
@@ -49,8 +80,208 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        var parameter = new TweakPageParameter(category, DescribeCategory(category), DescribeSubtitle(category));
+        var parameter = new TweakPageParameter(category, DescribeCategory(category), DescribeSubtitle(category), highlightId);
         ContentFrame.Navigate(typeof(CategoryPage), parameter, new EntranceNavigationTransitionInfo());
+    }
+
+    private void GlobalSearchBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    {
+        if (args.Reason != AutoSuggestionBoxTextChangeReason.UserInput)
+        {
+            return;
+        }
+
+        sender.ItemsSource = FindMatches(sender.Text);
+    }
+
+    private void GlobalSearchBox_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
+    {
+        if (args.SelectedItem is SearchEntry entry)
+        {
+            sender.Text = entry.Title;
+        }
+    }
+
+    private void GlobalSearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+    {
+        var target = args.ChosenSuggestion as SearchEntry
+            ?? FindMatches(args.QueryText).FirstOrDefault();
+
+        if (target is null)
+        {
+            return;
+        }
+
+        NavigateToSearchEntry(target);
+        sender.Text = string.Empty;
+        sender.ItemsSource = null;
+    }
+
+    private void NavigateToSearchEntry(SearchEntry entry)
+    {
+        var currentTag = (NavView.SelectedItem as NavigationViewItem)?.Tag as string;
+        if (string.Equals(currentTag, entry.PageTag, StringComparison.OrdinalIgnoreCase))
+        {
+            if (entry.SettingId is not null && ContentFrame.Content is CategoryPage categoryPage)
+            {
+                categoryPage.HighlightAndScrollTo(entry.SettingId);
+            }
+            else if (entry.AppQuery is not null && ContentFrame.Content is AppsPage appsPage)
+            {
+                appsPage.ApplySearch(entry.AppQuery);
+            }
+
+            return;
+        }
+
+        _pendingHighlightId = entry.SettingId;
+        _pendingAppQuery = entry.AppQuery;
+
+        var navItem = NavView.MenuItems
+            .OfType<NavigationViewItem>()
+            .FirstOrDefault(i => string.Equals(i.Tag as string, entry.PageTag, StringComparison.OrdinalIgnoreCase));
+
+        if (navItem is not null)
+        {
+            NavView.SelectedItem = navItem;
+        }
+    }
+
+    private SearchEntry[] FindMatches(string? query)
+    {
+        var trimmed = query?.Trim();
+        if (string.IsNullOrEmpty(trimmed))
+        {
+            return [];
+        }
+
+        var terms = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        return _searchIndex
+            .Where(entry => terms.All(term => entry.SearchableText.Contains(term, StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(entry => entry.Title.StartsWith(trimmed, StringComparison.OrdinalIgnoreCase) ? 0
+                : entry.Title.Contains(trimmed, StringComparison.OrdinalIgnoreCase) ? 1 : 2)
+            .ThenBy(entry => entry.Title.Length)
+            .Take(12)
+            .ToArray();
+    }
+
+    private void PendingBar_Closed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton)
+        {
+            PendingEffects.Dismiss();
+        }
+    }
+
+    private void OnRestartExplorerClick(object sender, RoutedEventArgs e)
+    {
+        _shell.RestartExplorer();
+        PendingEffects.ClearExplorerPending();
+    }
+
+    private async void OnSignOutClick(object sender, RoutedEventArgs e)
+    {
+        if (await ConfirmSystemActionAsync(
+                "确认注销",
+                "注销将关闭当前所有打开的应用窗口。请先保存未保存的工作，确定现在注销吗？",
+                "立即注销"))
+        {
+            _shell.SignOut();
+        }
+    }
+
+    private async void OnRebootClick(object sender, RoutedEventArgs e)
+    {
+        if (await ConfirmSystemActionAsync(
+                "确认重启电脑",
+                "重启将立即关闭所有正在运行的程序。请先保存未保存的工作，确定现在重启吗？",
+                "立即重启"))
+        {
+            _shell.RestartComputer();
+        }
+    }
+
+    private async Task<bool> ConfirmSystemActionAsync(string title, string message, string primaryButtonText)
+    {
+        var dialog = new ContentDialog
+        {
+            Title = title,
+            Content = message,
+            PrimaryButtonText = primaryButtonText,
+            CloseButtonText = "稍后",
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = RootGrid.XamlRoot
+        };
+
+        return await dialog.ShowAsync() == ContentDialogResult.Primary;
+    }
+
+    private static List<SearchEntry> BuildSearchIndex(TweakCatalog catalog)
+    {
+        var items = new List<SearchEntry>(160);
+
+        foreach (var tweak in catalog.AllTweaks)
+        {
+            var pageLabel = DescribeCategory(tweak.Category);
+            items.Add(new SearchEntry(
+                tweak.Title,
+                pageLabel,
+                tweak.Category.ToString(),
+                $"{tweak.Title} {tweak.Description} {pageLabel} {tweak.Id}",
+                SettingId: tweak.Id));
+        }
+
+        foreach (var choice in catalog.AllChoices)
+        {
+            var pageLabel = DescribeCategory(choice.Category);
+            var optionsText = string.Join(' ', choice.Options.Select(o => o.Label));
+            items.Add(new SearchEntry(
+                choice.Title,
+                pageLabel,
+                choice.Category.ToString(),
+                $"{choice.Title} {choice.Description} {optionsText} {pageLabel} {choice.Id}",
+                SettingId: choice.Id));
+        }
+
+        foreach (var numeric in catalog.AllNumerics)
+        {
+            var pageLabel = DescribeCategory(numeric.Category);
+            items.Add(new SearchEntry(
+                numeric.Title,
+                pageLabel,
+                numeric.Category.ToString(),
+                $"{numeric.Title} {numeric.Description} {pageLabel} {numeric.Id}",
+                SettingId: numeric.Id));
+        }
+
+        foreach (var action in catalog.AllActions)
+        {
+            var pageLabel = DescribeCategory(action.Category);
+            items.Add(new SearchEntry(
+                action.Title,
+                $"{pageLabel} · {action.GroupName}",
+                action.Category.ToString(),
+                $"{action.Title} {action.Description} {action.GroupName} {pageLabel} {action.Id}",
+                SettingId: action.Id));
+        }
+
+        foreach (var app in AppsService.Catalog)
+        {
+            items.Add(new SearchEntry(
+                app.Name,
+                "应用商店",
+                "Apps",
+                $"{app.Name} {app.Description} {app.PackagePrefix} 应用商店",
+                AppQuery: app.Name));
+        }
+
+        items.Add(new SearchEntry("Edge 安装与更新 / WebView2 管理", "Edge 管理", "Edge", "Edge Stable Beta Dev Canary WebView2 浏览器 更新"));
+        items.Add(new SearchEntry("Edge 启动增强（StartupBoost）", "Edge 管理", "Edge", "Edge 启动增强 StartupBoost 后台常驻"));
+        items.Add(new SearchEntry("禁止 Edge 自动更新", "Edge 管理", "Edge", "Edge 自动更新 禁止 EdgeUpdate"));
+        items.Add(new SearchEntry("系统版本与硬件配置信息", "系统信息", "SystemInfo", "系统信息 硬件 CPU 处理器 内存 显卡 GPU 硬盘 版本号"));
+
+        return items;
     }
 
     private static string DescribeCategory(TweakCategory category) => category switch

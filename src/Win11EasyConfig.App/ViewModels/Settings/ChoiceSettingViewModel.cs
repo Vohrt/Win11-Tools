@@ -8,7 +8,9 @@ namespace Win11EasyConfig.App.ViewModels.Settings;
 public sealed partial class ChoiceSettingViewModel : SettingItemViewModel
 {
     private readonly IChoiceSetting _choice;
+    private readonly Action<string, EffectScope>? _onApplied;
     private bool _suppressApply;
+    private int _observedIndex = -1;
 
     [ObservableProperty]
     public partial int SelectedIndex { get; set; }
@@ -17,17 +19,18 @@ public sealed partial class ChoiceSettingViewModel : SettingItemViewModel
     [NotifyPropertyChangedFor(nameof(HasError))]
     public partial string? ErrorMessage { get; set; }
 
-    public ChoiceSettingViewModel(IChoiceSetting choice)
+    public ChoiceSettingViewModel(IChoiceSetting choice, Action<string, EffectScope>? onApplied = null)
     {
         _choice = choice;
-        Options = [.. choice.Options.Select(o => o.Label)];
+        _onApplied = onApplied;
+        Options = choice.Options.Select(o => o.Label).ToArray();
     }
 
     public override string Id => _choice.Id;
 
     public override string Title => _choice.Title;
 
-    public IReadOnlyList<string> Options { get; }
+    public string[] Options { get; }
 
     public string? Description => _choice.Description;
 
@@ -52,6 +55,7 @@ public sealed partial class ChoiceSettingViewModel : SettingItemViewModel
         {
             var index = await _choice.GetSelectedIndexAsync(cancellationToken).ConfigureAwait(true);
             _suppressApply = true;
+            _observedIndex = index;
             SelectedIndex = index;
             _suppressApply = false;
         }
@@ -79,6 +83,7 @@ public sealed partial class ChoiceSettingViewModel : SettingItemViewModel
     {
         IsBusy = true;
         ErrorMessage = null;
+        var previousIndex = _observedIndex;
 
         try
         {
@@ -90,8 +95,14 @@ public sealed partial class ChoiceSettingViewModel : SettingItemViewModel
 
             var actual = await _choice.GetSelectedIndexAsync().ConfigureAwait(true);
             _suppressApply = true;
+            _observedIndex = actual;
             SelectedIndex = actual;
             _suppressApply = false;
+
+            if (result.Success && actual != previousIndex)
+            {
+                _onApplied?.Invoke(Id, _choice.Effect);
+            }
         }
         catch (Exception ex)
         {

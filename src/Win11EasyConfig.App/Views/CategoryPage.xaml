@@ -13,139 +13,199 @@
 
         <!-- Toggle -->
         <DataTemplate x:Key="ToggleTemplate" x:DataType="s:ToggleSettingViewModel">
-            <Border
-                Margin="0,0,0,8"
-                Padding="16,12"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                    <StackPanel Grid.Column="0" Spacing="2">
-                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
-                        <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Visibility="{x:Bind HasDescription}"
-                            Text="{x:Bind Description}" />
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Border
-                                Padding="6,1"
-                                Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
-                                CornerRadius="4"
-                                Visibility="{x:Bind ShowEffectBadge}">
-                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind EffectLabel}" />
-                            </Border>
+            <Grid Margin="0,0,0,8">
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
                             <TextBlock
-                                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 TextWrapping="Wrap"
-                                Visibility="{x:Bind HasError, Mode=OneWay}"
-                                Text="{x:Bind ErrorMessage, Mode=OneWay}" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                Style="{StaticResource CaptionTextBlockStyle}"
-                                Visibility="{x:Bind IsUnknown, Mode=OneWay}"
-                                Text="无法读取当前状态" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                Style="{StaticResource CaptionTextBlockStyle}"
-                                TextWrapping="Wrap"
-                                Visibility="{x:Bind ShowDisabledReason, Mode=OneWay}"
-                                Text="{x:Bind DisabledReason, Mode=OneWay}" />
+                                Visibility="{x:Bind HasDescription}"
+                                Text="{x:Bind Description}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border
+                                    Padding="6,1"
+                                    Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                                    CornerRadius="4"
+                                    Visibility="{x:Bind ShowEffectBadge}">
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind EffectLabel}" />
+                                </Border>
+                                <TextBlock
+                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind HasError, Mode=OneWay}"
+                                    Text="{x:Bind ErrorMessage, Mode=OneWay}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Visibility="{x:Bind IsUnknown, Mode=OneWay}"
+                                    Text="无法读取当前状态" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind ShowDisabledReason, Mode=OneWay}"
+                                    Text="{x:Bind DisabledReason, Mode=OneWay}" />
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
 
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
-                        <muxc:ProgressRing Width="18" Height="18" IsActive="{x:Bind IsBusy, Mode=OneWay}" Visibility="{x:Bind IsBusy, Mode=OneWay}" />
-                        <ToggleSwitch
-                            MinWidth="0"
-                            IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
-                            IsOn="{x:Bind IsOn, Mode=TwoWay}"
-                            OffContent=""
-                            OnContent="" />
-                    </StackPanel>
-                </Grid>
-            </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                            <muxc:ProgressRing Width="18" Height="18" IsActive="{x:Bind IsBusy, Mode=OneWay}" Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                            <ToggleSwitch
+                                MinWidth="0"
+                                IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                                IsOn="{x:Bind IsOn, Mode=TwoWay}"
+                                OffContent=""
+                                OnContent="" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border
+                    BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    IsHitTestVisible="False"
+                    Visibility="{x:Bind IsHighlighted, Mode=OneWay}" />
+            </Grid>
         </DataTemplate>
 
         <!-- Choice -->
         <DataTemplate x:Key="ChoiceTemplate" x:DataType="s:ChoiceSettingViewModel">
-            <Border
-                Margin="0,0,0,8"
-                Padding="16,12"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
-                        <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Visibility="{x:Bind HasDescription}"
-                            Text="{x:Bind Description}" />
-                        <TextBlock
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Visibility="{x:Bind ShowDisabledReason, Mode=OneWay}"
-                            Text="{x:Bind DisabledReason, Mode=OneWay}" />
-                    </StackPanel>
-                    <ComboBox
-                        Grid.Column="1"
-                        MinWidth="160"
-                        VerticalAlignment="Center"
-                        IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
-                        ItemsSource="{x:Bind Options}"
-                        SelectedIndex="{x:Bind SelectedIndex, Mode=TwoWay}" />
-                </Grid>
-            </Border>
+            <Grid Margin="0,0,0,8">
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                TextWrapping="Wrap"
+                                Visibility="{x:Bind HasDescription}"
+                                Text="{x:Bind Description}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border
+                                    Padding="6,1"
+                                    Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                                    CornerRadius="4"
+                                    Visibility="{x:Bind ShowEffectBadge}">
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind EffectLabel}" />
+                                </Border>
+                                <TextBlock
+                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind HasError, Mode=OneWay}"
+                                    Text="{x:Bind ErrorMessage, Mode=OneWay}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind ShowDisabledReason, Mode=OneWay}"
+                                    Text="{x:Bind DisabledReason, Mode=OneWay}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                            <muxc:ProgressRing Width="18" Height="18" IsActive="{x:Bind IsBusy, Mode=OneWay}" Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                            <ComboBox
+                                MinWidth="160"
+                                VerticalAlignment="Center"
+                                IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                                ItemsSource="{x:Bind Options}"
+                                SelectedIndex="{x:Bind SelectedIndex, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border
+                    BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    IsHitTestVisible="False"
+                    Visibility="{x:Bind IsHighlighted, Mode=OneWay}" />
+            </Grid>
         </DataTemplate>
 
         <!-- Numeric -->
         <DataTemplate x:Key="NumericTemplate" x:DataType="s:NumericSettingViewModel">
-            <Border
-                Margin="0,0,0,8"
-                Padding="16,12"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
-                        <TextBlock
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Visibility="{x:Bind HasDescription}"
-                            Text="{x:Bind Description}" />
-                        <TextBlock
-                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Visibility="{x:Bind ShowDisabledReason, Mode=OneWay}"
-                            Text="{x:Bind DisabledReason, Mode=OneWay}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <muxc:NumberBox
-                            MinWidth="120"
-                            IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
-                            Minimum="{x:Bind Minimum}"
-                            Maximum="{x:Bind Maximum}"
-                            SpinButtonPlacementMode="Inline"
-                            Value="{x:Bind Value, Mode=TwoWay}" />
-                        <Button
-                            Content="应用"
-                            IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
-                            Command="{x:Bind ApplyCommand}" />
-                    </StackPanel>
-                </Grid>
-            </Border>
+            <Grid Margin="0,0,0,8">
+                <Border
+                    Padding="16,12"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                TextWrapping="Wrap"
+                                Visibility="{x:Bind HasDescription}"
+                                Text="{x:Bind Description}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border
+                                    Padding="6,1"
+                                    Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                                    CornerRadius="4"
+                                    Visibility="{x:Bind ShowEffectBadge}">
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="{x:Bind EffectLabel}" />
+                                </Border>
+                                <TextBlock
+                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind ShowSuccessStatus, Mode=OneWay}"
+                                    Text="{x:Bind StatusMessage, Mode=OneWay}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind ShowErrorStatus, Mode=OneWay}"
+                                    Text="{x:Bind StatusMessage, Mode=OneWay}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind ShowDisabledReason, Mode=OneWay}"
+                                    Text="{x:Bind DisabledReason, Mode=OneWay}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <muxc:ProgressRing Width="18" Height="18" IsActive="{x:Bind IsBusy, Mode=OneWay}" Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                            <muxc:NumberBox
+                                MinWidth="120"
+                                IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                                Minimum="{x:Bind Minimum}"
+                                Maximum="{x:Bind Maximum}"
+                                SpinButtonPlacementMode="Inline"
+                                Value="{x:Bind Value, Mode=TwoWay}" />
+                            <Button
+                                Content="应用"
+                                IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
+                                Command="{x:Bind ApplyCommand}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border
+                    BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    IsHitTestVisible="False"
+                    Visibility="{x:Bind IsHighlighted, Mode=OneWay}" />
+            </Grid>
         </DataTemplate>
 
         <!-- Action group -->
@@ -165,19 +225,47 @@
                         </muxc:ItemsRepeater.Layout>
                         <muxc:ItemsRepeater.ItemTemplate>
                             <DataTemplate x:DataType="s:ActionCommandViewModel">
-                                <Grid ColumnDefinitions="200,*" ColumnSpacing="12">
-                                    <Button
-                                        HorizontalAlignment="Stretch"
-                                        Click="OnActionClick"
-                                        Content="{x:Bind Title}" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        TextWrapping="Wrap"
-                                        Visibility="{x:Bind HasStatus, Mode=OneWay}"
-                                        Text="{x:Bind StatusMessage, Mode=OneWay}" />
+                                <Grid Padding="4,2" CornerRadius="6">
+                                    <Border
+                                        BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                                        BorderThickness="2"
+                                        CornerRadius="6"
+                                        IsHitTestVisible="False"
+                                        Visibility="{x:Bind IsHighlighted, Mode=OneWay}" />
+                                    <Grid ColumnDefinitions="200,Auto,*" ColumnSpacing="12" Padding="2">
+                                        <Button
+                                            HorizontalAlignment="Stretch"
+                                            Click="OnActionClick"
+                                            Content="{x:Bind Title}"
+                                            IsEnabled="{x:Bind CanExecute, Mode=OneWay}" />
+                                        <muxc:ProgressRing
+                                            Grid.Column="1"
+                                            Width="16"
+                                            Height="16"
+                                            VerticalAlignment="Center"
+                                            IsActive="{x:Bind IsBusy, Mode=OneWay}"
+                                            Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                            <TextBlock
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                TextWrapping="Wrap"
+                                                Visibility="{x:Bind HasDescription}"
+                                                Text="{x:Bind Description}" />
+                                            <TextBlock
+                                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                TextWrapping="Wrap"
+                                                Visibility="{x:Bind ShowSuccessStatus, Mode=OneWay}"
+                                                Text="{x:Bind StatusMessage, Mode=OneWay}" />
+                                            <TextBlock
+                                                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                TextWrapping="Wrap"
+                                                Visibility="{x:Bind ShowErrorStatus, Mode=OneWay}"
+                                                Text="{x:Bind StatusMessage, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </Grid>
                                 </Grid>
                             </DataTemplate>
                         </muxc:ItemsRepeater.ItemTemplate>
@@ -207,6 +295,7 @@
         <ScrollViewer Grid.Row="2" Padding="0,4,12,24" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="4">
                 <ItemsControl
+                    x:Name="TogglesList"
                     ItemsSource="{x:Bind ViewModel.Toggles}"
                     ItemTemplate="{StaticResource ToggleTemplate}" />
 
@@ -217,6 +306,7 @@
                     Text="选项设置"
                     Visibility="{x:Bind ViewModel.HasChoices, Mode=OneWay}" />
                 <ItemsControl
+                    x:Name="ChoicesList"
                     ItemsSource="{x:Bind ViewModel.Choices}"
                     ItemTemplate="{StaticResource ChoiceTemplate}" />
 
@@ -227,6 +317,7 @@
                     Text="数值设置"
                     Visibility="{x:Bind ViewModel.HasNumerics, Mode=OneWay}" />
                 <ItemsControl
+                    x:Name="NumericsList"
                     ItemsSource="{x:Bind ViewModel.Numerics}"
                     ItemTemplate="{StaticResource NumericTemplate}" />
 
@@ -237,6 +328,7 @@
                     Text="操作"
                     Visibility="{x:Bind ViewModel.HasActionGroups, Mode=OneWay}" />
                 <ItemsControl
+                    x:Name="ActionsList"
                     ItemsSource="{x:Bind ViewModel.ActionGroups}"
                     ItemTemplate="{StaticResource ActionGroupTemplate}" />
             </StackPanel>

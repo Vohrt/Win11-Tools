@@ -17,7 +17,7 @@ public sealed record EdgeOverview(
     EdgeComponentState Canary,
     EdgeComponentState GlobalWebView2,
     EdgeComponentState UserWebView2,
-    bool StartupBoostDisabled);
+    bool StartupBoostEnabled);
 
 public enum EdgeChannel { Stable, Beta, Dev, Canary }
 
@@ -55,7 +55,7 @@ public sealed class EdgeService(IRegistryService registry, ICommandRunner runner
                 $@"{Wow6432Uninstall}\Microsoft EdgeWebView", "Version"),
             UserWebView2: DetectVersion("当前用户 WebView2",
                 @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft EdgeWebView", "Version"),
-            StartupBoostDisabled: registry.GetInt(EdgePolicyKey, "StartupBoostEnabled") == 0);
+            StartupBoostEnabled: registry.GetInt(EdgePolicyKey, "StartupBoostEnabled") != 0);
     }
 
     public async Task InstallEdgeAsync(EdgeChannel channel, CancellationToken cancellationToken = default)
@@ -127,15 +127,15 @@ public sealed class EdgeService(IRegistryService registry, ICommandRunner runner
         return true;
     }
 
-    public void SetStartupBoostDisabled(bool disabled)
+    public void SetStartupBoostEnabled(bool enabled)
     {
-        if (disabled)
+        if (enabled)
         {
-            registry.SetInt(EdgePolicyKey, "StartupBoostEnabled", 0);
+            registry.DeleteValue(EdgePolicyKey, "StartupBoostEnabled");
         }
         else
         {
-            registry.DeleteValue(EdgePolicyKey, "StartupBoostEnabled");
+            registry.SetInt(EdgePolicyKey, "StartupBoostEnabled", 0);
         }
     }
 

@@ -158,17 +158,20 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
 }
 
 /// <summary>
-/// Backs the Store-app management page: two scopes (当前用户应用管理 / 系统预装应用卸载)
-/// plus the install options that apply to each.
+/// Backs the Store-app management page: two scopes (当前用户应用管理 / 系统预装应用卸载),
+/// search and status filtering, plus the install options that apply to each scope.
 /// </summary>
 public sealed partial class AppsViewModel : ObservableObject
 {
     private readonly AppsService _apps;
+    private readonly List<StoreAppItemViewModel> _allApps = [];
 
     // 0 = current user, 1 = system (provisioned).
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsCurrentUserScope))]
     [NotifyPropertyChangedFor(nameof(ScopeDescription))]
+    [NotifyPropertyChangedFor(nameof(PresentFilterLabel))]
+    [NotifyPropertyChangedFor(nameof(AbsentFilterLabel))]
     public partial int SelectedScopeIndex { get; set; }
 
     [ObservableProperty]
@@ -183,6 +186,19 @@ public sealed partial class AppsViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsLoading { get; set; }
 
+    [ObservableProperty]
+    public partial string SearchText { get; set; } = string.Empty;
+
+    // 0 = all, 1 = installed/provisioned, 2 = not installed/not provisioned.
+    [ObservableProperty]
+    public partial int StatusFilterIndex { get; set; }
+
+    [ObservableProperty]
+    public partial string FilterSummary { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsEmptyResult { get; set; }
+
     public AppsViewModel(AppsService apps)
     {
         _apps = apps;
@@ -194,19 +210,29 @@ public sealed partial class AppsViewModel : ObservableObject
 
     public bool IsCurrentUserScope => SelectedScopeIndex != 1;
 
+    public string PresentFilterLabel => IsCurrentUserScope ? "已安装" : "已预配置";
+
+    public string AbsentFilterLabel => IsCurrentUserScope ? "未安装" : "未预配置";
+
     public string ScopeDescription => IsCurrentUserScope
         ? "管理当前登录用户的应用：绿色表示已为当前用户安装，可直接卸载；灰色表示未安装，可从商店或 WinGet 安装。"
         : "管理系统预装（预配置）应用：紫色表示会在新用户登录时自动安装，可移除其预配置。移除仅影响新用户且不可恢复，不会卸载当前用户已安装的相同应用。";
 
+    partial void OnSearchTextChanged(string value) => ApplyFilter();
+
+    partial void OnStatusFilterIndexChanged(int value) => ApplyFilter();
+
     [RelayCommand]
     public async Task LoadAsync()
     {
-        if (Apps.Count == 0)
+        if (_allApps.Count == 0)
         {
             foreach (var app in AppsService.Catalog)
             {
-                Apps.Add(new StoreAppItemViewModel(this, app));
+                _allApps.Add(new StoreAppItemViewModel(this, app));
             }
+
+            ApplyFilter();
         }
 
         await RefreshAsync().ConfigureAwait(true);
@@ -221,7 +247,7 @@ public sealed partial class AppsViewModel : ObservableObject
             if (Scope == AppScope.CurrentUser)
             {
                 var installed = await _apps.GetInstalledPackagesAsync().ConfigureAwait(true);
-                foreach (var item in Apps)
+                foreach (var item in _allApps)
                 {
                     item.SetCurrentUserState(AppsService.IsPresent(item.App, installed));
                 }
@@ -229,16 +255,72 @@ public sealed partial class AppsViewModel : ObservableObject
             else
             {
                 var provisioned = _apps.GetProvisionedPackages();
-                foreach (var item in Apps)
+                foreach (var item in _allApps)
                 {
                     item.SetSystemState(AppsService.IsPresent(item.App, provisioned));
                 }
             }
+
+            ApplyFilter();
         }
         finally
         {
             IsLoading = false;
         }
+    }
+
+    private void ApplyFilter()
+    {
+        var query = SearchText.Trim();
+        var terms = string.IsNullOrEmpty(query)
+            ? []
+            : query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        Apps.Clear();
+        foreach (var item in _allApps)
+        {
+            if (!MatchesStatusFilter(item) || !MatchesQuery(item, terms))
+            {
+                continue;
+            }
+
+            Apps.Add(item);
+        }
+
+        IsEmptyResult = _allApps.Count > 0 && Apps.Count == 0;
+        FilterSummary = Apps.Count == _allApps.Count
+            ? $"共 {_allApps.Count} 项"
+            : $"显示 {Apps.Count} / {_allApps.Count} 项";
+    }
+
+    private bool MatchesStatusFilter(StoreAppItemViewModel item) => StatusFilterIndex switch
+    {
+        1 => item.StatusKind is 1 or 2,
+        2 => item.StatusKind == 0,
+        _ => true
+    };
+
+    private static bool MatchesQuery(StoreAppItemViewModel item, string[] terms)
+    {
+        if (terms.Length == 0)
+        {
+            return true;
+        }
+
+        foreach (var term in terms)
+        {
+            var matched = item.Name.Contains(term, StringComparison.OrdinalIgnoreCase)
+                || (!string.IsNullOrEmpty(item.Description)
+                    && item.Description.Contains(term, StringComparison.OrdinalIgnoreCase))
+                || item.App.PackagePrefix.Contains(term, StringComparison.OrdinalIgnoreCase);
+
+            if (!matched)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void InstallApp(StoreAppItemViewModel item) => _apps.Install(item.App, UseWinGet);

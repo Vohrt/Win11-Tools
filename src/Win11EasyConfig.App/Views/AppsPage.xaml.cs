@@ -18,7 +18,30 @@ public sealed partial class AppsPage : Page
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+
+        if (e.Parameter is string query && !string.IsNullOrWhiteSpace(query))
+        {
+            ApplySearch(query);
+        }
+
         await ViewModel.LoadAsync();
+    }
+
+    public void ApplySearch(string query)
+    {
+        StatusFilterSelector.SelectedIndex = 0;
+        ViewModel.StatusFilterIndex = 0;
+        ViewModel.SearchText = query;
+    }
+
+    private void OnStatusFilterSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (ViewModel is null || StatusFilterSelector.SelectedIndex < 0)
+        {
+            return;
+        }
+
+        ViewModel.StatusFilterIndex = StatusFilterSelector.SelectedIndex;
     }
 
     private async void OnScopeSelectionChanged(object sender, SelectionChangedEventArgs e)
