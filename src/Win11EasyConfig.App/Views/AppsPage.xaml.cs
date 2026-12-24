@@ -55,9 +55,17 @@ public sealed partial class AppsPage : Page
         await ViewModel.RefreshAsync();
     }
 
+    private void OnActionInfoBarClosed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton)
+        {
+            ViewModel.ActionMessage = null;
+        }
+    }
+
     private async void OnUninstallClick(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { DataContext: StoreAppItemViewModel item })
+        if (sender is not FrameworkElement { Tag: StoreAppItemViewModel item })
         {
             return;
         }

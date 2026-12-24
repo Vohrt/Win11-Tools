@@ -28,7 +28,7 @@
         </ResourceDictionary>
     </Page.Resources>
 
-    <Grid Margin="28,12,28,0" RowDefinitions="Auto,Auto,Auto,Auto,*">
+    <Grid Margin="28,12,28,0" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
 
         <!-- Header -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
@@ -101,10 +101,19 @@
             Severity="Informational"
             Message="{x:Bind ViewModel.ScopeDescription, Mode=OneWay}" />
 
-        <muxc:ProgressBar Grid.Row="3" Margin="0,0,0,8" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
+        <muxc:InfoBar
+            Grid.Row="3"
+            Margin="0,0,0,8"
+            IsClosable="True"
+            IsOpen="{x:Bind ViewModel.HasActionMessage, Mode=OneWay}"
+            Severity="{x:Bind ViewModel.ActionSeverity, Mode=OneWay}"
+            Message="{x:Bind ViewModel.ActionMessage, Mode=OneWay}"
+            Closed="OnActionInfoBarClosed" />
+
+        <muxc:ProgressBar Grid.Row="4" Margin="0,0,0,8" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
 
         <!-- App grid: wide horizontal cards, wrapping into responsive columns -->
-        <Grid Grid.Row="4">
+        <Grid Grid.Row="5">
             <ScrollViewer Padding="0,0,12,24" VerticalScrollBarVisibility="Auto">
                 <muxc:ItemsRepeater ItemsSource="{x:Bind ViewModel.Apps}">
                     <muxc:ItemsRepeater.Layout>
@@ -124,22 +133,31 @@
                                 CornerRadius="8">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="12,10">
 
-                                    <!-- Round avatar with the app's first character -->
-                                    <Border
+                                    <!-- Official Microsoft Store icon (monogram fallback only if missing) -->
+                                    <Grid
                                         Grid.Column="0"
                                         Width="46"
                                         Height="46"
-                                        Background="{x:Bind AvatarBrush}"
-                                        CornerRadius="23"
-                                        VerticalAlignment="Top">
-                                        <TextBlock
-                                            FontSize="17"
-                                            FontWeight="SemiBold"
-                                            Foreground="White"
-                                            HorizontalAlignment="Center"
-                                            Text="{x:Bind AvatarText}"
-                                            VerticalAlignment="Center" />
-                                    </Border>
+                                        VerticalAlignment="Center">
+                                        <Border
+                                            Background="{x:Bind AvatarBrush}"
+                                            CornerRadius="10"
+                                            Visibility="{x:Bind ShowFallbackAvatar}">
+                                            <TextBlock
+                                                FontSize="17"
+                                                FontWeight="SemiBold"
+                                                Foreground="White"
+                                                HorizontalAlignment="Center"
+                                                Text="{x:Bind AvatarText}"
+                                                VerticalAlignment="Center" />
+                                        </Border>
+                                        <Image
+                                            Width="44"
+                                            Height="44"
+                                            Source="{x:Bind IconSource}"
+                                            Stretch="Uniform"
+                                            Visibility="{x:Bind HasIcon}" />
+                                    </Grid>
 
                                     <!-- Name + state pill, one-line description, actions -->
                                     <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
@@ -191,6 +209,7 @@
                                                 Padding="12,2"
                                                 FontSize="12"
                                                 Click="OnUninstallClick"
+                                                Tag="{x:Bind}"
                                                 Content="{x:Bind UninstallLabel, Mode=OneWay}"
                                                 IsEnabled="{x:Bind UninstallEnabled, Mode=OneWay}" />
                                         </StackPanel>

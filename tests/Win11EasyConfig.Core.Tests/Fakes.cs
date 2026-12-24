@@ -11,6 +11,10 @@ namespace Win11EasyConfig.Core.Tests;
 internal sealed class FakeRegistryService : IRegistryService
 {
     private readonly Dictionary<(string Key, string Name), object> _values = new();
+    private readonly Dictionary<string, IReadOnlyList<string>> _subKeys = new(StringComparer.OrdinalIgnoreCase);
+
+    public void SetSubKeys(string keyPath, IReadOnlyList<string> names) =>
+        _subKeys[keyPath] = names;
 
     public List<(string KeyPath, string ValueName, object? Value)> Writes { get; } = [];
 
@@ -68,7 +72,8 @@ internal sealed class FakeRegistryService : IRegistryService
         }
     }
 
-    public IReadOnlyList<string> GetSubKeyNames(string keyPath) => [];
+    public IReadOnlyList<string> GetSubKeyNames(string keyPath) =>
+        _subKeys.TryGetValue(keyPath, out var names) ? names : [];
 }
 
 /// <summary>Command runner that never executes anything; commands and launches are recorded.</summary>
@@ -80,12 +85,16 @@ internal sealed class FakeCommandRunner : ICommandRunner
 
     public List<string> PowerShellCommands { get; } = [];
 
+    public Func<string, CancellationToken, Task<CommandResult>>? CmdHandler { get; set; }
+
     public Func<string, CancellationToken, Task<CommandResult>>? PowerShellHandler { get; set; }
 
     public Task<CommandResult> RunCmdAsync(string command, CancellationToken cancellationToken = default)
     {
         CmdCommands.Add(command);
-        return Task.FromResult(new CommandResult(0, string.Empty, string.Empty));
+        return CmdHandler is not null
+            ? CmdHandler(command, cancellationToken)
+            : Task.FromResult(new CommandResult(0, string.Empty, string.Empty));
     }
 
     public Task<CommandResult> RunPowerShellAsync(string command, CancellationToken cancellationToken = default)

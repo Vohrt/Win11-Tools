@@ -73,7 +73,7 @@ public sealed partial class CategoryPage : Page
 
     private async void OnActionClick(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { DataContext: ActionCommandViewModel vm })
+        if (sender is not FrameworkElement { Tag: ActionCommandViewModel vm })
         {
             return;
         }

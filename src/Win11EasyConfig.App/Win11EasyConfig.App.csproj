@@ -37,6 +37,19 @@
   </ItemGroup>
 
   <!--
+    Ship official Store icons as plain content files copied alongside the executable rather than
+    PRI-indexed Content items, so multi-dot package names (e.g. Microsoft.Windows.Photos.png)
+    are never misinterpreted by MakePri as MRT resource qualifiers.
+  -->
+  <ItemGroup>
+    <Content Remove="Assets\AppIcons\*.png" />
+    <None Remove="Assets\AppIcons\*.png" />
+    <None Include="Assets\AppIcons\*.png"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
     The Windows App SDK metapackage drags in the Windows AI / Machine Learning runtime
     (onnxruntime.dll + DirectML.dll, ~38 MB) which this app never uses. Drop those files from the
     published output so both the folder and single-file publishes stay small. Matching by file name

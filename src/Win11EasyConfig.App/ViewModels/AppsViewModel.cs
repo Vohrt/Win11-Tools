@@ -1,9 +1,12 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.UI;
 using Win11EasyConfig.Core.Features;
+using Win11EasyConfig.Core.Tweaks;
 
 namespace Win11EasyConfig.App.ViewModels;
 
@@ -50,6 +53,7 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
         _parent = parent;
         App = app;
         AvatarBrush = CreateAvatarBrush(app.Name);
+        IconSource = LoadBundledIcon(app.IconKey);
     }
 
     public StoreApp App { get; }
@@ -60,10 +64,30 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
 
     public bool HasDescription => !string.IsNullOrWhiteSpace(App.Description);
 
-    /// <summary>First character shown in the round avatar (no per-app art is bundled).</summary>
+    public ImageSource? IconSource { get; }
+
+    public bool HasIcon => IconSource is not null;
+
+    public bool ShowFallbackAvatar => IconSource is null;
+
+    /// <summary>First character shown only if the bundled PNG icon is unavailable.</summary>
     public string AvatarText => App.Name.Length > 0 ? App.Name[..1].ToUpperInvariant() : "?";
 
     public SolidColorBrush AvatarBrush { get; }
+
+    private static BitmapImage? LoadBundledIcon(string iconKey)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcons", $"{iconKey}.png");
+        if (!File.Exists(path))
+        {
+            return null;
+        }
+
+        return new BitmapImage(new Uri(path))
+        {
+            DecodePixelWidth = 92
+        };
+    }
 
     private static readonly Color[] AvatarPalette =
     [
@@ -199,6 +223,15 @@ public sealed partial class AppsViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsEmptyResult { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasActionMessage))]
+    public partial string? ActionMessage { get; set; }
+
+    [ObservableProperty]
+    public partial InfoBarSeverity ActionSeverity { get; set; } = InfoBarSeverity.Informational;
+
+    public bool HasActionMessage => !string.IsNullOrEmpty(ActionMessage);
+
     public AppsViewModel(AppsService apps)
     {
         _apps = apps;
@@ -327,16 +360,23 @@ public sealed partial class AppsViewModel : ObservableObject
 
     public async Task UninstallAppAsync(StoreAppItemViewModel item)
     {
-        if (Scope == AppScope.CurrentUser)
+        ActionMessage = null;
+        TweakApplyResult result;
+        try
         {
-            await _apps.UninstallForUserAsync(item.App, AlsoRemoveProvisioned).ConfigureAwait(true);
+            result = Scope == AppScope.CurrentUser
+                ? await _apps.UninstallForUserAsync(item.App, AlsoRemoveProvisioned).ConfigureAwait(true)
+                : await _apps.RemoveProvisionedAsync(item.App).ConfigureAwait(true);
         }
-        else
+        catch (Exception ex)
         {
-            await _apps.RemoveProvisionedAsync(item.App).ConfigureAwait(true);
+            result = TweakApplyResult.Fail(ex.Message);
         }
 
         await RefreshAsync().ConfigureAwait(true);
+
+        ActionSeverity = result.Success ? InfoBarSeverity.Success : InfoBarSeverity.Error;
+        ActionMessage = result.Message;
     }
 
     /// <summary>Returns the confirmation text for an uninstall, or null to proceed without asking.</summary>

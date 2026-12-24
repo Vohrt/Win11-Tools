@@ -236,6 +236,7 @@
                                         <Button
                                             HorizontalAlignment="Stretch"
                                             Click="OnActionClick"
+                                            Tag="{x:Bind}"
                                             Content="{x:Bind Title}"
                                             IsEnabled="{x:Bind CanExecute, Mode=OneWay}" />
                                         <muxc:ProgressRing
