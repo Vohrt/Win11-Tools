@@ -146,7 +146,7 @@ public class FeatureExpansionTests
             {
                 if (cmd == "powercfg /list")
                 {
-                    return Task.FromResult(new CommandResult(0, "电源方案 GUID: 381b4222-f694-41f0-9685-ff5bb260df5e  (平衡) *", string.Empty));
+                    return Task.FromResult(new CommandResult(0, "电源方案 GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (平衡) *", string.Empty));
                 }
 
                 if (cmd.StartsWith("powercfg -duplicatescheme", StringComparison.Ordinal))
@@ -187,6 +187,19 @@ public class FeatureExpansionTests
         Assert.True(result.Success);
         Assert.DoesNotContain(runner.CmdCommands, c => c.Contains("-duplicatescheme", StringComparison.Ordinal));
         Assert.Contains(runner.CmdCommands, c => c == $"powercfg /setactive {existingGuid}");
+    }
+
+    [Fact]
+    public async Task Restore_balanced_power_action_uses_the_exact_scheme_balanced_guid()
+    {
+        var runner = new FakeCommandRunner();
+        var catalog = TestCatalog.Create(commandRunner: runner);
+        var action = catalog.AllActions.Single(a => a.Id == "action.restoreBalancedPower");
+
+        var result = await action.ExecuteAsync(TestContext.Current.CancellationToken);
+
+        Assert.True(result.Success);
+        Assert.Contains(runner.CmdCommands, c => c == "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e");
     }
 
     [Fact]

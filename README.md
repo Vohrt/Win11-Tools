@@ -71,7 +71,7 @@ Win11 Tools New/
 │     │                               # AppsViewModel / SystemInfoViewModel + Settings/* 四类卡片 VM
 │     └─ Views/                       # CategoryPage（通用分类页）/ EdgePage / AppsPage / SystemInfoPage
 └─ tests/
-   └─ Win11EasyConfig.Core.Tests/     # Core 单元测试（xunit v3，76 个用例，全部基于假实现）
+   └─ Win11EasyConfig.Core.Tests/     # Core 单元测试（xunit v3，77 个用例，全部基于假实现）
 ```
 
 ## 架构要点
@@ -117,7 +117,7 @@ factory.Policy(
 # 生成整个解决方案
 dotnet build Win11EasyConfig.slnx -c Release
 
-# 运行 Core 单元测试（xunit v3 / Microsoft.Testing.Platform，76 个用例）
+# 运行 Core 单元测试（xunit v3 / Microsoft.Testing.Platform，77 个用例）
 dotnet test --project tests/Win11EasyConfig.Core.Tests -c Release
 
 # 发布为可直接分发的自包含目录
