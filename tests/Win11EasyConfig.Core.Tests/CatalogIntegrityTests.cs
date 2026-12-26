@@ -14,22 +14,25 @@ public class CatalogIntegrityTests
     [Fact]
     public void Totals_match_the_documented_set()
     {
-        Assert.Equal(57, Catalog.AllTweaks.Count);
-        Assert.Equal(6, Catalog.AllChoices.Count);
+        Assert.Equal(77, Catalog.AllTweaks.Count);
+        Assert.Equal(7, Catalog.AllChoices.Count);
         Assert.Equal(2, Catalog.AllNumerics.Count);
-        Assert.Equal(25, Catalog.AllActions.Count);
+        Assert.Equal(33, Catalog.AllActions.Count);
     }
 
     [Fact]
-    public void Category_distribution_matches_the_original()
+    public void Category_distribution_matches_the_catalog()
     {
-        Assert.Equal(8, Catalog.TweaksIn(TweakCategory.System).Count);
+        Assert.Equal(9, Catalog.TweaksIn(TweakCategory.System).Count);
         Assert.Equal(7, Catalog.TweaksIn(TweakCategory.Advanced).Count);
-        Assert.Equal(14, Catalog.TweaksIn(TweakCategory.Explorer).Count);
+        Assert.Equal(15, Catalog.TweaksIn(TweakCategory.Explorer).Count);
         Assert.Equal(6, Catalog.TweaksIn(TweakCategory.Taskbar).Count);
-        Assert.Equal(11, Catalog.TweaksIn(TweakCategory.Privacy).Count);
-        Assert.Equal(10, Catalog.TweaksIn(TweakCategory.Performance).Count);
+        Assert.Equal(25, Catalog.TweaksIn(TweakCategory.Privacy).Count);
+        Assert.Equal(14, Catalog.TweaksIn(TweakCategory.Performance).Count);
         Assert.Single(Catalog.TweaksIn(TweakCategory.Network));
+
+        Assert.Equal(4, Catalog.ActionsIn(TweakCategory.Performance).Count);
+        Assert.Equal(10, Catalog.ActionsIn(TweakCategory.Network).Count);
     }
 
     [Fact]

@@ -22,6 +22,17 @@ public sealed record EdgeOverview(
 public enum EdgeChannel { Stable, Beta, Dev, Canary }
 
 /// <summary>
+/// A reversible Edge Group Policy toggle stored under HKLM\SOFTWARE\Policies\Microsoft\Edge.
+/// Positive semantics: enabled removes the restricting policy; disabled writes <see cref="OffValue"/>.
+/// </summary>
+public sealed record EdgePolicyItem(
+    string Id,
+    string Title,
+    string Description,
+    string ValueName,
+    int OffValue);
+
+/// <summary>
 /// Edge and WebView2 management. Install/upgrade downloads the official installers;
 /// uninstall performs a forced cleanup of every channel and the WebView2 runtime.
 /// </summary>
@@ -43,6 +54,49 @@ public sealed class EdgeService(IRegistryService registry, ICommandRunner runner
     };
 
     private const string WebView2Url = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
+
+    public static IReadOnlyList<EdgePolicyItem> Policies { get; } =
+    [
+        new("edge.startupBoost", "Edge 启动增强（StartupBoost）",
+            "建议关闭。关闭后通过策略禁用 StartupBoost，Edge 不再开机常驻后台。",
+            "StartupBoostEnabled", OffValue: 0),
+        new("edge.sidebar", "Edge 侧边栏与 Copilot 按钮",
+            "建议关闭。关闭后隐藏右侧边栏与 Copilot 图标，减少界面干扰。",
+            "HubsSidebarEnabled", OffValue: 0),
+        new("edge.newTabContent", "新标签页微软资讯流与推广内容",
+            "建议关闭。关闭后新标签页不再加载 MSN 新闻资讯与推广卡片。",
+            "NewTabPageContentEnabled", OffValue: 0),
+        new("edge.shoppingAssistant", "Edge 购物助手（比价与优惠券）",
+            "建议关闭。关闭购物网站自动弹出的比价与优惠券提示。",
+            "EdgeShoppingAssistantEnabled", OffValue: 0),
+        new("edge.backgroundMode", "关闭窗口后继续在后台运行",
+            "建议关闭。关闭全部 Edge 窗口后彻底结束后台扩展与进程。",
+            "BackgroundModeEnabled", OffValue: 0),
+        new("edge.recommendations", "Edge 功能推荐与弹窗提示",
+            "建议关闭。禁止 Edge 弹出“使用推荐设置”和功能推广引导。",
+            "ShowRecommendationsEnabled", OffValue: 0),
+        new("edge.firstRunExperience", "首次运行欢迎引导体验",
+            "建议关闭。关闭后新建配置文件或首次启动 Edge 时跳过欢迎向导。",
+            "HideFirstRunExperience", OffValue: 1),
+        new("edge.diagnosticData", "Edge 诊断与使用数据上报",
+            "建议关闭。停止向微软发送 Edge 使用统计与诊断遥测数据。",
+            "DiagnosticData", OffValue: 0)
+    ];
+
+    public bool GetPolicyEnabled(EdgePolicyItem policy) =>
+        registry.GetInt(EdgePolicyKey, policy.ValueName) != policy.OffValue;
+
+    public void SetPolicyEnabled(EdgePolicyItem policy, bool enabled)
+    {
+        if (enabled)
+        {
+            registry.DeleteValue(EdgePolicyKey, policy.ValueName);
+        }
+        else
+        {
+            registry.SetInt(EdgePolicyKey, policy.ValueName, policy.OffValue);
+        }
+    }
 
     public EdgeOverview GetOverview()
     {

@@ -67,6 +67,12 @@ internal static class ExplorerTweaks
             "explorer.showOfficeFiles", "显示来自 office.com 的文件", TweakCategory.Explorer,
             ExplorerKey, "ShowCloudFilesInQuickAccess", onValue: 1, offValue: 0, defaultWhenMissing: 1);
 
+        yield return factory.Value(
+            "explorer.syncProviderNotifications", "文件资源管理器同步推广通知", TweakCategory.Explorer,
+            AdvancedKey, "ShowSyncProviderNotifications", onValue: 1, offValue: 0, defaultWhenMissing: 1,
+            description: "建议关闭。去除文件资源管理器顶部横幅中的 OneDrive / Microsoft 365 推广提示。",
+            effect: EffectScope.RestartExplorer);
+
         yield return factory.Custom(
             "explorer.removeShortcutArrow", "显示快捷方式的小箭头", TweakCategory.Explorer,
             reg => reg.GetString(ShellIconsKey, "29") == BlankIcon ? TweakState.Off : TweakState.On,

@@ -1,8 +1,69 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Win11EasyConfig.Core.Features;
 
 namespace Win11EasyConfig.App.ViewModels;
+
+/// <summary>One reversible Edge policy toggle card on <c>EdgePage</c>.</summary>
+public sealed partial class EdgePolicyItemViewModel : ObservableObject
+{
+    private readonly EdgeService _edge;
+    private readonly Action<string> _reportMessage;
+    private bool _suppressApply;
+
+    [ObservableProperty]
+    public partial bool IsOn { get; set; } = true;
+
+    [ObservableProperty]
+    public partial bool IsEnabled { get; set; } = true;
+
+    public EdgePolicyItemViewModel(EdgeService edge, EdgePolicyItem policy, Action<string> reportMessage)
+    {
+        _edge = edge;
+        Policy = policy;
+        _reportMessage = reportMessage;
+    }
+
+    public EdgePolicyItem Policy { get; }
+
+    public string Title => Policy.Title;
+
+    public string Description => Policy.Description;
+
+    public void Refresh()
+    {
+        _suppressApply = true;
+        IsOn = _edge.GetPolicyEnabled(Policy);
+        _suppressApply = false;
+    }
+
+    partial void OnIsOnChanged(bool value)
+    {
+        if (_suppressApply)
+        {
+            return;
+        }
+
+        try
+        {
+            _edge.SetPolicyEnabled(Policy, value);
+            var actual = _edge.GetPolicyEnabled(Policy);
+            _suppressApply = true;
+            IsOn = actual;
+            _suppressApply = false;
+
+            _reportMessage(actual
+                ? $"已恢复「{Title}」为默认启用状态，重启 Edge 后生效。"
+                : $"已通过策略关闭「{Title}」，重启 Edge 后生效。");
+        }
+        catch (Exception ex)
+        {
+            Refresh();
+            _reportMessage($"修改「{Title}」失败：{ex.Message}");
+        }
+    }
+}
 
 /// <summary>Backs the Edge / WebView2 management page.</summary>
 public sealed partial class EdgeViewModel : ObservableObject
@@ -28,9 +89,6 @@ public sealed partial class EdgeViewModel : ObservableObject
     public partial string UserWebView2Status { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial bool StartupBoostEnabled { get; set; } = true;
-
-    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsIdle))]
     public partial bool IsBusy { get; set; }
 
@@ -38,16 +96,28 @@ public sealed partial class EdgeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasMessage))]
     public partial string? Message { get; set; }
 
-    private bool _suppressBoostApply;
-
     public EdgeViewModel(EdgeService edge)
     {
         _edge = edge;
+        foreach (var policy in EdgeService.Policies)
+        {
+            Policies.Add(new EdgePolicyItemViewModel(edge, policy, msg => Message = msg));
+        }
     }
+
+    public ObservableCollection<EdgePolicyItemViewModel> Policies { get; } = [];
 
     public bool IsIdle => !IsBusy;
 
     public bool HasMessage => !string.IsNullOrEmpty(Message);
+
+    partial void OnIsBusyChanged(bool value)
+    {
+        foreach (var item in Policies)
+        {
+            item.IsEnabled = !value;
+        }
+    }
 
     [RelayCommand]
     public Task LoadAsync()
@@ -80,17 +150,6 @@ public sealed partial class EdgeViewModel : ObservableObject
             var ok = await _edge.UninstallGlobalWebView2Async().ConfigureAwait(true);
             Message = ok ? "已卸载全局 WebView2 运行时。" : "未检测到全局 WebView2 运行时。";
         }, successMessage: null);
-
-    partial void OnStartupBoostEnabledChanged(bool value)
-    {
-        if (_suppressBoostApply)
-        {
-            return;
-        }
-
-        _edge.SetStartupBoostEnabled(value);
-        Message = value ? "已恢复 Edge 启动增强默认设置。" : "已禁用 Edge 启动增强。";
-    }
 
     private async Task RunAsync(Func<Task> action, string? successMessage)
     {
@@ -132,9 +191,10 @@ public sealed partial class EdgeViewModel : ObservableObject
             GlobalWebView2Status = overview.GlobalWebView2.DisplayStatus;
             UserWebView2Status = overview.UserWebView2.DisplayStatus;
 
-            _suppressBoostApply = true;
-            StartupBoostEnabled = overview.StartupBoostEnabled;
-            _suppressBoostApply = false;
+            foreach (var item in Policies)
+            {
+                item.Refresh();
+            }
         }
         catch (Exception ex)
         {

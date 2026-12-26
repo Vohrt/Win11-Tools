@@ -1,5 +1,6 @@
 using Win11EasyConfig.Core.Abstractions;
 using Win11EasyConfig.Core.Models;
+using Win11EasyConfig.Core.Settings;
 using Win11EasyConfig.Core.Tweaks;
 
 namespace Win11EasyConfig.Core.Catalog;
@@ -13,6 +14,7 @@ internal static class SystemTweaks
     private const string WindowsSearchPolicyKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Windows Search";
     private const string DshKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Dsh";
     private const string WindowsUpdatePolicyKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate";
+    private const string WindowsUpdateAuKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU";
     private const string SqmClientKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows";
     private const string UpdateUxKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings";
 
@@ -98,6 +100,15 @@ internal static class SystemTweaks
             ],
             description: "关闭后将把 Windows 更新暂停至 2042 年，相当于长期停止接收更新。");
 
+        yield return factory.Policy(
+            "system.autoRebootAfterUpdate",
+            "有用户登录时允许更新后自动重启",
+            TweakCategory.System,
+            WindowsUpdateAuKey,
+            "NoAutoRebootWithLoggedOnUsers",
+            offValue: 1,
+            description: "建议关闭。关闭后在您登录使用期间，Windows 更新不会在后台强制重启电脑。");
+
         yield return new ServiceTweak(
             "system.pcaSvc",
             "程序兼容性助手服务（PcaSvc）",
@@ -116,6 +127,55 @@ internal static class SystemTweaks
             "DPS")
         {
             Description = "提供 Windows 组件的问题检测与疑难解答。普通用户可以禁用。"
+        };
+    }
+
+    public static IEnumerable<IChoiceSetting> CreateChoices(IRegistryService registry)
+    {
+        yield return new DelegateChoiceSetting(
+            "system.updateChannel",
+            "Windows 更新延迟策略",
+            TweakCategory.System,
+            [
+                new ChoiceOption("默认（按微软节奏接收全部更新）", 0),
+                new ChoiceOption("仅安全优先（功能更新延后 365 天，质量更新延后 4 天）", 1)
+            ],
+            read: () =>
+            {
+                var deferFeature = registry.GetInt(WindowsUpdatePolicyKey, "DeferFeatureUpdates") == 1
+                    && (registry.GetInt(WindowsUpdatePolicyKey, "DeferFeatureUpdatesPeriodInDays") ?? 0) >= 365;
+                var deferQuality = registry.GetInt(WindowsUpdatePolicyKey, "DeferQualityUpdates") == 1
+                    && (registry.GetInt(WindowsUpdatePolicyKey, "DeferQualityUpdatesPeriodInDays") ?? 0) >= 4;
+                return Task.FromResult(deferFeature && deferQuality ? 1 : 0);
+            },
+            write: index =>
+            {
+                try
+                {
+                    if (index == 1)
+                    {
+                        registry.SetInt(WindowsUpdatePolicyKey, "DeferFeatureUpdates", 1);
+                        registry.SetInt(WindowsUpdatePolicyKey, "DeferFeatureUpdatesPeriodInDays", 365);
+                        registry.SetInt(WindowsUpdatePolicyKey, "DeferQualityUpdates", 1);
+                        registry.SetInt(WindowsUpdatePolicyKey, "DeferQualityUpdatesPeriodInDays", 4);
+                    }
+                    else
+                    {
+                        registry.DeleteValue(WindowsUpdatePolicyKey, "DeferFeatureUpdates");
+                        registry.DeleteValue(WindowsUpdatePolicyKey, "DeferFeatureUpdatesPeriodInDays");
+                        registry.DeleteValue(WindowsUpdatePolicyKey, "DeferQualityUpdates");
+                        registry.DeleteValue(WindowsUpdatePolicyKey, "DeferQualityUpdatesPeriodInDays");
+                    }
+
+                    return Task.FromResult(TweakApplyResult.Ok());
+                }
+                catch (Exception ex)
+                {
+                    return Task.FromResult(TweakApplyResult.Fail(ex.Message));
+                }
+            })
+        {
+            Description = "推荐选择“仅安全优先”：持续接收安全补丁，同时延后大版本和刚发布的质量更新以避开早期故障（专业版及以上生效）。"
         };
     }
 }

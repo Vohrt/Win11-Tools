@@ -57,18 +57,21 @@ Win11 Tools New/
 │  │     ├─ ExplorerExtras.cs         # 资源管理器下拉选项 + 功能按钮
 │  │     ├─ PrivacyTweaks.cs          # 隐私
 │  │     ├─ PrivacyExtras.cs          # 隐私相关功能按钮（搜索防火墙规则等）
-│  │     ├─ PerformanceTweaks.cs      # 休眠、内存管理、远程访问
+│  │     ├─ PerformanceTweaks.cs      # 休眠、内存管理、电源游戏优化与远程访问
+│  │     ├─ NetworkExtras.cs          # 防火墙、网络栈修复与公共 DNS 快捷设置
 │  │     └─ TweakCatalog.cs           # 汇总入口
 │  └─ Win11EasyConfig.App/            # WinUI 3 应用
 │     ├─ AppHost.cs                   # 依赖注入组合根
 │     ├─ App.xaml(.cs)
-│     ├─ MainWindow.xaml(.cs)         # NavigationView 外壳
+│     ├─ MainWindow.xaml(.cs)         # NavigationView 外壳（含全局搜索与待生效提示条）
 │     ├─ app.manifest                 # requireAdministrator + PerMonitorV2 DPI
+│     ├─ Assets/AppIcons/             # 60 项商店应用的微软官方图标
+│     ├─ Services/                    # PendingEffectsService（纯内存态待生效变更追踪）
 │     ├─ ViewModels/                  # CategoryPageViewModel / EdgeViewModel /
 │     │                               # AppsViewModel / SystemInfoViewModel + Settings/* 四类卡片 VM
 │     └─ Views/                       # CategoryPage（通用分类页）/ EdgePage / AppsPage / SystemInfoPage
 └─ tests/
-   └─ Win11EasyConfig.Core.Tests/     # Core 单元测试（xunit v3，34 个用例，全部基于假实现）
+   └─ Win11EasyConfig.Core.Tests/     # Core 单元测试（xunit v3，76 个用例，全部基于假实现）
 ```
 
 ## 架构要点
@@ -103,9 +106,10 @@ factory.Policy(
 **4. Core 不依赖 UI，且有单元测试兜底**
 
 `Win11EasyConfig.Core` 可独立引用与测试；`tests/Win11EasyConfig.Core.Tests` 基于假实现
-（假注册表 / 假命令执行器 / 假服务管理器）覆盖：目录完整性（57 开关 + 6 下拉 + 2 数值 +
-25 动作 = 90 项、联动引用、只读契约）、「自动隐藏任务栏」的状态读取与位翻转、
-注册表引擎的探测与写入语义、商店应用清单（61 项）。
+（假注册表 / 假命令执行器 / 假服务管理器）覆盖：目录完整性（77 开关 + 7 下拉 + 2 数值 +
+33 动作 = 119 项，外加 Edge 8 项可逆精简策略、联动引用、只读契约）、位保真开关
+（自动隐藏任务栏、粘滞键快捷键）、注册表引擎的探测与写入语义、MMAgent 并发读取合并、
+商店应用清单（60 项及内置图标完整性）。
 
 ## 生成与运行
 
@@ -113,7 +117,7 @@ factory.Policy(
 # 生成整个解决方案
 dotnet build Win11EasyConfig.slnx -c Release
 
-# 运行 Core 单元测试（xunit v3 / Microsoft.Testing.Platform，34 个用例）
+# 运行 Core 单元测试（xunit v3 / Microsoft.Testing.Platform，76 个用例）
 dotnet test --project tests/Win11EasyConfig.Core.Tests -c Release
 
 # 发布为可直接分发的自包含目录
@@ -131,3 +135,13 @@ dotnet publish src/Win11EasyConfig.App/Win11EasyConfig.App.csproj -c Release
 - 本工具会修改系统设置，请在更改前阅读每项的说明文字。
 - 需要管理员权限；未提权时标题栏会给出提示，且部分状态（如内存管理相关项）无法读取。
 - 部分设置可能被微软 UCPD 驱动拦截，此时开关会回弹并提示失败。
+
+## Star History
+
+<a href="https://star-history.com/#Vohrt/Win11-Tools&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Vohrt/Win11-Tools&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Vohrt/Win11-Tools&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Vohrt/Win11-Tools&type=Date" />
+  </picture>
+</a>

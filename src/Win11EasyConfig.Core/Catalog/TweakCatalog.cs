@@ -35,13 +35,16 @@ public sealed class TweakCatalog
                 .. SystemTweaks.Create(factory, serviceManager),
                 .. AdvancedTweaks.Create(factory, commandRunner),
                 .. ExplorerTweaks.Create(factory, registry, windowsInfo),
-                .. PrivacyTweaks.Create(factory, windowsInfo),
-                .. PerformanceTweaks.Create(factory, commandRunner, serviceManager, mmAgentReader)
+                .. PrivacyTweaks.Create(factory, windowsInfo, serviceManager),
+                .. PerformanceTweaks.Create(factory, registry, commandRunner, serviceManager, mmAgentReader)
             ];
         });
 
         _choices = new Lazy<IReadOnlyList<IChoiceSetting>>(() =>
-            [.. ExplorerExtras.CreateChoices(registry)]);
+        [
+            .. SystemTweaks.CreateChoices(registry),
+            .. ExplorerExtras.CreateChoices(registry)
+        ]);
 
         _numerics = new Lazy<IReadOnlyList<INumericSetting>>(() =>
             [.. PerformanceTweaks.CreateNumeric(commandRunner, registry, mmAgentReader)]);
@@ -50,7 +53,8 @@ public sealed class TweakCatalog
         [
             .. ExplorerExtras.CreateActions(commandRunner, shell),
             .. PrivacyExtras.CreateActions(commandRunner),
-            .. PerformanceTweaks.CreateActions(commandRunner)
+            .. PerformanceTweaks.CreateActions(commandRunner),
+            .. NetworkExtras.CreateActions(commandRunner)
         ]);
     }
 

@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 版本号（例如 1.4.1）
+        description: 版本号（例如 1.5.0）
         required: true
-        default: 1.4.1
+        default: 1.5.0
         type: string
       prerelease:
         description: 标记为预发布版本

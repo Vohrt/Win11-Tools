@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Win11EasyConfig.Core.Abstractions;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Settings;
@@ -24,9 +25,16 @@ internal static class PerformanceTweaks
     private const string TerminalServerKey = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server";
     private const string RdpTcpKey = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp";
     private const string UcpdServiceKey = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\UCPD";
+    private const string GraphicsDriversKey = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers";
+    private const string GameBarKey = @"HKEY_CURRENT_USER\Software\Microsoft\GameBar";
+    private const string MouseKey = @"HKEY_CURRENT_USER\Control Panel\Mouse";
+
+    private const string UltimatePerformanceTemplateGuid = "e9a42b02-d5df-448d-aa00-03f14749eb61";
+    private const string BalancedPowerPlanGuid = "381b4222-f694-41f0-9685-ff5bb260df5e";
 
     public static IEnumerable<ITweak> Create(
         TweakFactory factory,
+        IRegistryService registry,
         ICommandRunner runner,
         IWindowsServiceManager services,
         MemoryAgentSnapshotReader mmAgentReader)
@@ -87,6 +95,55 @@ internal static class PerformanceTweaks
             [RegistryWrite.Int(UcpdServiceKey, "Start", 4)],
             description: "UCPD 驱动会拦截对部分注册表项的修改。若某些设置总是失败，可关闭它并重启电脑后再试。",
             effect: EffectScope.Reboot);
+
+        // ---- Gaming & input responsiveness (F5) ----
+        yield return factory.Value(
+            "performance.hags", "硬件加速 GPU 计划（HAGS）", TweakCategory.Performance,
+            GraphicsDriversKey, "HwSchMode", onValue: 2, offValue: 1, defaultWhenMissing: 1,
+            description: "让显卡直接管理显存调度以降低延迟并支持 DLSS 帧生成；若旧显卡开启后出现异常可关闭。",
+            effect: EffectScope.Reboot);
+
+        yield return factory.Custom(
+            "performance.gameMode", "Windows 游戏模式", TweakCategory.Performance,
+            reg => (reg.GetInt(GameBarKey, "AutoGameModeEnabled") ?? 1) == 0
+                   && (reg.GetInt(GameBarKey, "AllowAutoGameMode") ?? 1) == 0
+                ? TweakState.Off
+                : TweakState.On,
+            onWrites:
+            [
+                RegistryWrite.Int(GameBarKey, "AutoGameModeEnabled", 1),
+                RegistryWrite.Int(GameBarKey, "AllowAutoGameMode", 1)
+            ],
+            offWrites:
+            [
+                RegistryWrite.Int(GameBarKey, "AutoGameModeEnabled", 0),
+                RegistryWrite.Int(GameBarKey, "AllowAutoGameMode", 0)
+            ],
+            description: "游玩游戏时优先分配系统资源并减少后台更新干扰，游戏玩家建议开启。");
+
+        yield return factory.Custom(
+            "performance.mouseAcceleration", "鼠标加速（提高指针精确度）", TweakCategory.Performance,
+            reg => reg.GetString(MouseKey, "MouseSpeed") == "0" ? TweakState.Off : TweakState.On,
+            onWrites:
+            [
+                RegistryWrite.String(MouseKey, "MouseSpeed", "1"),
+                RegistryWrite.String(MouseKey, "MouseThreshold1", "6"),
+                RegistryWrite.String(MouseKey, "MouseThreshold2", "10")
+            ],
+            offWrites:
+            [
+                RegistryWrite.String(MouseKey, "MouseSpeed", "0"),
+                RegistryWrite.String(MouseKey, "MouseThreshold1", "0"),
+                RegistryWrite.String(MouseKey, "MouseThreshold2", "0")
+            ],
+            description: "FPS 游戏玩家通常建议关闭，以获得 1:1 线性鼠标移动手感。",
+            effect: EffectScope.SignOut);
+
+        yield return new StickyKeysShortcutTweak(registry)
+        {
+            Description = "关闭后在游戏中连按五次 Shift 不再弹出“是否启用粘滞键”打断全屏画面。",
+            Effect = EffectScope.SignOut
+        };
     }
 
     public static IEnumerable<INumericSetting> CreateNumeric(
@@ -151,31 +208,54 @@ internal static class PerformanceTweaks
 
     public static IEnumerable<IActionCommand> CreateActions(ICommandRunner runner)
     {
-        yield return new ActionCommand("action.firewallStatus", "防火墙状态…", TweakCategory.Performance, "网络与诊断",
-            _ => { runner.Launch("firewall.cpl"); return Task.FromResult(TweakApplyResult.Ok()); });
-
-        yield return new ActionCommand("action.firewallRules", "防火墙规则设置…", TweakCategory.Performance, "网络与诊断",
-            _ => { runner.Launch("wf.msc"); return Task.FromResult(TweakApplyResult.Ok()); });
-
-        yield return new ActionCommand("action.flushDns", "刷新 DNS 解析缓存", TweakCategory.Performance, "网络与诊断",
+        // --- Power plans (F5) ---
+        yield return new ActionCommand("action.enableUltimatePerformance", "启用“卓越性能”电源计划", TweakCategory.Performance, "电源方案",
             async ct =>
             {
-                await runner.RunCmdAsync("ipconfig /flushdns", ct).ConfigureAwait(false);
-                return new TweakApplyResult(true, "DNS 解析缓存已刷新。");
-            });
+                var listResult = await runner.RunCmdAsync("powercfg /list", ct).ConfigureAwait(false);
+                var existingGuid = FindUltimatePerformanceGuid(listResult.Output);
 
-        yield return new ActionCommand("action.editHosts", "修改 HOSTS 文件", TweakCategory.Performance, "网络与诊断",
-            _ =>
+                if (existingGuid is null)
+                {
+                    var dup = await runner.RunCmdAsync($"powercfg -duplicatescheme {UltimatePerformanceTemplateGuid}", ct)
+                        .ConfigureAwait(false);
+                    existingGuid = ExtractGuid(dup.Output);
+                    if (dup.ExitCode != 0 || existingGuid is null)
+                    {
+                        var detail = dup.Output.Trim();
+                        return TweakApplyResult.Fail(string.IsNullOrEmpty(detail)
+                            ? "创建卓越性能电源计划失败（部分现代待机设备可能不支持）。"
+                            : $"创建卓越性能电源计划失败：{detail}");
+                    }
+                }
+
+                var activate = await runner.RunCmdAsync($"powercfg /setactive {existingGuid}", ct).ConfigureAwait(false);
+                return activate.ExitCode == 0
+                    ? new TweakApplyResult(true, "已切换到“卓越性能”电源计划。")
+                    : TweakApplyResult.Fail($"切换电源计划失败：{activate.Output.Trim()}");
+            })
+        {
+            Description = "解锁并启用隐藏的“卓越性能”电源计划，适合台式机或插电游戏场景。"
+        };
+
+        yield return new ActionCommand("action.restoreBalancedPower", "恢复“平衡”电源计划", TweakCategory.Performance, "电源方案",
+            async ct =>
             {
-                var hosts = Path.Combine(Environment.SystemDirectory, "drivers", "etc", "hosts");
-                runner.Launch("notepad.exe", $"\"{hosts}\"");
-                return Task.FromResult(TweakApplyResult.Ok());
-            });
+                var activate = await runner.RunCmdAsync($"powercfg /setactive {BalancedPowerPlanGuid}", ct)
+                    .ConfigureAwait(false);
+                return activate.ExitCode == 0
+                    ? new TweakApplyResult(true, "已恢复为系统默认的“平衡”电源计划。")
+                    : TweakApplyResult.Fail($"恢复电源计划失败：{activate.Output.Trim()}");
+            })
+        {
+            Description = "切回 Windows 默认的“平衡”电源计划，兼顾性能与待机功耗。"
+        };
 
-        yield return new ActionCommand("action.eventViewer", "事件查看器…", TweakCategory.Performance, "网络与诊断",
+        // --- System diagnostics ---
+        yield return new ActionCommand("action.eventViewer", "事件查看器…", TweakCategory.Performance, "系统诊断",
             _ => { runner.Launch("eventvwr.msc"); return Task.FromResult(TweakApplyResult.Ok()); });
 
-        yield return new ActionCommand("action.clearEventLogs", "清除系统日志", TweakCategory.Performance, "网络与诊断",
+        yield return new ActionCommand("action.clearEventLogs", "清除系统日志", TweakCategory.Performance, "系统诊断",
             async ct =>
             {
                 await runner.RunPowerShellAsync(
@@ -187,6 +267,66 @@ internal static class PerformanceTweaks
             ConfirmationMessage = "这将清空 Windows 事件日志中的全部记录，且无法恢复。是否继续？",
             IsDestructive = true
         };
+    }
+
+    private static string? FindUltimatePerformanceGuid(string powerCfgListOutput)
+    {
+        foreach (var line in powerCfgListOutput.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (line.Contains("卓越性能", StringComparison.OrdinalIgnoreCase)
+                || line.Contains("Ultimate Performance", StringComparison.OrdinalIgnoreCase)
+                || line.Contains(UltimatePerformanceTemplateGuid, StringComparison.OrdinalIgnoreCase))
+            {
+                var guid = ExtractGuid(line);
+                if (guid is not null)
+                {
+                    return guid;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static string? ExtractGuid(string text)
+    {
+        var match = Regex.Match(text, @"[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}");
+        return match.Success ? match.Value : null;
+    }
+}
+
+/// <summary>
+/// Controls bit 2 (SKF_HOTKEYACTIVE = 4) of <c>Control Panel\Accessibility\StickyKeys\Flags</c>
+/// while preserving every other accessibility flag bit.
+/// </summary>
+internal sealed class StickyKeysShortcutTweak(IRegistryService registry)
+    : TweakBase("performance.stickyKeysShortcut", "连按五次 Shift 弹出粘滞键提示", TweakCategory.Performance)
+{
+    private const string StickyKeysKey = @"HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys";
+    private const int DefaultFlags = 510;
+    private const int HotKeyActiveBit = 4;
+
+    public override Task<TweakState> GetStateAsync(CancellationToken cancellationToken = default)
+    {
+        var raw = registry.GetString(StickyKeysKey, "Flags");
+        var flags = int.TryParse(raw, out var parsed) ? parsed : DefaultFlags;
+        return Task.FromResult((flags & HotKeyActiveBit) != 0 ? TweakState.On : TweakState.Off);
+    }
+
+    public override Task<TweakApplyResult> ApplyAsync(bool enable, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var raw = registry.GetString(StickyKeysKey, "Flags");
+            var current = int.TryParse(raw, out var parsed) ? parsed : DefaultFlags;
+            var updated = enable ? (current | HotKeyActiveBit) : (current & ~HotKeyActiveBit);
+            registry.SetString(StickyKeysKey, "Flags", updated.ToString());
+            return Task.FromResult(TweakApplyResult.Ok());
+        }
+        catch (Exception ex)
+        {
+            return Task.FromResult(TweakApplyResult.Fail(ex.Message));
+        }
     }
 }
 

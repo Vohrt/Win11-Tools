@@ -277,7 +277,15 @@ public sealed partial class MainWindow : Window
         }
 
         items.Add(new SearchEntry("Edge 安装与更新 / WebView2 管理", "Edge 管理", "Edge", "Edge Stable Beta Dev Canary WebView2 浏览器 更新"));
-        items.Add(new SearchEntry("Edge 启动增强（StartupBoost）", "Edge 管理", "Edge", "Edge 启动增强 StartupBoost 后台常驻"));
+        foreach (var policy in EdgeService.Policies)
+        {
+            items.Add(new SearchEntry(
+                policy.Title,
+                "Edge 管理 · 精简策略",
+                "Edge",
+                $"{policy.Title} {policy.Description} {policy.ValueName} Edge"));
+        }
+
         items.Add(new SearchEntry("禁止 Edge 自动更新", "Edge 管理", "Edge", "Edge 自动更新 禁止 EdgeUpdate"));
         items.Add(new SearchEntry("系统版本与硬件配置信息", "系统信息", "SystemInfo", "系统信息 硬件 CPU 处理器 内存 显卡 GPU 硬盘 版本号"));
 
@@ -303,8 +311,8 @@ public sealed partial class MainWindow : Window
         TweakCategory.Explorer => "文件资源管理器的显示方式与图标外观。",
         TweakCategory.Taskbar => "任务栏上的按钮与时钟显示。",
         TweakCategory.Privacy => "搜索、遥测与个性化相关的隐私开关。",
-        TweakCategory.Performance => "休眠、内存管理与远程访问。",
-        TweakCategory.Network => "网络协议与拥塞控制。",
+        TweakCategory.Performance => "休眠、内存管理、电源游戏优化与远程访问。",
+        TweakCategory.Network => "拥塞控制、公共 DNS、防火墙与网络栈修复。",
         _ => string.Empty
     };
 }

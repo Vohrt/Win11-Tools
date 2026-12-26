@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:vm="using:Win11EasyConfig.App.ViewModels"
     mc:Ignorable="d"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
@@ -15,7 +16,7 @@
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Style="{StaticResource BodyTextBlockStyle}"
                 TextWrapping="Wrap"
-                Text="安装或更新各通道的 Microsoft Edge 与 WebView2 运行时，或禁止 Edge 自动更新。安装程序需要联网下载。" />
+                Text="安装或更新各通道的 Microsoft Edge 与 WebView2 运行时，或通过组策略精简 Edge 功能（全部策略开关均可逆，重启 Edge 后生效）。" />
 
             <Border
                 Padding="20,16"
@@ -61,21 +62,6 @@
                 </Grid>
             </Border>
 
-            <Border
-                Padding="16,12"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-                <Grid ColumnDefinitions="*,Auto">
-                    <StackPanel Grid.Column="0" Spacing="2">
-                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Edge 启动增强（StartupBoost）" />
-                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Text="建议关闭。关闭后通过策略禁用 StartupBoost，Edge 不再常驻后台。" />
-                    </StackPanel>
-                    <ToggleSwitch Grid.Column="1" MinWidth="0" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" IsOn="{x:Bind ViewModel.StartupBoostEnabled, Mode=TwoWay}" OffContent="" OnContent="" />
-                </Grid>
-            </Border>
-
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Click="OnDisableAutoUpdateClick" Content="禁止 Edge 自动更新" />
                 <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.LoadCommand}" Content="刷新状态" />
@@ -87,6 +73,48 @@
                 IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
                 Severity="Informational"
                 Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
+
+            <StackPanel Spacing="2" Margin="0,4,0,0">
+                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Edge 精简策略" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    TextWrapping="Wrap"
+                    Text="通过官方组策略控制，开关全部可逆（修改后需重启 Edge 生效；浏览器设置页出现“由组织管理”属正常现象）。" />
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{x:Bind ViewModel.Policies}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:EdgePolicyItemViewModel">
+                        <Border
+                            Margin="0,0,0,8"
+                            Padding="16,12"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        TextWrapping="Wrap"
+                                        Text="{x:Bind Description}" />
+                                </StackPanel>
+                                <ToggleSwitch
+                                    Grid.Column="1"
+                                    MinWidth="0"
+                                    VerticalAlignment="Center"
+                                    IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
+                                    IsOn="{x:Bind IsOn, Mode=TwoWay}"
+                                    OffContent=""
+                                    OnContent="" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
     </ScrollViewer>
 </Page>

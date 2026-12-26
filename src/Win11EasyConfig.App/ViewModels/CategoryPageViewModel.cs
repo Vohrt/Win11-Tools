@@ -149,6 +149,10 @@ public sealed partial class CategoryPageViewModel : ObservableObject
         {
             _pendingEffects.ClearExplorerPending();
         }
+        else if (string.Equals(actionId, "action.resetWinsock", StringComparison.OrdinalIgnoreCase))
+        {
+            _pendingEffects.Record(actionId, EffectScope.Reboot);
+        }
     }
 
     private static bool IsMatch(string id, string? target) =>
