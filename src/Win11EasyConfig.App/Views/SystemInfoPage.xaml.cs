@@ -19,4 +19,12 @@ public sealed partial class SystemInfoPage : Page
         base.OnNavigatedTo(e);
         await ViewModel.LoadAsync();
     }
+
+    private void OnCopyInfoBarClosed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton)
+        {
+            ViewModel.CopyMessage = null;
+        }
+    }
 }

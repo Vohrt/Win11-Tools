@@ -42,6 +42,13 @@ public enum AppInstallState
     NotInstalled
 }
 
+/// <summary>Metadata for any removable AppX package discovered on the local machine.</summary>
+public sealed record InstalledAppxInfo(
+    string Name,
+    string PackageFullName,
+    string Version,
+    string Publisher);
+
 /// <summary>
 /// Microsoft Store app management. In "current user" scope it
 /// installs (Store / WinGet) and removes apps for the signed-in user; in "system" scope it removes
@@ -54,6 +61,23 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
 {
     private const string ProvisionedKey =
         @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications";
+
+    // Runtime frameworks and shared libraries that should never be offered for casual removal.
+    private static readonly string[] ProtectedFrameworkPrefixes =
+    [
+        "Microsoft.VCLibs.",
+        "Microsoft.NET.Native.",
+        "Microsoft.UI.Xaml.",
+        "Microsoft.WindowsAppRuntime",
+        "MicrosoftCorporationII.WinAppRuntime",
+        "Microsoft.Services.Store.Engagement",
+        "Microsoft.DirectXRuntime",
+        "Microsoft.Advertising.Xaml",
+        "Microsoft.WinJS.",
+        "Microsoft.LanguageExperiencePack",
+        "MicrosoftWindows.Client.CBS_",
+        "MicrosoftWindows.Client.Core_"
+    ];
 
     /// <summary>
     /// The full app list (60 entries, in display order; Store ids and package prefixes
@@ -138,12 +162,70 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
     /// <summary>All provisioned package full names (read from the registry, works unelevated).</summary>
     public IReadOnlyList<string> GetProvisionedPackages() => registry.GetSubKeyNames(ProvisionedKey);
 
+    /// <summary>
+    /// All removable AppX packages installed for the current user (excluding frameworks,
+    /// resource packs and OS-protected NonRemovable packages), covering OEM preinstalls and
+    /// third-party Store apps outside the curated catalog.
+    /// </summary>
+    public async Task<IReadOnlyList<InstalledAppxInfo>> GetAllRemovableUserPackagesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        const string script =
+            "Get-AppxPackage | Where-Object { -not $_.IsFramework -and -not $_.IsResourcePackage -and -not $_.NonRemovable } | " +
+            "Sort-Object Name | ForEach-Object { \"$($_.Name)|$($_.PackageFullName)|$($_.Version)|$($_.Publisher)\" }";
+
+        var result = await runner.RunPowerShellAsync(script, cancellationToken).ConfigureAwait(false);
+        var list = new List<InstalledAppxInfo>();
+        foreach (var line in SplitLines(result.StandardOutput))
+        {
+            var parts = line.Split('|');
+            if (parts.Length < 2 || string.IsNullOrWhiteSpace(parts[1]))
+            {
+                continue;
+            }
+
+            var fullName = parts[1].Trim();
+            if (IsProtectedFramework(fullName))
+            {
+                continue;
+            }
+
+            list.Add(new InstalledAppxInfo(
+                Name: parts[0].Trim(),
+                PackageFullName: fullName,
+                Version: parts.Length > 2 ? parts[2].Trim() : string.Empty,
+                Publisher: parts.Length > 3 ? parts[3].Trim() : string.Empty));
+        }
+
+        return list;
+    }
+
+    /// <summary>All provisioned packages on the machine excluding shared runtime frameworks.</summary>
+    public IReadOnlyList<string> GetAllRemovableProvisionedPackages() =>
+        GetProvisionedPackages()
+            .Where(pkg => !IsProtectedFramework(pkg))
+            .OrderBy(pkg => pkg, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+    /// <summary>Returns the matching curated catalog entry for a package full name, if any.</summary>
+    public static StoreApp? FindCatalogMatch(string packageFullName) =>
+        Catalog.FirstOrDefault(app =>
+            packageFullName.StartsWith(app.PackagePrefix, StringComparison.OrdinalIgnoreCase));
+
+    public static bool IsProtectedFramework(string packageFullName) =>
+        ProtectedFrameworkPrefixes.Any(prefix =>
+            packageFullName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+
     public static bool IsPresent(StoreApp app, IEnumerable<string> packageFullNames) =>
         packageFullNames.Any(name => name.StartsWith(app.PackagePrefix, StringComparison.OrdinalIgnoreCase));
 
     public string? FindProvisionedName(StoreApp app) =>
         GetProvisionedPackages().FirstOrDefault(name =>
             name.StartsWith(app.PackagePrefix, StringComparison.OrdinalIgnoreCase));
+
+    public string? FindProvisionedNameByPrefix(string packageNamePrefix) =>
+        GetProvisionedPackages().FirstOrDefault(name =>
+            name.StartsWith(packageNamePrefix, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Installs the app for the current user via the Store protocol or WinGet.</summary>
     public void Install(StoreApp app, bool useWinGet)
@@ -169,7 +251,7 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
     {
         var family = app.PackagePrefix.TrimEnd('_');
         var result = await runner.RunPowerShellAsync(
-            $"$pkgs = @(Get-AppxPackage -Name '{family}*'); " +
+            $"$pkgs = @(Get-AppxPackage -Name '{EscapeSingleQuoted(family)}*'); " +
             "foreach ($p in $pkgs) { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop }",
             cancellationToken)
             .ConfigureAwait(false);
@@ -194,20 +276,65 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
         return new TweakApplyResult(true, $"已卸载「{app.Name}」。");
     }
 
+    /// <summary>Removes an arbitrary installed AppX package by its exact <c>PackageFullName</c>.</summary>
+    public async Task<TweakApplyResult> UninstallPackageByFullNameAsync(
+        string displayName,
+        string packageFullName,
+        bool alsoRemoveProvisioned,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await runner.RunPowerShellAsync(
+            $"Remove-AppxPackage -Package '{EscapeSingleQuoted(packageFullName)}' -ErrorAction Stop",
+            cancellationToken)
+            .ConfigureAwait(false);
+
+        if (result.ExitCode != 0 || !string.IsNullOrWhiteSpace(result.StandardError))
+        {
+            return TweakApplyResult.Fail($"卸载「{displayName}」失败：{ExtractErrorDetail(result)}");
+        }
+
+        if (alsoRemoveProvisioned)
+        {
+            var underscore = packageFullName.IndexOf('_');
+            var prefix = underscore > 0 ? packageFullName[..(underscore + 1)] : packageFullName;
+            var provisioned = FindProvisionedNameByPrefix(prefix);
+            if (provisioned is not null)
+            {
+                var provResult = await RemoveProvisionedByPackageNameAsync(displayName, provisioned, cancellationToken)
+                    .ConfigureAwait(false);
+                if (!provResult.Success)
+                {
+                    return TweakApplyResult.Fail($"已卸载当前用户的「{displayName}」，但移除系统预配置失败：{provResult.Message}");
+                }
+
+                return new TweakApplyResult(true, $"已卸载「{displayName}」并移除了系统预配置。");
+            }
+        }
+
+        return new TweakApplyResult(true, $"已卸载「{displayName}」。");
+    }
+
     /// <summary>
     /// Removes the provisioned package so new users no longer receive the app
     /// (DISM /Remove-ProvisionedAppxPackage).
     /// </summary>
-    public async Task<TweakApplyResult> RemoveProvisionedAsync(StoreApp app, CancellationToken cancellationToken = default)
+    public Task<TweakApplyResult> RemoveProvisionedAsync(StoreApp app, CancellationToken cancellationToken = default)
     {
         var packageName = FindProvisionedName(app);
-        if (packageName is null)
-        {
-            return TweakApplyResult.Fail($"未检测到「{app.Name}」的系统预配置包。");
-        }
+        return packageName is null
+            ? Task.FromResult(TweakApplyResult.Fail($"未检测到「{app.Name}」的系统预配置包。"))
+            : RemoveProvisionedByPackageNameAsync(app.Name, packageName, cancellationToken);
+    }
 
+    /// <summary>Removes a specific provisioned package by its exact provisioned package name.</summary>
+    public async Task<TweakApplyResult> RemoveProvisionedByPackageNameAsync(
+        string displayName,
+        string provisionedPackageName,
+        CancellationToken cancellationToken = default)
+    {
         var result = await runner.RunCmdAsync(
-            $"DISM.exe /Online /Remove-ProvisionedAppxPackage /PackageName:{packageName}", cancellationToken)
+            $"DISM.exe /Online /Remove-ProvisionedAppxPackage /PackageName:{provisionedPackageName}",
+            cancellationToken)
             .ConfigureAwait(false);
 
         if (result.ExitCode != 0)
@@ -215,14 +342,16 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
             var detail = ExtractErrorDetail(result);
             if (result.ExitCode == 740 || detail.Contains("740", StringComparison.Ordinal))
             {
-                return TweakApplyResult.Fail($"移除「{app.Name}」的系统预配置失败：需要管理员权限。");
+                return TweakApplyResult.Fail($"移除「{displayName}」的系统预配置失败：需要管理员权限。");
             }
 
-            return TweakApplyResult.Fail($"移除「{app.Name}」的系统预配置失败（退出码 {result.ExitCode}）：{detail}");
+            return TweakApplyResult.Fail($"移除「{displayName}」的系统预配置失败（退出码 {result.ExitCode}）：{detail}");
         }
 
-        return new TweakApplyResult(true, $"已移除「{app.Name}」的系统预配置。");
+        return new TweakApplyResult(true, $"已移除「{displayName}」的系统预配置。");
     }
+
+    private static string EscapeSingleQuoted(string value) => value.Replace("'", "''", StringComparison.Ordinal);
 
     private static string ExtractErrorDetail(CommandResult result)
     {

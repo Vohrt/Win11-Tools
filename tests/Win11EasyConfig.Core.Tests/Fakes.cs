@@ -74,6 +74,12 @@ internal sealed class FakeRegistryService : IRegistryService
 
     public IReadOnlyList<string> GetSubKeyNames(string keyPath) =>
         _subKeys.TryGetValue(keyPath, out var names) ? names : [];
+
+    public IReadOnlyList<string> GetValueNames(string keyPath) =>
+        _values.Keys
+            .Where(k => string.Equals(k.Key, keyPath, StringComparison.OrdinalIgnoreCase))
+            .Select(k => k.Name)
+            .ToArray();
 }
 
 /// <summary>Command runner that never executes anything; commands and launches are recorded.</summary>
@@ -97,6 +103,23 @@ internal sealed class FakeCommandRunner : ICommandRunner
             : Task.FromResult(new CommandResult(0, string.Empty, string.Empty));
     }
 
+    public async Task<CommandResult> RunCmdAsync(
+        string command,
+        Action<string>? onOutputLine,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await RunCmdAsync(command, cancellationToken);
+        if (onOutputLine is not null)
+        {
+            foreach (var line in result.Output.Split('\n'))
+            {
+                onOutputLine(line);
+            }
+        }
+
+        return result;
+    }
+
     public Task<CommandResult> RunPowerShellAsync(string command, CancellationToken cancellationToken = default)
     {
         PowerShellCommands.Add(command);
@@ -109,20 +132,37 @@ internal sealed class FakeCommandRunner : ICommandRunner
         Launched.Add(string.IsNullOrEmpty(arguments) ? fileName : $"{fileName} {arguments}");
 }
 
-/// <summary>Service manager that reports every service as missing and ignores control calls.</summary>
+/// <summary>Service manager fake with configurable snapshots and call tracking.</summary>
 internal sealed class FakeWindowsServiceManager : IWindowsServiceManager
 {
+    private readonly Dictionary<string, ServiceSnapshot> _snapshots = new(StringComparer.OrdinalIgnoreCase);
+
+    public List<string> Started { get; } = [];
+
+    public List<string> Stopped { get; } = [];
+
+    public void SetService(string serviceName, ServiceSnapshot snapshot) =>
+        _snapshots[serviceName] = snapshot;
+
     public ServiceSnapshot GetService(string serviceName) =>
-        new(Exists: false, StartupMode: ServiceStartupMode.Unknown, IsRunning: false);
+        _snapshots.TryGetValue(serviceName, out var snapshot)
+            ? snapshot
+            : new ServiceSnapshot(Exists: false, StartupMode: ServiceStartupMode.Unknown, IsRunning: false);
 
     public Task SetStartupAsync(string serviceName, ServiceStartupMode mode, CancellationToken cancellationToken = default) =>
         Task.CompletedTask;
 
-    public Task StartAsync(string serviceName, CancellationToken cancellationToken = default) =>
-        Task.CompletedTask;
+    public Task StartAsync(string serviceName, CancellationToken cancellationToken = default)
+    {
+        Started.Add(serviceName);
+        return Task.CompletedTask;
+    }
 
-    public Task StopAsync(string serviceName, CancellationToken cancellationToken = default) =>
-        Task.CompletedTask;
+    public Task StopAsync(string serviceName, CancellationToken cancellationToken = default)
+    {
+        Stopped.Add(serviceName);
+        return Task.CompletedTask;
+    }
 }
 
 internal static class TestCatalog

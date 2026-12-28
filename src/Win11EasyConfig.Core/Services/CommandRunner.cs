@@ -18,7 +18,13 @@ public sealed class CommandRunner : ICommandRunner
     private static extern uint GetOEMCP();
 
     public Task<CommandResult> RunCmdAsync(string command, CancellationToken cancellationToken = default) =>
-        RunAsync("cmd.exe", $"/d /c {command}", CmdEncoding, cancellationToken);
+        RunAsync("cmd.exe", $"/d /c {command}", CmdEncoding, onOutputLine: null, cancellationToken);
+
+    public Task<CommandResult> RunCmdAsync(
+        string command,
+        Action<string>? onOutputLine,
+        CancellationToken cancellationToken = default) =>
+        RunAsync("cmd.exe", $"/d /c {command}", CmdEncoding, onOutputLine, cancellationToken);
 
     public Task<CommandResult> RunPowerShellAsync(string command, CancellationToken cancellationToken = default)
     {
@@ -33,6 +39,7 @@ public sealed class CommandRunner : ICommandRunner
             "powershell.exe",
             $"-NoLogo -NoProfile -NonInteractive -EncodedCommand {encoded}",
             Utf8NoBom,
+            onOutputLine: null,
             cancellationToken);
     }
 
@@ -70,6 +77,7 @@ public sealed class CommandRunner : ICommandRunner
         string fileName,
         string arguments,
         Encoding outputEncoding,
+        Action<string>? onOutputLine,
         CancellationToken cancellationToken)
     {
         var startInfo = new ProcessStartInfo
@@ -93,6 +101,7 @@ public sealed class CommandRunner : ICommandRunner
             if (e.Data is not null)
             {
                 stdout.AppendLine(e.Data);
+                onOutputLine?.Invoke(e.Data);
             }
         };
         process.ErrorDataReceived += (_, e) =>
@@ -100,6 +109,7 @@ public sealed class CommandRunner : ICommandRunner
             if (e.Data is not null)
             {
                 stderr.AppendLine(e.Data);
+                onOutputLine?.Invoke(e.Data);
             }
         };
 

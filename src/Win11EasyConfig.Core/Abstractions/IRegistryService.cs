@@ -26,4 +26,7 @@ public interface IRegistryService
 
     /// <summary>Returns the immediate child key names, or an empty array if the key is missing.</summary>
     IReadOnlyList<string> GetSubKeyNames(string keyPath);
+
+    /// <summary>Returns the value names directly under the key, or an empty array if the key is missing.</summary>
+    IReadOnlyList<string> GetValueNames(string keyPath);
 }

@@ -49,7 +49,7 @@ Win11 Tools New/
 │  │  │  ├─ CommandTweak.cs           # 由命令行输出决定状态的项
 │  │  │  └─ TweakFactory.cs           # 常见模式的简写工厂
 │  │  ├─ Settings/                    # 下拉 / 数值 / 动作三类设置的抽象
-│  │  ├─ Features/                    # Edge / 应用商店 / 硬件信息
+│  │  ├─ Features/                    # Edge / 应用商店 / 硬件信息 / 健康与清理 / 开机启动项
 │  │  └─ Catalog/                     # 全部调整项的「数据」定义（新增设置只改这里）
 │  │     ├─ SystemTweaks.cs           # 系统设置
 │  │     ├─ AdvancedTweaks.cs         # 高级设置（安全缓解、UAC、DEP…）
@@ -67,11 +67,11 @@ Win11 Tools New/
 │     ├─ app.manifest                 # requireAdministrator + PerMonitorV2 DPI
 │     ├─ Assets/AppIcons/             # 60 项商店应用的微软官方图标
 │     ├─ Services/                    # PendingEffectsService（纯内存态待生效变更追踪）
-│     ├─ ViewModels/                  # CategoryPageViewModel / EdgeViewModel /
-│     │                               # AppsViewModel / SystemInfoViewModel + Settings/* 四类卡片 VM
-│     └─ Views/                       # CategoryPage（通用分类页）/ EdgePage / AppsPage / SystemInfoPage
+│     ├─ ViewModels/                  # CategoryPageViewModel / EdgeViewModel / AppsViewModel /
+│     │                               # StartupViewModel / HealthViewModel / SystemInfoViewModel + Settings/*
+│     └─ Views/                       # CategoryPage / EdgePage / AppsPage / StartupPage / HealthPage / SystemInfoPage
 └─ tests/
-   └─ Win11EasyConfig.Core.Tests/     # Core 单元测试（xunit v3，77 个用例，全部基于假实现）
+   └─ Win11EasyConfig.Core.Tests/     # Core 单元测试（xunit v3，90 个用例，全部基于假实现）
 ```
 
 ## 架构要点
@@ -95,8 +95,8 @@ factory.Policy(
 动作分组四类卡片，因此新增分类不会带来新的 XAML 文件。商店、Edge、系统信息这类有专属交互的功能
 则各有自己的页面（`AppsPage` / `EdgePage` / `SystemInfoPage`）。
 
-导航结构（`MainWindow.xaml`，共 10 项）：系统设置 / 高级设置 / 资源管理器 / 任务栏 / 隐私 /
-性能与远程 / 网络 → Edge 管理 / 应用商店 → 系统信息。
+导航结构（`MainWindow.xaml`，共 12 项）：系统设置 / 高级设置 / 资源管理器 / 任务栏 / 隐私 /
+性能与远程 / 网络 → Edge 管理 / 应用商店 / 开机启动项 / 健康与清理 → 系统信息。
 
 **3. 状态回读**
 
@@ -117,7 +117,7 @@ factory.Policy(
 # 生成整个解决方案
 dotnet build Win11EasyConfig.slnx -c Release
 
-# 运行 Core 单元测试（xunit v3 / Microsoft.Testing.Platform，77 个用例）
+# 运行 Core 单元测试（xunit v3 / Microsoft.Testing.Platform，90 个用例）
 dotnet test --project tests/Win11EasyConfig.Core.Tests -c Release
 
 # 发布为可直接分发的自包含目录

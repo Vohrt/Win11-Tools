@@ -38,12 +38,16 @@ public static class AppHost
         services.AddSingleton<EdgeService>();
         services.AddSingleton<AppsService>();
         services.AddSingleton<HardwareInfoService>();
+        services.AddSingleton<SystemHealthService>();
+        services.AddSingleton<StartupService>();
 
         // View models
         services.AddTransient<CategoryPageViewModel>();
         services.AddTransient<SystemInfoViewModel>();
         services.AddTransient<EdgeViewModel>();
         services.AddTransient<AppsViewModel>();
+        services.AddTransient<HealthViewModel>();
+        services.AddTransient<StartupViewModel>();
 
         _services = services.BuildServiceProvider();
     }

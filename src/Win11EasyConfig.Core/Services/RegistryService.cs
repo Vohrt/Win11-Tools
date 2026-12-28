@@ -94,6 +94,25 @@ public sealed class RegistryService : IRegistryService
         }
     }
 
+    public IReadOnlyList<string> GetValueNames(string keyPath)
+    {
+        var (hive, subKey) = Split(keyPath);
+        if (hive is null)
+        {
+            return [];
+        }
+
+        try
+        {
+            using var key = hive.OpenSubKey(subKey);
+            return key is null ? [] : key.GetValueNames();
+        }
+        catch
+        {
+            return [];
+        }
+    }
+
     private static object? GetValue(string keyPath, string valueName)
     {
         try

@@ -116,6 +116,18 @@
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
+                <muxc:NavigationViewItem Content="开机启动项" Tag="Startup">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7E8;" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+
+                <muxc:NavigationViewItem Content="健康与清理" Tag="Health">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE95E;" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+
                 <muxc:NavigationViewItemSeparator />
 
                 <muxc:NavigationViewItem Content="系统信息" Tag="SystemInfo">

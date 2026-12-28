@@ -53,19 +53,32 @@
             BorderThickness="1"
             CornerRadius="8">
             <StackPanel Spacing="10">
-                <muxc:RadioButtons
-                    x:Name="ScopeSelector"
-                    MaxColumns="2"
-                    SelectedIndex="0"
-                    SelectionChanged="OnScopeSelectionChanged">
-                    <x:String>当前用户应用管理</x:String>
-                    <x:String>系统预装应用卸载</x:String>
-                </muxc:RadioButtons>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <muxc:RadioButtons
+                        x:Name="ScopeSelector"
+                        Grid.Column="0"
+                        MaxColumns="2"
+                        SelectedIndex="0"
+                        SelectionChanged="OnScopeSelectionChanged">
+                        <x:String>当前用户应用管理</x:String>
+                        <x:String>系统预装应用卸载</x:String>
+                    </muxc:RadioButtons>
+
+                    <muxc:RadioButtons
+                        x:Name="ViewModeSelector"
+                        Grid.Column="1"
+                        MaxColumns="2"
+                        SelectedIndex="0"
+                        SelectionChanged="OnViewModeSelectionChanged">
+                        <x:String>精选清单（60 项）</x:String>
+                        <x:String>本机全部应用（含 OEM）</x:String>
+                    </muxc:RadioButtons>
+                </Grid>
 
                 <StackPanel Orientation="Horizontal" Spacing="20" Visibility="{x:Bind ViewModel.IsCurrentUserScope, Mode=OneWay}">
-                    <CheckBox Content="使用 WinGet 安装" IsChecked="{x:Bind ViewModel.UseWinGet, Mode=TwoWay}" />
+                    <CheckBox Content="使用 WinGet 安装" IsChecked="{x:Bind ViewModel.UseWinGet, Mode=TwoWay}" Visibility="{x:Bind ViewModel.IsCuratedView, Mode=OneWay}" />
                     <CheckBox Content="卸载时同时移除预配置" IsChecked="{x:Bind ViewModel.AlsoRemoveProvisioned, Mode=TwoWay}" />
-                    <CheckBox Content="卸载前询问" IsChecked="{x:Bind ViewModel.AskBeforeUninstall, Mode=TwoWay}" />
+                    <CheckBox Content="单项卸载前询问" IsChecked="{x:Bind ViewModel.AskBeforeUninstall, Mode=TwoWay}" />
                 </StackPanel>
 
                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
@@ -78,6 +91,7 @@
                         Grid.Column="1"
                         MaxColumns="3"
                         SelectedIndex="0"
+                        Visibility="{x:Bind ViewModel.IsCuratedView, Mode=OneWay}"
                         SelectionChanged="OnStatusFilterSelectionChanged">
                         <RadioButton Content="全部" MinWidth="56" />
                         <RadioButton Content="{x:Bind ViewModel.PresentFilterLabel, Mode=OneWay}" MinWidth="72" />
@@ -90,6 +104,16 @@
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="{x:Bind ViewModel.FilterSummary, Mode=OneWay}" />
                 </Grid>
+
+                <!-- Batch selection actions -->
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Command="{x:Bind ViewModel.SelectAllVisibleCommand}" Content="全选当前可卸载项" />
+                    <Button Command="{x:Bind ViewModel.ClearSelectionCommand}" Content="取消选择" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}" />
+                    <Button
+                        Click="OnBatchUninstallClick"
+                        Content="{x:Bind ViewModel.BatchActionLabel, Mode=OneWay}"
+                        IsEnabled="{x:Bind ViewModel.CanBatchRemove, Mode=OneWay}" />
+                </StackPanel>
             </StackPanel>
         </Border>
 
@@ -215,13 +239,19 @@
                                         </StackPanel>
                                     </StackPanel>
 
-                                    <muxc:ProgressRing
-                                        Grid.Column="2"
-                                        Width="18"
-                                        Height="18"
-                                        IsActive="{x:Bind IsBusy, Mode=OneWay}"
-                                        Visibility="{x:Bind IsBusy, Mode=OneWay}"
-                                        VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Top" Spacing="6" HorizontalAlignment="Right">
+                                        <CheckBox
+                                            MinWidth="0"
+                                            Padding="0"
+                                            IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                            Visibility="{x:Bind CanSelect, Mode=OneWay}"
+                                            ToolTipService.ToolTip="勾选以批量卸载或移除" />
+                                        <muxc:ProgressRing
+                                            Width="18"
+                                            Height="18"
+                                            IsActive="{x:Bind IsBusy, Mode=OneWay}"
+                                            Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                                    </StackPanel>
                                 </Grid>
                             </Border>
                         </DataTemplate>

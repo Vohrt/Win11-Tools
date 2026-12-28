@@ -73,6 +73,12 @@ public sealed partial class MainWindow : Window
             case "Apps":
                 ContentFrame.Navigate(typeof(AppsPage), appQuery, new EntranceNavigationTransitionInfo());
                 return;
+            case "Startup":
+                ContentFrame.Navigate(typeof(StartupPage), null, new EntranceNavigationTransitionInfo());
+                return;
+            case "Health":
+                ContentFrame.Navigate(typeof(HealthPage), null, new EntranceNavigationTransitionInfo());
+                return;
         }
 
         if (!Enum.TryParse<TweakCategory>(tag, out var category))
@@ -287,7 +293,10 @@ public sealed partial class MainWindow : Window
         }
 
         items.Add(new SearchEntry("禁止 Edge 自动更新", "Edge 管理", "Edge", "Edge 自动更新 禁止 EdgeUpdate"));
-        items.Add(new SearchEntry("系统版本与硬件配置信息", "系统信息", "SystemInfo", "系统信息 硬件 CPU 处理器 内存 显卡 GPU 硬盘 版本号"));
+        items.Add(new SearchEntry("开机启动项管理（注册表 / 启动文件夹 / 计划任务）", "开机启动项", "Startup", "开机启动项 自启 Run 启动文件夹 计划任务 StartupApproved 任务管理器"));
+        items.Add(new SearchEntry("系统完整性修复（DISM / SFC）", "健康与清理", "Health", "DISM SFC scannow RestoreHealth CheckHealth 系统修复 完整性 健康"));
+        items.Add(new SearchEntry("安全磁盘清理（临时文件 / 更新缓存 / WinSxS）", "健康与清理", "Health", "清理 缓存 临时文件 Temp 更新缓存 SoftwareDistribution 传递优化 WinSxS 空间"));
+        items.Add(new SearchEntry("系统版本、安全状态与硬件配置信息", "系统信息", "SystemInfo", "系统信息 硬件 CPU 处理器 主板 BIOS UEFI 安全启动 Secure Boot TPM 激活 安装日期 内存 显卡 GPU 硬盘 分区 复制配置"));
 
         return items;
     }
