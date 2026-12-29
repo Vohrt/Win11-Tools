@@ -1,7 +1,22 @@
-# Windows11 轻松设置
+<p align="center">
+  <img src="docs/icon.png" width="112" alt="Windows11 轻松设置图标" />
+</p>
 
-用于快速设置、隐私治理与日常维护 Windows 10 / 11 的中文图形化助手工具。
-采用 **.NET 10 + WinUI 3（Windows App SDK）** 与 MVVM 架构，**纯内存无状态运行，不在本地写入任何持久化配置或日志文件**。
+<h1 align="center">Windows11 轻松设置</h1>
+
+<p align="center">
+  用于快速设置、隐私治理与日常维护 Windows 10 / 11 的中文图形化助手工具。<br/>
+  采用 <strong>.NET 10 + WinUI 3（Windows App SDK）</strong> 与 MVVM 架构，<strong>纯内存无状态运行，不在本地写入任何持久化配置或日志文件</strong>。
+</p>
+
+<p align="center">
+  <a href="https://github.com/Vohrt/Win11-Tools/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Vohrt/Win11-Tools?style=flat-square&logo=github&label=最新版本" alt="最新版本" />
+  </a>
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square&logo=windows" alt="Windows 10 / 11 x64" />
+  <img src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?style=flat-square&logo=dotnet" alt=".NET 10 + WinUI 3" />
+  <img src="https://img.shields.io/badge/本地残留-零配置写入-107C10?style=flat-square" alt="零本地配置写入" />
+</p>
 
 ## 界面预览（自适应亮 / 暗主题）
 
@@ -161,7 +176,7 @@ Win11 Tools New/
 │     ├─ AppHost.cs                   # 依赖注入组合根
 │     ├─ MainWindow.xaml(.cs)         # 分层 NavigationView 外壳（概览首页 + 全局搜索 + 待生效提示条）
 │     ├─ app.manifest                 # requireAdministrator + PerMonitorV2 DPI
-│     ├─ Assets/AppIcons/             # 60 项商店应用的微软官方图标
+│     ├─ Assets/                      # 应用品牌图标（AppIcon.ico / .png）与 60 项商店应用官方图标
 │     ├─ Services/                    # PendingEffectsService / AppLaunchOptions / ScreenshotCaptureRunner
 │     ├─ ViewModels/                  # Overview / CategoryPage / Edge / Apps / Startup / Health / SystemInfo
 │     └─ Views/                       # OverviewPage / CategoryPage / EdgePage / AppsPage / StartupPage / HealthPage / SystemInfoPage

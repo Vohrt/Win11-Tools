@@ -3,6 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Graphics;
 using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.Views;
@@ -64,6 +65,7 @@ public sealed partial class MainWindow : Window
         Title = "Windows11 轻松设置";
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
+        ApplyAppIcons();
         ConfigureWindowBounds();
 
         var version = GetDisplayVersion();
@@ -121,6 +123,28 @@ public sealed partial class MainWindow : Window
     private IEnumerable<NavigationViewItem> AllNavigationItems() =>
         NavView.MenuItems.OfType<NavigationViewItem>()
             .Concat(NavView.FooterMenuItems.OfType<NavigationViewItem>());
+
+    private void ApplyAppIcons()
+    {
+        try
+        {
+            var icoPath = Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico");
+            if (File.Exists(icoPath))
+            {
+                AppWindow.SetIcon(icoPath);
+            }
+
+            var pngPath = Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.png");
+            if (File.Exists(pngPath))
+            {
+                AppTitleIcon.Source = new BitmapImage(new Uri(pngPath)) { DecodePixelWidth = 36 };
+            }
+        }
+        catch
+        {
+            // Keep default window icon if icon files are missing in a custom host.
+        }
+    }
 
     private void ConfigureWindowBounds()
     {

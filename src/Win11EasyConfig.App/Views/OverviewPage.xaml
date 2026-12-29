@@ -42,18 +42,25 @@
                         BorderThickness="1"
                         CornerRadius="8">
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
-                            <Border
-                                Grid.Column="0"
-                                Width="48"
-                                Height="48"
-                                VerticalAlignment="Center"
-                                Background="{ThemeResource AccentFillColorDefaultBrush}"
-                                CornerRadius="12">
-                                <FontIcon
-                                    FontSize="22"
-                                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
-                                    Glyph="&#xE770;" />
-                            </Border>
+                            <Grid Grid.Column="0" Width="56" Height="56" VerticalAlignment="Center">
+                                <Image
+                                    Width="56"
+                                    Height="56"
+                                    Source="{x:Bind ViewModel.AppIconSource}"
+                                    Stretch="Uniform"
+                                    Visibility="{x:Bind ViewModel.HasAppIcon}" />
+                                <Border
+                                    Width="48"
+                                    Height="48"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="12"
+                                    Visibility="{x:Bind ViewModel.ShowFallbackIcon}">
+                                    <FontIcon
+                                        FontSize="22"
+                                        Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                        Glyph="&#xE770;" />
+                                </Border>
+                            </Grid>
 
                             <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Spacing="12">

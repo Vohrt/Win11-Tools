@@ -7,6 +7,7 @@
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <RootNamespace>Win11EasyConfig.App</RootNamespace>
     <AssemblyName>Win11EasyConfig</AssemblyName>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <ApplicationManifest Condition="'$(ApplicationManifest)' == ''">app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
 
@@ -42,6 +43,11 @@
     are never misinterpreted by MakePri as MRT resource qualifiers.
   -->
   <ItemGroup>
+    <Content Remove="Assets\AppIcon.*" />
+    <None Remove="Assets\AppIcon.*" />
+    <None Include="Assets\AppIcon.*"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
     <Content Remove="Assets\AppIcons\*.png" />
     <None Remove="Assets\AppIcons\*.png" />
     <None Include="Assets\AppIcons\*.png"

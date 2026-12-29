@@ -1,4 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using winServices = Win11EasyConfig.Core.Services;
 using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Catalog;
@@ -57,6 +59,12 @@ public sealed partial class OverviewViewModel : ObservableObject
 
     public bool ShowUnelevatedBadge => !IsElevated;
 
+    public ImageSource? AppIconSource { get; }
+
+    public bool HasAppIcon => AppIconSource is not null;
+
+    public bool ShowFallbackIcon => AppIconSource is null;
+
     public string StatSettingsValue { get; }
 
     public string StatSettingsCaption { get; }
@@ -86,6 +94,12 @@ public sealed partial class OverviewViewModel : ObservableObject
         _windowsInfo = windowsInfo;
         _hardware = hardware;
         _launchOptions = launchOptions;
+
+        var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.png");
+        if (File.Exists(iconPath))
+        {
+            AppIconSource = new BitmapImage(new Uri(iconPath)) { DecodePixelWidth = 112 };
+        }
 
         var totalSettings = catalog.AllTweaks.Count + catalog.AllChoices.Count
             + catalog.AllNumerics.Count + catalog.AllActions.Count;

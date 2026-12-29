@@ -18,10 +18,12 @@
         <!-- Custom title bar drag region -->
         <Grid x:Name="AppTitleBar" Grid.Row="0" Height="40" Background="Transparent">
             <StackPanel Margin="16,0,0,0" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
-                <FontIcon
-                    FontSize="14"
-                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                    Glyph="&#xE770;" />
+                <Image
+                    x:Name="AppTitleIcon"
+                    Width="18"
+                    Height="18"
+                    VerticalAlignment="Center"
+                    Stretch="Uniform" />
                 <TextBlock
                     x:Name="AppTitleText"
                     VerticalAlignment="Center"

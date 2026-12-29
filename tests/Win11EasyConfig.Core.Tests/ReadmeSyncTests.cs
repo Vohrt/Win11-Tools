@@ -64,6 +64,30 @@ public class ReadmeSyncTests
         Assert.DoesNotContain("asInvoker", xml, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public void Brand_icon_assets_exist_and_are_wired_into_app_project()
+    {
+        var repoRoot = FindRepoRoot();
+        var icoPath = Path.Combine(repoRoot, "src", "Win11EasyConfig.App", "Assets", "AppIcon.ico");
+        var appPngPath = Path.Combine(repoRoot, "src", "Win11EasyConfig.App", "Assets", "AppIcon.png");
+        var docsPngPath = Path.Combine(repoRoot, "docs", "icon.png");
+        var csprojPath = Path.Combine(repoRoot, "src", "Win11EasyConfig.App", "Win11EasyConfig.App.csproj");
+
+        Assert.True(File.Exists(icoPath), "Missing AppIcon.ico");
+        Assert.True(File.Exists(appPngPath), "Missing AppIcon.png");
+        Assert.True(File.Exists(docsPngPath), "Missing docs/icon.png");
+
+        var icoHeader = File.ReadAllBytes(icoPath).Take(4).ToArray();
+        Assert.Equal([0x00, 0x00, 0x01, 0x00], icoHeader);
+
+        byte[] pngMagic = [0x89, 0x50, 0x4E, 0x47];
+        Assert.Equal(pngMagic, File.ReadAllBytes(appPngPath).Take(4).ToArray());
+        Assert.Equal(pngMagic, File.ReadAllBytes(docsPngPath).Take(4).ToArray());
+
+        var csproj = File.ReadAllText(csprojPath);
+        Assert.Contains("<ApplicationIcon>Assets\\AppIcon.ico</ApplicationIcon>", csproj, StringComparison.Ordinal);
+    }
+
     private static string NormalizeNewlines(string text) =>
         text.Replace("\r\n", "\n", StringComparison.Ordinal);
 
