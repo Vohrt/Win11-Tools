@@ -11,11 +11,11 @@
 
 <p align="center">
   <a href="https://github.com/Vohrt/Win11-Tools/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Vohrt/Win11-Tools?style=flat-square&logo=github&label=最新版本" alt="最新版本" />
+    <img src="https://img.shields.io/github/v/release/Vohrt/Win11-Tools?style=flat-square&logo=github&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="最新版本" />
   </a>
-  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square&logo=windows" alt="Windows 10 / 11 x64" />
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square" alt="Windows 10 / 11 x64" />
   <img src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?style=flat-square&logo=dotnet" alt=".NET 10 + WinUI 3" />
-  <img src="https://img.shields.io/badge/本地残留-零配置写入-107C10?style=flat-square" alt="零本地配置写入" />
+  <img src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E6%AE%8B%E7%95%99-%E9%9B%B6%E9%85%8D%E7%BD%AE%E5%86%99%E5%85%A5-107C10?style=flat-square" alt="零本地配置写入" />
 </p>
 
 ## 界面预览（自适应亮 / 暗主题）
