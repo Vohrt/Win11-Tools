@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/Vohrt/Win11-Tools/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Vohrt/Win11-Tools?style=flat-square&logo=github&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="最新版本" />
+    <img src="https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v1.7.1-0078D6?style=flat-square&logo=github" alt="最新版本" />
   </a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square" alt="Windows 10 / 11 x64" />
   <img src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?style=flat-square&logo=dotnet" alt=".NET 10 + WinUI 3" />

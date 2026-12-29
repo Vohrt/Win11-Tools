@@ -29,6 +29,12 @@ public class ReadmeSyncTests
             ReadmeCatalogGenerator.BuildMarkdownSection(TestCatalog.Create()).Trim());
 
         Assert.Equal(expectedBlock, actualBlock);
+
+        var propsText = File.ReadAllText(Path.Combine(repoRoot, "Directory.Build.props"));
+        var versionMatch = Regex.Match(propsText, @"<Version>([^<]+)</Version>");
+        Assert.True(versionMatch.Success, "Expected <Version> in Directory.Build.props");
+        var expectedBadge = $"https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v{versionMatch.Groups[1].Value.Trim()}-0078D6";
+        Assert.Contains(expectedBadge, readme, StringComparison.Ordinal);
     }
 
     [Fact]

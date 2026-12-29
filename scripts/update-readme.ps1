@@ -79,6 +79,17 @@ try {
     $after = $readmeText.Substring($endIndex)
     $updatedReadme = $before + $newline + $normalizedBlock + $newline + $after
 
+    # Keep the static release version badge synced with Directory.Build.props <Version>
+    $propsPath = Join-Path $repoRoot 'Directory.Build.props'
+    $propsText = [System.IO.File]::ReadAllText($propsPath, [System.Text.Encoding]::UTF8)
+    if ($propsText -match '<Version>([^<]+)</Version>') {
+        $appVersion = $Matches[1].Trim()
+        $updatedReadme = [regex]::Replace(
+            $updatedReadme,
+            'https://img\.shields\.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v[0-9]+\.[0-9]+\.[0-9]+-0078D6',
+            "https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v$appVersion-0078D6")
+    }
+
     [System.IO.File]::WriteAllText($readmePath, $updatedReadme, [System.Text.UTF8Encoding]::new($false))
     Write-Host '完成：README.md 功能清单与亮/暗双主题截图已同步到最新状态。' -ForegroundColor Green
 }
