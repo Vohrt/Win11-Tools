@@ -17,12 +17,17 @@
 
         <!-- Custom title bar drag region -->
         <Grid x:Name="AppTitleBar" Grid.Row="0" Height="40" Background="Transparent">
-            <TextBlock
-                x:Name="AppTitleText"
-                Margin="16,0,0,0"
-                VerticalAlignment="Center"
-                Style="{StaticResource CaptionTextBlockStyle}"
-                Text="Windows11 轻松设置" />
+            <StackPanel Margin="16,0,0,0" VerticalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                <FontIcon
+                    FontSize="14"
+                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                    Glyph="&#xE770;" />
+                <TextBlock
+                    x:Name="AppTitleText"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="Windows11 轻松设置" />
+            </StackPanel>
         </Grid>
 
         <muxc:NavigationView
@@ -31,7 +36,7 @@
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
             PaneDisplayMode="Left"
-            OpenPaneLength="248"
+            OpenPaneLength="240"
             SelectionChanged="NavView_SelectionChanged">
 
             <muxc:NavigationView.AutoSuggestBox>
@@ -60,6 +65,14 @@
             </muxc:NavigationView.AutoSuggestBox>
 
             <muxc:NavigationView.MenuItems>
+                <muxc:NavigationViewItem Content="概览" Tag="Overview">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE80F;" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+
+                <muxc:NavigationViewItemHeader Content="系统调整" />
+
                 <muxc:NavigationViewItem Content="系统设置" Tag="System">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE770;" />
@@ -102,7 +115,7 @@
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItemSeparator />
+                <muxc:NavigationViewItemHeader Content="实用工具" />
 
                 <muxc:NavigationViewItem Content="Edge 管理" Tag="Edge">
                     <muxc:NavigationViewItem.Icon>
@@ -127,15 +140,15 @@
                         <FontIcon Glyph="&#xE95E;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
+            </muxc:NavigationView.MenuItems>
 
-                <muxc:NavigationViewItemSeparator />
-
+            <muxc:NavigationView.FooterMenuItems>
                 <muxc:NavigationViewItem Content="系统信息" Tag="SystemInfo">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE946;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
-            </muxc:NavigationView.MenuItems>
+            </muxc:NavigationView.FooterMenuItems>
 
             <Grid RowDefinitions="Auto,*">
                 <muxc:InfoBar
@@ -150,6 +163,7 @@
                     <muxc:InfoBar.Content>
                         <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
                             <Button
+                                Style="{StaticResource AccentButtonStyle}"
                                 Click="OnRestartExplorerClick"
                                 Content="重启文件资源管理器"
                                 Visibility="{x:Bind PendingEffects.ShowRestartExplorerAction, Mode=OneWay}" />

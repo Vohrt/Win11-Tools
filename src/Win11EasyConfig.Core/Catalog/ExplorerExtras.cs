@@ -85,10 +85,13 @@ internal static class ExplorerExtras
         };
 
         yield return new RegistryChoiceSetting(
-            "privacy.startMenuRows", "开始菜单推荐的项目显示行数", TweakCategory.Privacy, registry,
+            "privacy.startMenuRows", "开始菜单推荐的项目显示行数", TweakCategory.Taskbar, registry,
             AdvancedKey, "Start_Layout",
-            [new ChoiceOption("三行（默认）", 0), new ChoiceOption("一行", 1), new ChoiceOption("四行", 2)],
-            fallbackIndex: 0);
+            [new ChoiceOption("默认布局", 0), new ChoiceOption("更多固定项（减少推荐行数）", 1), new ChoiceOption("更多推荐项", 2)],
+            fallbackIndex: 0)
+        {
+            Description = "调整 Windows 11 开始菜单中“已固定”与“推荐的项目”区域的版面比例。"
+        };
     }
 
     public static IEnumerable<IActionCommand> CreateActions(ICommandRunner runner, ShellService shell)

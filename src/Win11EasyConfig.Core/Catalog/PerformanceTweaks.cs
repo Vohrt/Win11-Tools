@@ -32,6 +32,11 @@ internal static class PerformanceTweaks
     private const string UltimatePerformanceTemplateGuid = "e9a42b02-d5df-448d-aa00-03f14749eb61";
     private const string BalancedPowerPlanGuid = "381b4222-f694-41f0-9685-ff5bb260df2e";
 
+    private const string GroupPower = "电源与休眠";
+    private const string GroupMemory = "内存管理（SysMain / MMAgent）";
+    private const string GroupGaming = "游戏与输入响应";
+    private const string GroupRemoteAndDriver = "远程连接与驱动策略";
+
     public static IEnumerable<ITweak> Create(
         TweakFactory factory,
         IRegistryService registry,
@@ -41,7 +46,8 @@ internal static class PerformanceTweaks
     {
         yield return new HibernationTweak(runner)
         {
-            Description = "关闭后可释放与内存等大的 hiberfil.sys 磁盘空间，但将无法使用休眠与快速启动。"
+            Description = "关闭后可释放与内存等大的 hiberfil.sys 磁盘空间，但将无法使用休眠与快速启动。",
+            GroupName = GroupPower
         };
 
         yield return factory.Value(
@@ -49,59 +55,45 @@ internal static class PerformanceTweaks
             PowerKey, "HiberbootEnabled", onValue: 1, offValue: 0, defaultWhenMissing: 1,
             description: "关机时保存内核状态以加快开机。依赖系统休眠功能。",
             effect: EffectScope.Reboot,
-            requiresOn: [HibernateId]);
+            requiresOn: [HibernateId],
+            groupName: GroupPower);
 
         yield return new ServiceTweak(
             SysMainId, "SysMain 服务（原 SuperFetch）", TweakCategory.Performance,
             services, "SysMain", probeRunningStatus: true)
         {
-            Description = "维护和提高一段时间内的系统性能。禁用后下方内存管理相关项将不可调整。"
+            Description = "维护和提高一段时间内的系统性能。禁用后下方内存管理相关项将不可调整。",
+            GroupName = GroupMemory
         };
 
         yield return MemoryAgentTweak.Create(
             runner, mmAgentReader, "performance.memoryCompression", "内存压缩", "MemoryCompression", "mc",
-            "压缩内存页以减少物理内存占用，代价是少量 CPU 开销。");
+            "压缩内存页以减少物理内存占用，代价是少量 CPU 开销。",
+            GroupMemory);
 
         yield return MemoryAgentTweak.Create(
             runner, mmAgentReader, "performance.appPrelaunch", "应用预启动", "ApplicationPreLaunch", "ApplicationPreLaunch",
-            "提前在后台预启动应用以加快打开速度。");
+            "提前在后台预启动应用以加快打开速度。",
+            GroupMemory);
 
         yield return MemoryAgentTweak.Create(
             runner, mmAgentReader, "performance.appPrefetch", "应用启动预取（只读）", "ApplicationLaunchPrefetching", null,
             "系统的应用启动预取状态。此项仅供查看，不可更改。",
+            GroupMemory,
             isReadOnly: true);
 
         yield return MemoryAgentTweak.Create(
             runner, mmAgentReader, "performance.pageCombining", "内存页面合并", "PageCombining", "PageCombining",
-            "合并内容相同的内存页以节省内存。");
-
-        yield return factory.Value(
-            "performance.remoteAssistance", "远程协助", TweakCategory.Performance,
-            RemoteAssistanceKey, "fAllowToGetHelp", onValue: 1, offValue: 0, defaultWhenMissing: 0,
-            description: "允许他人通过“远程协助”连接到本机。不使用时建议关闭。");
-
-        // Inverted semantics: the registry value *denies* connections, so enabling RDP writes 0.
-        yield return factory.Custom(
-            "performance.remoteDesktop", "远程桌面", TweakCategory.Performance,
-            reg => (reg.GetInt(TerminalServerKey, "fDenyTSConnections") ?? 1) >= 1 ? TweakState.Off : TweakState.On,
-            [RegistryWrite.Int(TerminalServerKey, "fDenyTSConnections", 0)],
-            [RegistryWrite.Int(TerminalServerKey, "fDenyTSConnections", 1)],
-            description: "允许通过远程桌面（RDP）连接到本机。");
-
-        yield return factory.Custom(
-            "performance.disableUcpd", "微软 UCPD 保护驱动", TweakCategory.Performance,
-            reg => reg.GetInt(UcpdServiceKey, "Start") == 4 ? TweakState.Off : TweakState.On,
-            [RegistryWrite.Int(UcpdServiceKey, "Start", 2)],
-            [RegistryWrite.Int(UcpdServiceKey, "Start", 4)],
-            description: "UCPD 驱动会拦截对部分注册表项的修改。若某些设置总是失败，可关闭它并重启电脑后再试。",
-            effect: EffectScope.Reboot);
+            "合并内容相同的内存页以节省内存。",
+            GroupMemory);
 
         // ---- Gaming & input responsiveness (F5) ----
         yield return factory.Value(
             "performance.hags", "硬件加速 GPU 计划（HAGS）", TweakCategory.Performance,
             GraphicsDriversKey, "HwSchMode", onValue: 2, offValue: 1, defaultWhenMissing: 1,
             description: "让显卡直接管理显存调度以降低延迟并支持 DLSS 帧生成；若旧显卡开启后出现异常可关闭。",
-            effect: EffectScope.Reboot);
+            effect: EffectScope.Reboot,
+            groupName: GroupGaming);
 
         yield return factory.Custom(
             "performance.gameMode", "Windows 游戏模式", TweakCategory.Performance,
@@ -119,7 +111,9 @@ internal static class PerformanceTweaks
                 RegistryWrite.Int(GameBarKey, "AutoGameModeEnabled", 0),
                 RegistryWrite.Int(GameBarKey, "AllowAutoGameMode", 0)
             ],
-            description: "游玩游戏时优先分配系统资源并减少后台更新干扰，游戏玩家建议开启。");
+            description: "游玩游戏时优先分配系统资源并减少后台更新干扰，游戏玩家建议开启。",
+            groupName: GroupGaming,
+            recommendation: TweakRecommendation.RecommendOn);
 
         yield return factory.Custom(
             "performance.mouseAcceleration", "鼠标加速（提高指针精确度）", TweakCategory.Performance,
@@ -136,14 +130,45 @@ internal static class PerformanceTweaks
                 RegistryWrite.String(MouseKey, "MouseThreshold1", "0"),
                 RegistryWrite.String(MouseKey, "MouseThreshold2", "0")
             ],
-            description: "FPS 游戏玩家通常建议关闭，以获得 1:1 线性鼠标移动手感。",
-            effect: EffectScope.SignOut);
+            description: "FPS 游戏玩家建议关闭，以获得 1:1 线性鼠标移动手感。",
+            effect: EffectScope.SignOut,
+            groupName: GroupGaming,
+            recommendation: TweakRecommendation.RecommendOff);
 
         yield return new StickyKeysShortcutTweak(registry)
         {
             Description = "关闭后在游戏中连按五次 Shift 不再弹出“是否启用粘滞键”打断全屏画面。",
-            Effect = EffectScope.SignOut
+            Effect = EffectScope.SignOut,
+            GroupName = GroupGaming,
+            Recommendation = TweakRecommendation.RecommendOff
         };
+
+        // ---- Remote access & driver protection ----
+        yield return factory.Value(
+            "performance.remoteAssistance", "远程协助", TweakCategory.Performance,
+            RemoteAssistanceKey, "fAllowToGetHelp", onValue: 1, offValue: 0, defaultWhenMissing: 0,
+            description: "允许他人通过“远程协助”连接到本机。不使用时建议关闭。",
+            groupName: GroupRemoteAndDriver,
+            recommendation: TweakRecommendation.RecommendOff);
+
+        // Inverted semantics: the registry value *denies* connections, so enabling RDP writes 0.
+        yield return factory.Custom(
+            "performance.remoteDesktop", "远程桌面", TweakCategory.Performance,
+            reg => (reg.GetInt(TerminalServerKey, "fDenyTSConnections") ?? 1) >= 1 ? TweakState.Off : TweakState.On,
+            [RegistryWrite.Int(TerminalServerKey, "fDenyTSConnections", 0)],
+            [RegistryWrite.Int(TerminalServerKey, "fDenyTSConnections", 1)],
+            description: "允许通过远程桌面（RDP）连接到本机。",
+            groupName: GroupRemoteAndDriver);
+
+        yield return factory.Custom(
+            "performance.disableUcpd", "微软 UCPD 保护驱动", TweakCategory.Performance,
+            reg => reg.GetInt(UcpdServiceKey, "Start") == 4 ? TweakState.Off : TweakState.On,
+            [RegistryWrite.Int(UcpdServiceKey, "Start", 2)],
+            [RegistryWrite.Int(UcpdServiceKey, "Start", 4)],
+            description: "UCPD 驱动会拦截对部分注册表项的修改。若某些设置总是失败，可关闭它并重启电脑后再试。",
+            effect: EffectScope.Reboot,
+            groupName: GroupRemoteAndDriver,
+            recommendation: TweakRecommendation.Caution);
     }
 
     public static IEnumerable<INumericSetting> CreateNumeric(
@@ -483,6 +508,7 @@ internal static class MemoryAgentTweak
         string propertyName,
         string? switchName,
         string description,
+        string groupName,
         bool isReadOnly = false)
     {
         return new MemoryAgentPropertyTweak(
@@ -496,6 +522,7 @@ internal static class MemoryAgentTweak
             offCommand: switchName is null ? null : $"Disable-MMAgent -{switchName}")
         {
             Description = description,
+            GroupName = groupName,
             Effect = EffectScope.Reboot,
             IsReadOnly = isReadOnly,
             RequiresOn = [PerformanceTweaks.SysMainId]

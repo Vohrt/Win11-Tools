@@ -24,3 +24,14 @@ public enum EffectScope
     SignOut,
     Reboot
 }
+
+/// <summary>
+/// Optional guidance badge displayed alongside a setting card to help everyday users decide.
+/// </summary>
+public enum TweakRecommendation
+{
+    None,
+    RecommendOn,
+    RecommendOff,
+    Caution
+}

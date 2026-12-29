@@ -19,7 +19,7 @@ public static class AppHost
     public static IServiceProvider Services =>
         _services ?? throw new InvalidOperationException("AppHost has not been initialized.");
 
-    public static void Initialize()
+    public static void Initialize(AppLaunchOptions? launchOptions = null)
     {
         var services = new ServiceCollection();
 
@@ -32,6 +32,7 @@ public static class AppHost
         services.AddSingleton<TweakCatalog>();
 
         // App services (session-only, no persistence)
+        services.AddSingleton(launchOptions ?? AppLaunchOptions.Current);
         services.AddSingleton<PendingEffectsService>();
 
         // Feature services
@@ -42,6 +43,7 @@ public static class AppHost
         services.AddSingleton<StartupService>();
 
         // View models
+        services.AddTransient<OverviewViewModel>();
         services.AddTransient<CategoryPageViewModel>();
         services.AddTransient<SystemInfoViewModel>();
         services.AddTransient<EdgeViewModel>();

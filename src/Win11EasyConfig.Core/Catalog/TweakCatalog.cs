@@ -32,10 +32,10 @@ public sealed class TweakCatalog
             var factory = new TweakFactory(registry);
             return
             [
-                .. SystemTweaks.Create(factory, serviceManager),
+                .. SystemTweaks.Create(factory, serviceManager, windowsInfo),
                 .. AdvancedTweaks.Create(factory, commandRunner),
                 .. ExplorerTweaks.Create(factory, registry, windowsInfo),
-                .. PrivacyTweaks.Create(factory, windowsInfo, serviceManager),
+                .. PrivacyTweaks.Create(factory, serviceManager),
                 .. PerformanceTweaks.Create(factory, registry, commandRunner, serviceManager, mmAgentReader)
             ];
         });

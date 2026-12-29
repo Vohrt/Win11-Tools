@@ -9,112 +9,156 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
 
-    <ScrollViewer Padding="28,12,28,24" VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="12">
-            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Edge 管理" />
-            <TextBlock
-                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                Style="{StaticResource BodyTextBlockStyle}"
-                TextWrapping="Wrap"
-                Text="安装或更新各通道的 Microsoft Edge 与 WebView2 运行时，或通过组策略精简 Edge 功能（全部策略开关均可逆，重启 Edge 后生效）。" />
+    <Grid Margin="28,12,28,0" RowDefinitions="Auto,*">
 
-            <Border
-                Padding="20,16"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-                <Grid ColumnDefinitions="200,*,Auto" RowSpacing="10">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
+        <!-- Sticky header -->
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="1040" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Edge 管理" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        TextWrapping="Wrap"
+                        Text="安装或更新各通道 Microsoft Edge 与 WebView2 运行时，或通过官方组策略精简 Edge 干扰功能（全部策略开关均可逆）。" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" VerticalAlignment="Top" Orientation="Horizontal" Spacing="8">
+                    <muxc:ProgressRing Width="18" Height="18" VerticalAlignment="Center" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                    <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.LoadCommand}" Content="刷新状态" />
+                </StackPanel>
+            </Grid>
+        </Grid>
 
-                    <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="Edge 稳定版" />
-                    <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.StableStatus, Mode=OneWay}" />
-                    <Button Grid.Row="0" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallStableCommand}" Content="安装/更新" />
+        <ScrollViewer Grid.Row="1" Padding="0,4,12,24" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="1040" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Edge Beta" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.BetaStatus, Mode=OneWay}" />
-                    <Button Grid.Row="1" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallBetaCommand}" Content="安装/更新" />
+                <StackPanel Grid.Column="0" Spacing="12">
+                    <muxc:InfoBar
+                        IsClosable="True"
+                        IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
+                        Severity="Informational"
+                        Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
 
-                    <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Edge Dev" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.DevStatus, Mode=OneWay}" />
-                    <Button Grid.Row="2" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallDevCommand}" Content="安装/更新" />
+                    <TextBlock
+                        Margin="2,0,0,0"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="浏览器通道与运行时" />
 
-                    <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Edge Canary" />
-                    <TextBlock Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.CanaryStatus, Mode=OneWay}" />
-                    <Button Grid.Row="3" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallCanaryCommand}" Content="安装/更新" />
+                    <Border
+                        Padding="20,16"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnDefinitions="180,*,Auto" RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="全局 WebView2" />
-                    <TextBlock Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.GlobalWebView2Status, Mode=OneWay}" />
-                    <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Horizontal" Spacing="6">
-                        <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallWebView2Command}" Content="安装/更新" />
-                        <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Click="OnUninstallGlobalWebView2Click" Content="卸载" />
+                                <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" Text="Edge 稳定版" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.StableStatus, Mode=OneWay}" />
+                                <Button Grid.Row="0" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallStableCommand}" Content="安装 / 更新" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Edge Beta" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.BetaStatus, Mode=OneWay}" />
+                                <Button Grid.Row="1" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallBetaCommand}" Content="安装 / 更新" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Edge Dev" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.DevStatus, Mode=OneWay}" />
+                                <Button Grid.Row="2" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallDevCommand}" Content="安装 / 更新" />
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Edge Canary" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.CanaryStatus, Mode=OneWay}" />
+                                <Button Grid.Row="3" Grid.Column="2" IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallCanaryCommand}" Content="安装 / 更新" />
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}" Text="全局 WebView2" />
+                                <TextBlock Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.GlobalWebView2Status, Mode=OneWay}" />
+                                <StackPanel Grid.Row="4" Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                                    <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.InstallWebView2Command}" Content="安装 / 更新" />
+                                    <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Click="OnUninstallGlobalWebView2Click" Content="卸载" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Text="当前用户 WebView2" />
+                                <TextBlock Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.UserWebView2Status, Mode=OneWay}" />
+                            </Grid>
+
+                            <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Click="OnDisableAutoUpdateClick" Content="禁止 Edge 自动更新" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Text="移除 EdgeUpdate 服务与后台更新计划任务（不可逆操作，如需恢复自动更新需重新运行安装程序）。" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Spacing="2" Margin="2,4,0,0">
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="Edge 可逆精简策略" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap"
+                            Text="修改后重启 Edge 生效；浏览器设置页出现“由您的组织管理”属于本地组策略生效的正常提示。" />
                     </StackPanel>
 
-                    <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Text="当前用户 WebView2" />
-                    <TextBlock Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.UserWebView2Status, Mode=OneWay}" />
-                </Grid>
-            </Border>
-
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Click="OnDisableAutoUpdateClick" Content="禁止 Edge 自动更新" />
-                <Button IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}" Command="{x:Bind ViewModel.LoadCommand}" Content="刷新状态" />
-                <muxc:ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
-            </StackPanel>
-
-            <muxc:InfoBar
-                IsClosable="True"
-                IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
-                Severity="Informational"
-                Message="{x:Bind ViewModel.Message, Mode=OneWay}" />
-
-            <StackPanel Spacing="2" Margin="0,4,0,0">
-                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Edge 精简策略" />
-                <TextBlock
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Style="{StaticResource CaptionTextBlockStyle}"
-                    TextWrapping="Wrap"
-                    Text="通过官方组策略控制，开关全部可逆（修改后需重启 Edge 生效；浏览器设置页出现“由组织管理”属正常现象）。" />
-            </StackPanel>
-
-            <ItemsControl ItemsSource="{x:Bind ViewModel.Policies}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:EdgePolicyItemViewModel">
-                        <Border
-                            Margin="0,0,0,8"
-                            Padding="16,12"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8">
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
-                                    <TextBlock
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        TextWrapping="Wrap"
-                                        Text="{x:Bind Description}" />
-                                </StackPanel>
-                                <ToggleSwitch
-                                    Grid.Column="1"
-                                    MinWidth="0"
-                                    VerticalAlignment="Center"
-                                    IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
-                                    IsOn="{x:Bind IsOn, Mode=TwoWay}"
-                                    OffContent=""
-                                    OnContent="" />
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </StackPanel>
-    </ScrollViewer>
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.Policies}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:EdgePolicyItemViewModel">
+                                <Border
+                                    Margin="0,0,0,8"
+                                    Padding="16,12"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Title}" />
+                                            <TextBlock
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                TextWrapping="Wrap"
+                                                Text="{x:Bind Description}" />
+                                        </StackPanel>
+                                        <ToggleSwitch
+                                            Grid.Column="1"
+                                            MinWidth="0"
+                                            VerticalAlignment="Center"
+                                            IsEnabled="{x:Bind IsEnabled, Mode=OneWay}"
+                                            IsOn="{x:Bind IsOn, Mode=TwoWay}"
+                                            OffContent=""
+                                            OnContent="" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </Page>

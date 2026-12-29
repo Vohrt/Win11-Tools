@@ -94,9 +94,18 @@ public sealed partial class ActionGroupViewModel : ObservableObject
     {
         GroupName = groupName;
         Commands = [.. commands];
+        IsCompactGrid = Commands.Count >= 4 && Commands.All(c => !c.HasDescription);
     }
 
     public string GroupName { get; }
 
     public ObservableCollection<ActionCommandViewModel> Commands { get; }
+
+    /// <summary>
+    /// True for pure launcher groups without per-item descriptions (e.g. 快速打开), rendered as a
+    /// responsive multi-column button grid instead of a tall single-column list.
+    /// </summary>
+    public bool IsCompactGrid { get; }
+
+    public bool IsDetailedList => !IsCompactGrid;
 }

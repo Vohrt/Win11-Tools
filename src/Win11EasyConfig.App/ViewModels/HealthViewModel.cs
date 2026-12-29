@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Controls;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Features;
 using Win11EasyConfig.Core.Tweaks;
 
@@ -56,6 +57,7 @@ public sealed partial class HealthViewModel : ObservableObject
     private const int MaxLogLines = 300;
 
     private readonly SystemHealthService _health;
+    private readonly AppLaunchOptions _launchOptions;
     private readonly List<string> _logLines = [];
     private DispatcherQueue? _dispatcher;
 
@@ -84,9 +86,10 @@ public sealed partial class HealthViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsLogExpanded { get; set; }
 
-    public HealthViewModel(SystemHealthService health)
+    public HealthViewModel(SystemHealthService health, AppLaunchOptions launchOptions)
     {
         _health = health;
+        _launchOptions = launchOptions;
     }
 
     public ObservableCollection<CleanupItemViewModel> CleanupItems { get; } = [];
@@ -113,7 +116,9 @@ public sealed partial class HealthViewModel : ObservableObject
         BusyText = "正在扫描可清理缓存大小…";
         try
         {
-            var scanned = await Task.Run(_health.ScanCleanupTargets).ConfigureAwait(true);
+            var scanned = _launchOptions.UseDemoData
+                ? AppLaunchOptions.CreateDemoCleanupTargets()
+                : await Task.Run(_health.ScanCleanupTargets).ConfigureAwait(true);
 
             if (CleanupItems.Count == 0)
             {

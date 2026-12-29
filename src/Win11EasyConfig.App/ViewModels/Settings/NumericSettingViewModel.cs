@@ -63,7 +63,14 @@ public sealed partial class NumericSettingViewModel : SettingItemViewModel
         IsBusy = true;
         try
         {
-            Value = await _numeric.GetValueAsync(cancellationToken).ConfigureAwait(true);
+            if (Services.AppLaunchOptions.Current.UseDemoData)
+            {
+                Value = string.Equals(Id, "performance.rdpPort", StringComparison.OrdinalIgnoreCase) ? 3389 : 512;
+            }
+            else
+            {
+                Value = await _numeric.GetValueAsync(cancellationToken).ConfigureAwait(true);
+            }
         }
         catch
         {

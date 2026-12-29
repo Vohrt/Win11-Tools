@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Xaml;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Tweaks;
 
@@ -12,8 +13,22 @@ namespace Win11EasyConfig.App.ViewModels.Settings;
 /// </summary>
 public sealed partial class ToggleSettingViewModel : SettingItemViewModel
 {
+    private static readonly HashSet<string> DemoDefaultOffIds = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "explorer.showHiddenFiles",
+        "explorer.iconsOnly",
+        "explorer.showEmptyDrives",
+        "explorer.removeShortcutArrow",
+        "explorer.win10Style",
+        "taskbar.widgets",
+        "taskbar.autoHide",
+        "performance.remoteDesktop",
+        "advanced.bbr2"
+    };
+
     private readonly ITweak _tweak;
     private readonly Action<string, EffectScope>? _onApplied;
+    private readonly bool _useDemoData;
     private bool _suppressApply;
 
     /// <summary>Raised after a refresh or apply changes the observed on/off state.</summary>
@@ -29,10 +44,14 @@ public sealed partial class ToggleSettingViewModel : SettingItemViewModel
     [NotifyPropertyChangedFor(nameof(HasError))]
     public partial string? ErrorMessage { get; set; }
 
-    public ToggleSettingViewModel(ITweak tweak, Action<string, EffectScope>? onApplied = null)
+    public ToggleSettingViewModel(
+        ITweak tweak,
+        Action<string, EffectScope>? onApplied = null,
+        bool useDemoData = false)
     {
         _tweak = tweak;
         _onApplied = onApplied;
+        _useDemoData = useDemoData;
     }
 
     public override string Id => _tweak.Id;
@@ -44,6 +63,20 @@ public sealed partial class ToggleSettingViewModel : SettingItemViewModel
     public string? Description => _tweak.Description;
 
     public bool HasDescription => !string.IsNullOrWhiteSpace(_tweak.Description);
+
+    public string? GroupName => _tweak.GroupName;
+
+    public bool ShowGroupHeader { get; init; }
+
+    public string GroupHeaderText { get; init; } = string.Empty;
+
+    public Thickness GroupHeaderMargin { get; init; } = new(2, 12, 0, 6);
+
+    public bool ShowRecommendOnBadge => _tweak.Recommendation == TweakRecommendation.RecommendOn;
+
+    public bool ShowRecommendOffBadge => _tweak.Recommendation == TweakRecommendation.RecommendOff;
+
+    public bool ShowCautionBadge => _tweak.Recommendation == TweakRecommendation.Caution;
 
     public bool IsReadOnly => _tweak.IsReadOnly;
 
@@ -70,8 +103,21 @@ public sealed partial class ToggleSettingViewModel : SettingItemViewModel
         IsBusy = true;
         try
         {
-            var state = await _tweak.GetStateAsync(cancellationToken).ConfigureAwait(true);
-            SetStateWithoutApplying(state);
+            if (_useDemoData)
+            {
+                var demoState = _tweak.Recommendation switch
+                {
+                    TweakRecommendation.RecommendOff => TweakState.Off,
+                    TweakRecommendation.RecommendOn => TweakState.On,
+                    _ => DemoDefaultOffIds.Contains(_tweak.Id) ? TweakState.Off : TweakState.On
+                };
+                SetStateWithoutApplying(demoState);
+            }
+            else
+            {
+                var state = await _tweak.GetStateAsync(cancellationToken).ConfigureAwait(true);
+                SetStateWithoutApplying(state);
+            }
         }
         catch
         {

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Windows.ApplicationModel.DataTransfer;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Abstractions;
 using Win11EasyConfig.Core.Features;
 using Win11EasyConfig.Core.Services;
@@ -16,6 +17,7 @@ public sealed partial class SystemInfoViewModel : ObservableObject
     private readonly WindowsInfoService _windowsInfo;
     private readonly ICommandRunner _commandRunner;
     private readonly HardwareInfoService _hardware;
+    private readonly AppLaunchOptions _launchOptions;
 
     private WindowsVersionInfo? _lastVersion;
     private HardwareInfo? _lastHardware;
@@ -85,11 +87,13 @@ public sealed partial class SystemInfoViewModel : ObservableObject
     public SystemInfoViewModel(
         WindowsInfoService windowsInfo,
         ICommandRunner commandRunner,
-        HardwareInfoService hardware)
+        HardwareInfoService hardware,
+        AppLaunchOptions launchOptions)
     {
         _windowsInfo = windowsInfo;
         _commandRunner = commandRunner;
         _hardware = hardware;
+        _launchOptions = launchOptions;
     }
 
     public ObservableCollection<string> MemorySticks { get; } = [];
@@ -108,17 +112,21 @@ public sealed partial class SystemInfoViewModel : ObservableObject
     public async Task LoadAsync()
     {
         CopyMessage = null;
-        var version = _windowsInfo.GetVersion();
+        var version = _launchOptions.UseDemoData
+            ? AppLaunchOptions.CreateDemoWindowsVersion()
+            : _windowsInfo.GetVersion();
         _lastVersion = version;
 
         ProductName = string.IsNullOrWhiteSpace(version.ProductName) ? "Windows" : version.ProductName;
         DisplayVersion = string.IsNullOrWhiteSpace(version.DisplayVersion) ? "-" : version.DisplayVersion;
         BuildNumber = version.FullBuild;
         EditionId = string.IsNullOrWhiteSpace(version.EditionId) ? "-" : version.EditionId;
-        MachineName = Environment.MachineName;
-        ProcessorCount = $"{Environment.ProcessorCount} 逻辑处理器";
-        ElevationStatus = WindowsInfoService.IsElevated() ? "已以管理员身份运行" : "未提权（部分功能不可用）";
-        SystemDirectory = Environment.SystemDirectory;
+        MachineName = _launchOptions.UseDemoData ? AppLaunchOptions.DemoMachineName : Environment.MachineName;
+        var logicalCount = _launchOptions.UseDemoData ? AppLaunchOptions.DemoLogicalProcessors : Environment.ProcessorCount;
+        ProcessorCount = $"{logicalCount} 逻辑处理器";
+        var elevated = _launchOptions.UseDemoData || WindowsInfoService.IsElevated();
+        ElevationStatus = elevated ? "已以管理员身份运行" : "未提权（部分功能不可用）";
+        SystemDirectory = _launchOptions.UseDemoData ? @"C:\Windows\system32" : Environment.SystemDirectory;
 
         await LoadHardwareAsync().ConfigureAwait(true);
     }
@@ -129,7 +137,9 @@ public sealed partial class SystemInfoViewModel : ObservableObject
         try
         {
             // WMI queries can take a moment, so keep them off the UI thread.
-            var info = await Task.Run(_hardware.GetHardwareInfo).ConfigureAwait(true);
+            var info = _launchOptions.UseDemoData
+                ? AppLaunchOptions.CreateDemoHardwareInfo()
+                : await Task.Run(_hardware.GetHardwareInfo).ConfigureAwait(true);
             _lastHardware = info;
 
             InstallDate = info.InstallDate;

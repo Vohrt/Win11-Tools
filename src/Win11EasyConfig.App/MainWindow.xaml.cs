@@ -1,12 +1,16 @@
+using System.Runtime.InteropServices;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
+using Windows.Graphics;
 using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.Views;
 using Win11EasyConfig.Core.Catalog;
 using Win11EasyConfig.Core.Features;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Services;
+using WinRT.Interop;
 
 namespace Win11EasyConfig.App;
 
@@ -24,17 +28,35 @@ public sealed record SearchEntry(
 
 public sealed partial class MainWindow : Window
 {
+    private const int DefaultLogicalWidth = 1180;
+    private const int DefaultLogicalHeight = 780;
+    private const int MinimumLogicalWidth = 900;
+    private const int MinimumLogicalHeight = 620;
+
     private readonly ShellService _shell;
+    private readonly AppLaunchOptions _launchOptions;
     private readonly List<SearchEntry> _searchIndex;
     private string? _pendingHighlightId;
     private string? _pendingAppQuery;
+    private bool _suppressTransitionOnce;
+
+    public static MainWindow? Instance { get; private set; }
 
     public PendingEffectsService PendingEffects { get; }
 
+    public Grid CaptureRoot => RootGrid;
+
+    public Frame ActiveContentFrame => ContentFrame;
+
+    [DllImport("user32.dll")]
+    private static extern uint GetDpiForWindow(nint hwnd);
+
     public MainWindow()
     {
+        Instance = this;
         PendingEffects = AppHost.GetRequiredService<PendingEffectsService>();
         _shell = AppHost.GetRequiredService<ShellService>();
+        _launchOptions = AppHost.GetRequiredService<AppLaunchOptions>();
         _searchIndex = BuildSearchIndex(AppHost.GetRequiredService<TweakCatalog>());
 
         InitializeComponent();
@@ -42,12 +64,106 @@ public sealed partial class MainWindow : Window
         Title = "Windows11 轻松设置";
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
+        ConfigureWindowBounds();
 
-        AppTitleText.Text = WindowsInfoService.IsElevated()
-            ? "Windows11 轻松设置"
-            : "Windows11 轻松设置（未提权，部分设置将失败）";
+        var version = GetDisplayVersion();
+        var elevated = _launchOptions.UseDemoData || WindowsInfoService.IsElevated();
+        AppTitleText.Text = elevated
+            ? $"Windows11 轻松设置 v{version}"
+            : $"Windows11 轻松设置 v{version}（未提权，部分设置将失败）";
 
-        NavView.SelectedItem = NavView.MenuItems.OfType<NavigationViewItem>().First();
+        NavView.SelectedItem = AllNavigationItems().First();
+    }
+
+    public void ResizeLogical(int logicalWidth, int logicalHeight)
+    {
+        var hwnd = WindowNative.GetWindowHandle(this);
+        var scale = Math.Max(1.0, GetDpiForWindow(hwnd) / 96.0);
+        AppWindow.Resize(new SizeInt32(
+            (int)Math.Round(logicalWidth * scale),
+            (int)Math.Round(logicalHeight * scale)));
+    }
+
+    public void NavigateToTag(
+        string pageTag,
+        string? highlightSettingId = null,
+        string? appQuery = null,
+        bool suppressTransition = false)
+    {
+        var currentTag = (NavView.SelectedItem as NavigationViewItem)?.Tag as string;
+        if (string.Equals(currentTag, pageTag, StringComparison.OrdinalIgnoreCase))
+        {
+            if (highlightSettingId is not null && ContentFrame.Content is CategoryPage categoryPage)
+            {
+                categoryPage.HighlightAndScrollTo(highlightSettingId);
+            }
+            else if (appQuery is not null && ContentFrame.Content is AppsPage appsPage)
+            {
+                appsPage.ApplySearch(appQuery);
+            }
+
+            return;
+        }
+
+        _pendingHighlightId = highlightSettingId;
+        _pendingAppQuery = appQuery;
+        _suppressTransitionOnce = suppressTransition;
+
+        var navItem = AllNavigationItems()
+            .FirstOrDefault(i => string.Equals(i.Tag as string, pageTag, StringComparison.OrdinalIgnoreCase));
+
+        if (navItem is not null)
+        {
+            NavView.SelectedItem = navItem;
+        }
+    }
+
+    private IEnumerable<NavigationViewItem> AllNavigationItems() =>
+        NavView.MenuItems.OfType<NavigationViewItem>()
+            .Concat(NavView.FooterMenuItems.OfType<NavigationViewItem>());
+
+    private void ConfigureWindowBounds()
+    {
+        try
+        {
+            var hwnd = WindowNative.GetWindowHandle(this);
+            var scale = Math.Max(1.0, GetDpiForWindow(hwnd) / 96.0);
+
+            if (AppWindow.Presenter is OverlappedPresenter presenter)
+            {
+                presenter.PreferredMinimumWidth = (int)Math.Round(MinimumLogicalWidth * scale);
+                presenter.PreferredMinimumHeight = (int)Math.Round(MinimumLogicalHeight * scale);
+            }
+
+            var targetWidth = (int)Math.Round(DefaultLogicalWidth * scale);
+            var targetHeight = (int)Math.Round(DefaultLogicalHeight * scale);
+
+            var displayArea = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
+            if (displayArea is not null)
+            {
+                var work = displayArea.WorkArea;
+                targetWidth = Math.Min(targetWidth, Math.Max(800, work.Width - 32));
+                targetHeight = Math.Min(targetHeight, Math.Max(560, work.Height - 32));
+
+                var posX = work.X + Math.Max(0, (work.Width - targetWidth) / 2);
+                var posY = work.Y + Math.Max(0, (work.Height - targetHeight) / 2);
+                AppWindow.MoveAndResize(new RectInt32(posX, posY, targetWidth, targetHeight));
+            }
+            else
+            {
+                AppWindow.Resize(new SizeInt32(targetWidth, targetHeight));
+            }
+        }
+        catch
+        {
+            // Keep WinUI default window dimensions if windowing APIs are unavailable.
+        }
+    }
+
+    private static string GetDisplayVersion()
+    {
+        var v = typeof(MainWindow).Assembly.GetName().Version;
+        return v is null ? "1.6.0" : $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}";
     }
 
     private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
@@ -59,25 +175,34 @@ public sealed partial class MainWindow : Window
 
         var highlightId = _pendingHighlightId;
         var appQuery = _pendingAppQuery;
+        var suppress = _suppressTransitionOnce;
         _pendingHighlightId = null;
         _pendingAppQuery = null;
+        _suppressTransitionOnce = false;
+
+        NavigationTransitionInfo transition = suppress
+            ? new SuppressNavigationTransitionInfo()
+            : new EntranceNavigationTransitionInfo();
 
         switch (tag)
         {
+            case "Overview":
+                ContentFrame.Navigate(typeof(OverviewPage), null, transition);
+                return;
             case "SystemInfo":
-                ContentFrame.Navigate(typeof(SystemInfoPage), null, new EntranceNavigationTransitionInfo());
+                ContentFrame.Navigate(typeof(SystemInfoPage), null, transition);
                 return;
             case "Edge":
-                ContentFrame.Navigate(typeof(EdgePage), null, new EntranceNavigationTransitionInfo());
+                ContentFrame.Navigate(typeof(EdgePage), null, transition);
                 return;
             case "Apps":
-                ContentFrame.Navigate(typeof(AppsPage), appQuery, new EntranceNavigationTransitionInfo());
+                ContentFrame.Navigate(typeof(AppsPage), appQuery, transition);
                 return;
             case "Startup":
-                ContentFrame.Navigate(typeof(StartupPage), null, new EntranceNavigationTransitionInfo());
+                ContentFrame.Navigate(typeof(StartupPage), null, transition);
                 return;
             case "Health":
-                ContentFrame.Navigate(typeof(HealthPage), null, new EntranceNavigationTransitionInfo());
+                ContentFrame.Navigate(typeof(HealthPage), null, transition);
                 return;
         }
 
@@ -87,7 +212,7 @@ public sealed partial class MainWindow : Window
         }
 
         var parameter = new TweakPageParameter(category, DescribeCategory(category), DescribeSubtitle(category), highlightId);
-        ContentFrame.Navigate(typeof(CategoryPage), parameter, new EntranceNavigationTransitionInfo());
+        ContentFrame.Navigate(typeof(CategoryPage), parameter, transition);
     }
 
     private void GlobalSearchBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
@@ -118,39 +243,9 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        NavigateToSearchEntry(target);
+        NavigateToTag(target.PageTag, target.SettingId, target.AppQuery);
         sender.Text = string.Empty;
         sender.ItemsSource = null;
-    }
-
-    private void NavigateToSearchEntry(SearchEntry entry)
-    {
-        var currentTag = (NavView.SelectedItem as NavigationViewItem)?.Tag as string;
-        if (string.Equals(currentTag, entry.PageTag, StringComparison.OrdinalIgnoreCase))
-        {
-            if (entry.SettingId is not null && ContentFrame.Content is CategoryPage categoryPage)
-            {
-                categoryPage.HighlightAndScrollTo(entry.SettingId);
-            }
-            else if (entry.AppQuery is not null && ContentFrame.Content is AppsPage appsPage)
-            {
-                appsPage.ApplySearch(entry.AppQuery);
-            }
-
-            return;
-        }
-
-        _pendingHighlightId = entry.SettingId;
-        _pendingAppQuery = entry.AppQuery;
-
-        var navItem = NavView.MenuItems
-            .OfType<NavigationViewItem>()
-            .FirstOrDefault(i => string.Equals(i.Tag as string, entry.PageTag, StringComparison.OrdinalIgnoreCase));
-
-        if (navItem is not null)
-        {
-            NavView.SelectedItem = navItem;
-        }
     }
 
     private SearchEntry[] FindMatches(string? query)
@@ -225,11 +320,13 @@ public sealed partial class MainWindow : Window
 
     private static List<SearchEntry> BuildSearchIndex(TweakCatalog catalog)
     {
-        var items = new List<SearchEntry>(160);
+        var items = new List<SearchEntry>(170);
 
         foreach (var tweak in catalog.AllTweaks)
         {
-            var pageLabel = DescribeCategory(tweak.Category);
+            var pageLabel = string.IsNullOrWhiteSpace(tweak.GroupName)
+                ? DescribeCategory(tweak.Category)
+                : $"{DescribeCategory(tweak.Category)} · {tweak.GroupName}";
             items.Add(new SearchEntry(
                 tweak.Title,
                 pageLabel,
@@ -282,6 +379,7 @@ public sealed partial class MainWindow : Window
                 AppQuery: app.Name));
         }
 
+        items.Add(new SearchEntry("概览首页与快捷入口", "概览", "Overview", "概览 首页 仪表盘 状态 快捷入口"));
         items.Add(new SearchEntry("Edge 安装与更新 / WebView2 管理", "Edge 管理", "Edge", "Edge Stable Beta Dev Canary WebView2 浏览器 更新"));
         foreach (var policy in EdgeService.Policies)
         {
@@ -315,13 +413,13 @@ public sealed partial class MainWindow : Window
 
     private static string DescribeSubtitle(TweakCategory category) => category switch
     {
-        TweakCategory.System => "还原点、更新、遥测与诊断服务等日常开关。",
-        TweakCategory.Advanced => "安全缓解与启动级设置，多数需要重启，请谨慎更改。",
-        TweakCategory.Explorer => "文件资源管理器的显示方式与图标外观。",
-        TweakCategory.Taskbar => "任务栏上的按钮与时钟显示。",
-        TweakCategory.Privacy => "搜索、遥测与个性化相关的隐私开关。",
-        TweakCategory.Performance => "休眠、内存管理、电源游戏优化与远程访问。",
-        TweakCategory.Network => "拥塞控制、公共 DNS、防火墙与网络栈修复。",
+        TweakCategory.System => "Windows 更新延迟、大版本锁定、驱动覆盖、系统还原与后台诊断服务。",
+        TweakCategory.Advanced => "虚拟化防护与启动级安全缓解开关，多数需重启生效，修改前请阅读说明。",
+        TweakCategory.Explorer => "文件资源管理器的显示方式、右键菜单风格与常用系统工具快速入口。",
+        TweakCategory.Taskbar => "任务栏按钮、对齐方式、时钟秒数显示与开始菜单布局比例。",
+        TweakCategory.Privacy => "Windows 11 AI 功能、系统广告推广推送、诊断遥测与搜索追踪治理。",
+        TweakCategory.Performance => "系统休眠、SysMain 内存管理、电源游戏优化与远程桌面连接。",
+        TweakCategory.Network => "TCP 拥塞控制、活动网卡公共 DNS 一键切换与网络栈故障修复。",
         _ => string.Empty
     };
 }

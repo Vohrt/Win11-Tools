@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Features;
 
 namespace Win11EasyConfig.App.ViewModels;
@@ -30,6 +31,13 @@ public sealed partial class EdgePolicyItemViewModel : ObservableObject
     public string Title => Policy.Title;
 
     public string Description => Policy.Description;
+
+    public void SetDemoState(bool isOn)
+    {
+        _suppressApply = true;
+        IsOn = isOn;
+        _suppressApply = false;
+    }
 
     public void Refresh()
     {
@@ -69,6 +77,7 @@ public sealed partial class EdgePolicyItemViewModel : ObservableObject
 public sealed partial class EdgeViewModel : ObservableObject
 {
     private readonly EdgeService _edge;
+    private readonly AppLaunchOptions _launchOptions;
 
     [ObservableProperty]
     public partial string StableStatus { get; set; } = string.Empty;
@@ -96,9 +105,10 @@ public sealed partial class EdgeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasMessage))]
     public partial string? Message { get; set; }
 
-    public EdgeViewModel(EdgeService edge)
+    public EdgeViewModel(EdgeService edge, AppLaunchOptions launchOptions)
     {
         _edge = edge;
+        _launchOptions = launchOptions;
         foreach (var policy in EdgeService.Policies)
         {
             Policies.Add(new EdgePolicyItemViewModel(edge, policy, msg => Message = msg));
@@ -183,6 +193,23 @@ public sealed partial class EdgeViewModel : ObservableObject
     {
         try
         {
+            if (_launchOptions.UseDemoData)
+            {
+                StableStatus = "已安装版本：134.0.3124.93";
+                BetaStatus = "未安装";
+                DevStatus = "未安装";
+                CanaryStatus = "未安装";
+                GlobalWebView2Status = "已安装版本：134.0.3124.93";
+                UserWebView2Status = "未安装";
+
+                foreach (var item in Policies)
+                {
+                    item.SetDemoState(false);
+                }
+
+                return;
+            }
+
             var overview = _edge.GetOverview();
             StableStatus = overview.Stable.DisplayStatus;
             BetaStatus = overview.Beta.DisplayStatus;

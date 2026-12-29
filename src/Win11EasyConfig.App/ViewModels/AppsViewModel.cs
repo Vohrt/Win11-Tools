@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.UI;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Features;
 using Win11EasyConfig.Core.Tweaks;
 
@@ -242,6 +243,7 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
 public sealed partial class AppsViewModel : ObservableObject
 {
     private readonly AppsService _apps;
+    private readonly AppLaunchOptions _launchOptions;
     private readonly List<StoreAppItemViewModel> _curatedApps = [];
     private List<StoreAppItemViewModel> _activeSource = [];
 
@@ -305,9 +307,10 @@ public sealed partial class AppsViewModel : ObservableObject
 
     public bool HasActionMessage => !string.IsNullOrEmpty(ActionMessage);
 
-    public AppsViewModel(AppsService apps)
+    public AppsViewModel(AppsService apps, AppLaunchOptions launchOptions)
     {
         _apps = apps;
+        _launchOptions = launchOptions;
     }
 
     public ObservableCollection<StoreAppItemViewModel> Apps { get; } = [];
@@ -333,13 +336,13 @@ public sealed partial class AppsViewModel : ObservableObject
     public string ScopeDescription => (IsCuratedView, IsCurrentUserScope) switch
     {
         (true, true) =>
-            "管理精选清单中的当前用户应用：绿色表示已安装可直接卸载，灰色表示未安装可从商店或 WinGet 安装；勾选卡片右上角可批量卸载。",
+            "管理 60 项精选内置应用与媒体扩展（绿色表示已安装可直接卸载，勾选卡片右上角可批量卸载）。",
         (true, false) =>
-            "管理精选清单中的系统预装（预配置）应用：紫色表示新用户首次登录会自动安装，移除仅影响新用户且不可恢复。",
+            "管理系统预配置（Provisioned）应用：紫色表示新用户首次登录会自动安装，移除仅影响新用户且不可恢复。",
         (false, true) =>
-            "扫描本机当前用户全部可卸载的 AppX 应用（已自动排除共享运行库与系统不可移除组件），覆盖 OEM 厂商预装与第三方商店软件。",
+            "全量扫描本机当前用户全部可卸载的 AppX 应用（含 OEM 厂商预装，已自动排除系统核心共享运行库）。",
         (false, false) =>
-            "扫描本机全部可移除的系统预配置（Provisioned）包（已排除共享运行库），适合清理 OEM 厂商预装应用。"
+            "全量扫描本机全部可移除的系统预配置（Provisioned）包（已排除共享运行库），适合彻底清理 OEM 预装软件。"
     };
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
@@ -402,7 +405,22 @@ public sealed partial class AppsViewModel : ObservableObject
             if (IsCuratedView)
             {
                 _activeSource = _curatedApps;
-                if (Scope == AppScope.CurrentUser)
+                if (_launchOptions.UseDemoData)
+                {
+                    foreach (var item in _curatedApps)
+                    {
+                        var present = AppLaunchOptions.DemoInstalledAppPrefixes.Contains(item.App!.PackagePrefix);
+                        if (Scope == AppScope.CurrentUser)
+                        {
+                            item.SetCurrentUserState(present);
+                        }
+                        else
+                        {
+                            item.SetSystemState(present);
+                        }
+                    }
+                }
+                else if (Scope == AppScope.CurrentUser)
                 {
                     var installed = await _apps.GetInstalledPackagesAsync().ConfigureAwait(true);
                     foreach (var item in _curatedApps)

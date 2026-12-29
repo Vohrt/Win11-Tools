@@ -1,12 +1,13 @@
 using Win11EasyConfig.Core.Abstractions;
 using Win11EasyConfig.Core.Models;
+using Win11EasyConfig.Core.Services;
 using Win11EasyConfig.Core.Settings;
 using Win11EasyConfig.Core.Tweaks;
 
 namespace Win11EasyConfig.Core.Catalog;
 
 /// <summary>
-/// "系统设置" — everyday switches for restore points, updates, telemetry and diagnostics.
+/// "系统设置" — everyday switches for updates, drivers, restore points, telemetry and diagnostics.
 /// </summary>
 internal static class SystemTweaks
 {
@@ -17,60 +18,24 @@ internal static class SystemTweaks
     private const string WindowsUpdateAuKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU";
     private const string SqmClientKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQMClient\Windows";
     private const string UpdateUxKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings";
+    private const string MrtPolicyKey = @"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\MRT";
 
     private const string PauseStart = "2023-05-08T09:59:52Z";
     private const string PauseEnd = "2042-07-07T09:59:52Z";
 
-    public static IEnumerable<ITweak> Create(TweakFactory factory, IWindowsServiceManager services)
+    private const string GroupUpdate = "Windows 更新与驱动";
+    private const string GroupExperience = "系统功能与桌面体验";
+    private const string GroupDiagnostics = "遥测与后台诊断服务";
+
+    public static IEnumerable<ITweak> Create(
+        TweakFactory factory,
+        IWindowsServiceManager services,
+        WindowsInfoService windowsInfo)
     {
-        yield return factory.Custom(
-            "system.restore",
-            "系统还原",
-            TweakCategory.System,
-            reg => (reg.GetInt(SystemRestoreKey, "DisableSR") ?? -1) <= 0 ? TweakState.On : TweakState.Off,
-            [RegistryWrite.Delete(SystemRestoreKey, "DisableSR")],
-            [RegistryWrite.Int(SystemRestoreKey, "DisableSR", 1)],
-            description: "允许系统创建还原点。关闭后可节省磁盘空间，但无法通过还原点回滚系统。");
+        var rawDisplayVersion = windowsInfo.GetVersion().DisplayVersion;
+        var displayVersion = string.IsNullOrWhiteSpace(rawDisplayVersion) ? "当前版本" : rawDisplayVersion;
 
-        yield return factory.Policy(
-            "system.searchHighlights",
-            "搜索界面显示搜索热点",
-            TweakCategory.System,
-            WindowsSearchPolicyKey,
-            "EnableDynamicContentInWSB",
-            offValue: 0,
-            description: "关闭后，搜索框与搜索面板不再显示微软推送的热点内容。");
-
-        yield return factory.Policy(
-            "system.newsAndInterests",
-            "小组件（新闻和兴趣）",
-            TweakCategory.System,
-            DshKey,
-            "AllowNewsAndInterests",
-            offValue: 0,
-            description: "控制任务栏上的小组件面板是否可用。",
-            effect: EffectScope.SignOut);
-
-        yield return factory.Custom(
-            "system.wuDrivers",
-            "通过 Windows 更新自动更新硬件驱动",
-            TweakCategory.System,
-            reg => (reg.GetInt(WindowsUpdatePolicyKey, "ExcludeWUDriversInQualityUpdate") ?? -1) <= 0
-                ? TweakState.On
-                : TweakState.Off,
-            [RegistryWrite.Delete(WindowsUpdatePolicyKey, "ExcludeWUDriversInQualityUpdate")],
-            [RegistryWrite.Int(WindowsUpdatePolicyKey, "ExcludeWUDriversInQualityUpdate", 1)],
-            description: "关闭后 Windows 更新不再自动安装硬件驱动程序，避免驱动被意外覆盖。");
-
-        yield return factory.Policy(
-            "system.ceip",
-            "微软客户体验改善计划（CEIP）",
-            TweakCategory.System,
-            SqmClientKey,
-            "CEIPEnable",
-            offValue: 0,
-            description: "普通用户建议关闭，可减少后台遥测数据上传。");
-
+        // ---- Windows Update & Drivers ----
         yield return factory.Custom(
             "system.pauseUpdates",
             "接收 Windows 更新",
@@ -98,7 +63,43 @@ internal static class SystemTweaks
                 RegistryWrite.String(UpdateUxKey, "PauseUpdatesExpiryTime", PauseEnd),
                 RegistryWrite.Int(UpdateUxKey, "FlightSettingsMaxPauseDays", 7000)
             ],
-            description: "关闭后将把 Windows 更新暂停至 2042 年，相当于长期停止接收更新。");
+            description: "关闭后将把 Windows 更新暂停至 2042 年，相当于长期停止接收更新（含安全补丁）。",
+            groupName: GroupUpdate,
+            recommendation: TweakRecommendation.Caution);
+
+        yield return factory.Custom(
+            "privacy.blockFeatureUpdate",
+            $"接收 Windows 大版本功能更新（关闭则锁定在 {displayVersion}）",
+            TweakCategory.System,
+            reg => reg.GetInt(WindowsUpdatePolicyKey, "TargetReleaseVersion") == 1
+                   && reg.GetString(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo") == displayVersion
+                ? TweakState.Off
+                : TweakState.On,
+            onWrites:
+            [
+                RegistryWrite.Delete(WindowsUpdatePolicyKey, "TargetReleaseVersion"),
+                RegistryWrite.Delete(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo")
+            ],
+            offWrites:
+            [
+                RegistryWrite.Int(WindowsUpdatePolicyKey, "TargetReleaseVersion", 1),
+                RegistryWrite.String(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo", displayVersion)
+            ],
+            description: "关闭后将把功能更新锁定在当前版本（例如阻止 23H2 自动升级到 24H2），仍可正常接收当前版本的安全补丁。",
+            groupName: GroupUpdate);
+
+        yield return factory.Custom(
+            "system.wuDrivers",
+            "通过 Windows 更新自动更新硬件驱动",
+            TweakCategory.System,
+            reg => (reg.GetInt(WindowsUpdatePolicyKey, "ExcludeWUDriversInQualityUpdate") ?? -1) <= 0
+                ? TweakState.On
+                : TweakState.Off,
+            [RegistryWrite.Delete(WindowsUpdatePolicyKey, "ExcludeWUDriversInQualityUpdate")],
+            [RegistryWrite.Int(WindowsUpdatePolicyKey, "ExcludeWUDriversInQualityUpdate", 1)],
+            description: "关闭后 Windows 更新不再自动安装硬件驱动程序，避免显卡或声卡驱动被意外覆盖。",
+            groupName: GroupUpdate,
+            recommendation: TweakRecommendation.RecommendOff);
 
         yield return factory.Policy(
             "system.autoRebootAfterUpdate",
@@ -107,7 +108,65 @@ internal static class SystemTweaks
             WindowsUpdateAuKey,
             "NoAutoRebootWithLoggedOnUsers",
             offValue: 1,
-            description: "建议关闭。关闭后在您登录使用期间，Windows 更新不会在后台强制重启电脑。");
+            description: "关闭后在您登录使用期间，Windows 更新不会在后台强制重启电脑。",
+            groupName: GroupUpdate,
+            recommendation: TweakRecommendation.RecommendOff);
+
+        yield return factory.Custom(
+            "privacy.excludeMrt",
+            "通过 Windows 更新推送恶意软件删除工具（MRT）",
+            TweakCategory.System,
+            reg => (reg.GetInt(MrtPolicyKey, "DontOfferThroughWUAU") ?? 0) > 0 ? TweakState.Off : TweakState.On,
+            [RegistryWrite.Delete(MrtPolicyKey, "DontOfferThroughWUAU")],
+            [RegistryWrite.Int(MrtPolicyKey, "DontOfferThroughWUAU", 1)],
+            description: "关闭后每月质量更新将不再附带下载运行 Windows 恶意软件删除工具。",
+            groupName: GroupUpdate);
+
+        // ---- Desktop features & restore ----
+        yield return factory.Custom(
+            "system.restore",
+            "系统还原",
+            TweakCategory.System,
+            reg => (reg.GetInt(SystemRestoreKey, "DisableSR") ?? -1) <= 0 ? TweakState.On : TweakState.Off,
+            [RegistryWrite.Delete(SystemRestoreKey, "DisableSR")],
+            [RegistryWrite.Int(SystemRestoreKey, "DisableSR", 1)],
+            description: "允许系统创建还原点。关闭后可节省磁盘空间，但无法通过还原点回滚系统。",
+            groupName: GroupExperience,
+            recommendation: TweakRecommendation.RecommendOn);
+
+        yield return factory.Policy(
+            "system.searchHighlights",
+            "搜索界面显示搜索热点",
+            TweakCategory.System,
+            WindowsSearchPolicyKey,
+            "EnableDynamicContentInWSB",
+            offValue: 0,
+            description: "关闭后，搜索框与搜索面板不再显示微软推送的每日热点图文内容。",
+            groupName: GroupExperience,
+            recommendation: TweakRecommendation.RecommendOff);
+
+        yield return factory.Policy(
+            "system.newsAndInterests",
+            "小组件（新闻和兴趣）",
+            TweakCategory.System,
+            DshKey,
+            "AllowNewsAndInterests",
+            offValue: 0,
+            description: "通过组策略控制任务栏小组件面板与后台资讯源服务是否启用。",
+            effect: EffectScope.SignOut,
+            groupName: GroupExperience);
+
+        // ---- Diagnostics & background services ----
+        yield return factory.Policy(
+            "system.ceip",
+            "微软客户体验改善计划（CEIP）",
+            TweakCategory.System,
+            SqmClientKey,
+            "CEIPEnable",
+            offValue: 0,
+            description: "普通用户建议关闭，可减少后台体验遥测数据上传。",
+            groupName: GroupDiagnostics,
+            recommendation: TweakRecommendation.RecommendOff);
 
         yield return new ServiceTweak(
             "system.pcaSvc",
@@ -116,7 +175,8 @@ internal static class SystemTweaks
             services,
             "PcaSvc")
         {
-            Description = "监视程序安装与运行并检测兼容性问题。普通用户可以禁用。"
+            Description = "监视程序安装与运行并检测兼容性问题。普通用户可以按需禁用。",
+            GroupName = GroupDiagnostics
         };
 
         yield return new ServiceTweak(
@@ -126,7 +186,8 @@ internal static class SystemTweaks
             services,
             "DPS")
         {
-            Description = "提供 Windows 组件的问题检测与疑难解答。普通用户可以禁用。"
+            Description = "提供 Windows 组件的问题检测与自动疑难解答。禁用后网络疑难解答向导将不可用。",
+            GroupName = GroupDiagnostics
         };
     }
 

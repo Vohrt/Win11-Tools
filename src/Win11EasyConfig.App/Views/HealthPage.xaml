@@ -9,9 +9,15 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
 
-    <ScrollViewer Padding="28,12,28,24" VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="12">
-            <Grid ColumnDefinitions="*,Auto">
+    <Grid Margin="28,12,28,0" RowDefinitions="Auto,Auto,*">
+
+        <!-- Sticky header -->
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="1040" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" ColumnDefinitions="*,Auto" ColumnSpacing="16">
                 <StackPanel Grid.Column="0">
                     <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="健康与清理" />
                     <TextBlock
@@ -19,7 +25,7 @@
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource BodyTextBlockStyle}"
                         TextWrapping="Wrap"
-                        Text="使用 Windows 原生 DISM / SFC 工具修复系统完整性，以及安全清理系统临时文件与更新缓存。" />
+                        Text="使用 Windows 原生 DISM / SFC 工具修复系统映像完整性，并安全清理临时文件与更新安装包缓存。" />
                 </StackPanel>
                 <Button
                     Grid.Column="1"
@@ -28,159 +34,185 @@
                     Command="{x:Bind ViewModel.ScanCleanupCommand}"
                     Content="重新扫描空间" />
             </Grid>
+        </Grid>
 
-            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}">
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="1040" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,0,8" Spacing="4" Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}">
                 <muxc:ProgressBar IsIndeterminate="True" />
                 <TextBlock
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Style="{StaticResource CaptionTextBlockStyle}"
                     Text="{x:Bind ViewModel.BusyText, Mode=OneWay}" />
             </StackPanel>
+        </Grid>
 
-            <muxc:InfoBar
-                IsClosable="True"
-                IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
-                Severity="{x:Bind ViewModel.StatusSeverity, Mode=OneWay}"
-                Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
-                Closed="OnStatusInfoBarClosed" />
+        <ScrollViewer Grid.Row="2" Padding="0,4,12,24" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="1040" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <!-- System integrity repair -->
-            <TextBlock Margin="0,4,0,0" Style="{StaticResource SubtitleTextBlockStyle}" Text="系统完整性检查与修复" />
+                <StackPanel Grid.Column="0" Spacing="8">
+                    <muxc:InfoBar
+                        IsClosable="True"
+                        IsOpen="{x:Bind ViewModel.HasMessage, Mode=OneWay}"
+                        Severity="{x:Bind ViewModel.StatusSeverity, Mode=OneWay}"
+                        Message="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                        Closed="OnStatusInfoBarClosed" />
 
-            <Border
-                Padding="16,14"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-                <StackPanel Spacing="12">
-                    <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
-                        <Button
-                            Grid.Column="0"
-                            HorizontalAlignment="Stretch"
-                            IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
-                            Click="OnCheckHealthClick"
-                            Content="快速检查映像健康（DISM）" />
-                        <TextBlock
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Text="运行 DISM /CheckHealth，几秒内查看系统组件存储是否存在损坏标记。" />
-                    </Grid>
+                    <!-- System integrity repair -->
+                    <TextBlock
+                        Margin="2,0,0,0"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="系统完整性检查与修复" />
 
-                    <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
-                        <Button
-                            Grid.Column="0"
-                            HorizontalAlignment="Stretch"
-                            IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
-                            Click="OnRestoreHealthClick"
-                            Content="在线修复系统映像（DISM）" />
-                        <TextBlock
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Text="运行 DISM /RestoreHealth，通过 Windows 更新修复底层系统映像（需联网，耗时约 2–5 分钟）。" />
-                    </Grid>
-
-                    <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
-                        <Button
-                            Grid.Column="0"
-                            HorizontalAlignment="Stretch"
-                            IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
-                            Click="OnSfcScanClick"
-                            Content="扫描并修复系统文件（SFC）" />
-                        <TextBlock
-                            Grid.Column="1"
-                            VerticalAlignment="Center"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            Style="{StaticResource CaptionTextBlockStyle}"
-                            TextWrapping="Wrap"
-                            Text="运行 sfc /scannow，校验并自动修复受保护的 Windows 核心系统文件（建议先运行 DISM 修复）。" />
-                    </Grid>
-                </StackPanel>
-            </Border>
-
-            <!-- Safe cleanup -->
-            <Grid Margin="0,4,0,0" ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0" Style="{StaticResource SubtitleTextBlockStyle}" Text="安全磁盘清理" />
-                <TextBlock
-                    Grid.Column="1"
-                    VerticalAlignment="Bottom"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Style="{StaticResource CaptionTextBlockStyle}"
-                    Text="{x:Bind ViewModel.TotalScannedSummary, Mode=OneWay}" />
-            </Grid>
-
-            <ItemsControl ItemsSource="{x:Bind ViewModel.CleanupItems}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:CleanupItemViewModel">
-                        <Border
-                            Margin="0,0,0,8"
-                            Padding="16,12"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8">
-                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                                <CheckBox
+                    <Border
+                        Padding="14,12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
+                                <Button
                                     Grid.Column="0"
-                                    MinWidth="0"
-                                    VerticalAlignment="Center"
-                                    IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
-                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Title}" />
-                                    <TextBlock
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{StaticResource CaptionTextBlockStyle}"
-                                        TextWrapping="Wrap"
-                                        Text="{x:Bind Description}" />
-                                </StackPanel>
+                                    HorizontalAlignment="Stretch"
+                                    IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
+                                    Click="OnCheckHealthClick"
+                                    Content="快速检查映像健康（DISM）" />
                                 <TextBlock
-                                    Grid.Column="2"
+                                    Grid.Column="1"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Style="{StaticResource BodyStrongTextBlockStyle}"
-                                    Text="{x:Bind SizeText, Mode=OneWay}" />
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Text="运行 DISM /CheckHealth，几秒内快速检测系统组件存储是否存在损坏标记。" />
                             </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
 
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button
-                    Click="OnCleanSelectedClick"
-                    IsEnabled="{x:Bind ViewModel.CanClean, Mode=OneWay}"
-                    Content="清理所选项目" />
-            </StackPanel>
+                            <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
+                                <Button
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
+                                    Click="OnRestoreHealthClick"
+                                    Content="在线修复系统映像（DISM）" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Text="运行 DISM /RestoreHealth，通过 Windows 更新在线修复底层系统映像（耗时约 2–5 分钟）。" />
+                            </Grid>
 
-            <!-- Ephemeral in-memory command output -->
-            <muxc:Expander
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Stretch"
-                Header="实时命令输出（仅本次会话内存显示，不写入本地文件）"
-                IsExpanded="{x:Bind ViewModel.IsLogExpanded, Mode=TwoWay}">
-                <StackPanel Spacing="8">
-                    <TextBox
-                        Height="200"
-                        AcceptsReturn="True"
-                        FontFamily="Consolas"
-                        FontSize="12"
-                        IsReadOnly="True"
-                        ScrollViewer.VerticalScrollBarVisibility="Auto"
-                        TextWrapping="Wrap"
-                        Text="{x:Bind ViewModel.OutputLog, Mode=OneWay}" />
-                    <Button
-                        HorizontalAlignment="Right"
-                        Command="{x:Bind ViewModel.ClearLogCommand}"
-                        IsEnabled="{x:Bind ViewModel.HasOutputLog, Mode=OneWay}"
-                        Content="清空输出" />
+                            <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
+                                <Button
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
+                                    Click="OnSfcScanClick"
+                                    Content="扫描并修复系统文件（SFC）" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Text="运行 sfc /scannow，校验并自动修复受保护的核心系统文件（建议在 DISM 修复后运行）。" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Safe cleanup -->
+                    <Grid Margin="2,4,0,0" ColumnDefinitions="*,Auto">
+                        <TextBlock
+                            Grid.Column="0"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            Text="安全磁盘清理" />
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Bottom"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.TotalScannedSummary, Mode=OneWay}" />
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.CleanupItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CleanupItemViewModel">
+                                <Border
+                                    Margin="0,0,0,5"
+                                    Padding="14,8"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <CheckBox
+                                            Grid.Column="0"
+                                            MinWidth="0"
+                                            VerticalAlignment="Center"
+                                            IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+                                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Title}" />
+                                            <TextBlock
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                TextWrapping="Wrap"
+                                                Text="{x:Bind Description}" />
+                                        </StackPanel>
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                                            Text="{x:Bind SizeText, Mode=OneWay}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="OnCleanSelectedClick"
+                            IsEnabled="{x:Bind ViewModel.CanClean, Mode=OneWay}"
+                            Content="清理所选项目" />
+                    </StackPanel>
+
+                    <!-- Ephemeral in-memory command output -->
+                    <muxc:Expander
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Header="实时命令输出（仅本次会话内存显示，不写入本地日志文件）"
+                        IsExpanded="{x:Bind ViewModel.IsLogExpanded, Mode=TwoWay}">
+                        <StackPanel Spacing="8">
+                            <TextBox
+                                Height="200"
+                                AcceptsReturn="True"
+                                FontFamily="Consolas"
+                                FontSize="12"
+                                IsReadOnly="True"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                TextWrapping="Wrap"
+                                Text="{x:Bind ViewModel.OutputLog, Mode=OneWay}" />
+                            <Button
+                                HorizontalAlignment="Right"
+                                Command="{x:Bind ViewModel.ClearLogCommand}"
+                                IsEnabled="{x:Bind ViewModel.HasOutputLog, Mode=OneWay}"
+                                Content="清空输出" />
+                        </StackPanel>
+                    </muxc:Expander>
                 </StackPanel>
-            </muxc:Expander>
-        </StackPanel>
-    </ScrollViewer>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </Page>

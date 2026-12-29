@@ -28,105 +28,130 @@
         </ResourceDictionary>
     </Page.Resources>
 
-    <Grid Margin="28,12,28,0" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+    <Grid Margin="28,12,28,0" RowDefinitions="Auto,Auto,Auto,Auto,*">
 
-        <!-- Header -->
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+        <!-- Sticky header with folded options dropdown -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,0,0,8">
             <StackPanel Grid.Column="0">
                 <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="应用商店" />
                 <TextBlock
                     Margin="0,4,0,0"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Style="{StaticResource BodyTextBlockStyle}"
-                    Text="安装或卸载系统内置应用与媒体扩展。" />
+                    TextWrapping="Wrap"
+                    Text="{x:Bind ViewModel.ScopeDescription, Mode=OneWay}" />
             </StackPanel>
-            <Button Grid.Column="1" VerticalAlignment="Top" Command="{x:Bind ViewModel.RefreshCommand}" Content="刷新状态" />
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Top" Orientation="Horizontal" Spacing="8">
+                <muxc:DropDownButton
+                    Content="选项"
+                    Visibility="{x:Bind ViewModel.IsCurrentUserScope, Mode=OneWay}">
+                    <muxc:DropDownButton.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedRight">
+                            <StackPanel Width="260" Spacing="8">
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="安装与卸载偏好（仅当前会话内存生效）" />
+                                <CheckBox
+                                    Content="使用 WinGet 安装应用"
+                                    IsChecked="{x:Bind ViewModel.UseWinGet, Mode=TwoWay}"
+                                    Visibility="{x:Bind ViewModel.IsCuratedView, Mode=OneWay}" />
+                                <CheckBox
+                                    Content="卸载时同步移除系统预配置包"
+                                    IsChecked="{x:Bind ViewModel.AlsoRemoveProvisioned, Mode=TwoWay}" />
+                                <CheckBox
+                                    Content="单项卸载前弹出确认提示"
+                                    IsChecked="{x:Bind ViewModel.AskBeforeUninstall, Mode=TwoWay}" />
+                            </StackPanel>
+                        </Flyout>
+                    </muxc:DropDownButton.Flyout>
+                </muxc:DropDownButton>
+
+                <Button Command="{x:Bind ViewModel.RefreshCommand}" Content="刷新状态" />
+            </StackPanel>
         </Grid>
 
-        <!-- Scope + options + search & status filter -->
+        <!-- Compact 2-line toolbar card -->
         <Border
             Grid.Row="1"
-            Padding="16,12"
+            Padding="14,10"
             Margin="0,0,0,8"
             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
             BorderThickness="1"
             CornerRadius="8">
-            <StackPanel Spacing="10">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                    <muxc:RadioButtons
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+                    <ComboBox
                         x:Name="ScopeSelector"
                         Grid.Column="0"
-                        MaxColumns="2"
+                        MinWidth="172"
                         SelectedIndex="0"
                         SelectionChanged="OnScopeSelectionChanged">
                         <x:String>当前用户应用管理</x:String>
                         <x:String>系统预装应用卸载</x:String>
-                    </muxc:RadioButtons>
+                    </ComboBox>
 
-                    <muxc:RadioButtons
+                    <ComboBox
                         x:Name="ViewModeSelector"
                         Grid.Column="1"
-                        MaxColumns="2"
+                        MinWidth="196"
                         SelectedIndex="0"
                         SelectionChanged="OnViewModeSelectionChanged">
                         <x:String>精选清单（60 项）</x:String>
                         <x:String>本机全部应用（含 OEM）</x:String>
-                    </muxc:RadioButtons>
+                    </ComboBox>
+
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                        <Button
+                            Command="{x:Bind ViewModel.SelectAllVisibleCommand}"
+                            Content="全选可卸载项" />
+                        <Button
+                            Command="{x:Bind ViewModel.ClearSelectionCommand}"
+                            Content="取消选择"
+                            Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}" />
+                        <Button
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="OnBatchUninstallClick"
+                            Content="{x:Bind ViewModel.BatchActionLabel, Mode=OneWay}"
+                            IsEnabled="{x:Bind ViewModel.CanBatchRemove, Mode=OneWay}"
+                            Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}" />
+                    </StackPanel>
                 </Grid>
 
-                <StackPanel Orientation="Horizontal" Spacing="20" Visibility="{x:Bind ViewModel.IsCurrentUserScope, Mode=OneWay}">
-                    <CheckBox Content="使用 WinGet 安装" IsChecked="{x:Bind ViewModel.UseWinGet, Mode=TwoWay}" Visibility="{x:Bind ViewModel.IsCuratedView, Mode=OneWay}" />
-                    <CheckBox Content="卸载时同时移除预配置" IsChecked="{x:Bind ViewModel.AlsoRemoveProvisioned, Mode=TwoWay}" />
-                    <CheckBox Content="单项卸载前询问" IsChecked="{x:Bind ViewModel.AskBeforeUninstall, Mode=TwoWay}" />
-                </StackPanel>
-
-                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
                     <TextBox
                         Grid.Column="0"
-                        PlaceholderText="搜索应用名称、说明或包名…"
+                        PlaceholderText="搜索应用名称、功能说明或包名…"
                         Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <muxc:RadioButtons
+
+                    <ComboBox
                         x:Name="StatusFilterSelector"
                         Grid.Column="1"
-                        MaxColumns="3"
+                        MinWidth="128"
                         SelectedIndex="0"
                         Visibility="{x:Bind ViewModel.IsCuratedView, Mode=OneWay}"
                         SelectionChanged="OnStatusFilterSelectionChanged">
-                        <RadioButton Content="全部" MinWidth="56" />
-                        <RadioButton Content="{x:Bind ViewModel.PresentFilterLabel, Mode=OneWay}" MinWidth="72" />
-                        <RadioButton Content="{x:Bind ViewModel.AbsentFilterLabel, Mode=OneWay}" MinWidth="72" />
-                    </muxc:RadioButtons>
+                        <ComboBoxItem Content="全部状态" />
+                        <ComboBoxItem Content="{x:Bind ViewModel.PresentFilterLabel, Mode=OneWay}" />
+                        <ComboBoxItem Content="{x:Bind ViewModel.AbsentFilterLabel, Mode=OneWay}" />
+                    </ComboBox>
+
                     <TextBlock
                         Grid.Column="2"
+                        MinWidth="68"
+                        HorizontalTextAlignment="Right"
                         VerticalAlignment="Center"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         Text="{x:Bind ViewModel.FilterSummary, Mode=OneWay}" />
                 </Grid>
-
-                <!-- Batch selection actions -->
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button Command="{x:Bind ViewModel.SelectAllVisibleCommand}" Content="全选当前可卸载项" />
-                    <Button Command="{x:Bind ViewModel.ClearSelectionCommand}" Content="取消选择" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}" />
-                    <Button
-                        Click="OnBatchUninstallClick"
-                        Content="{x:Bind ViewModel.BatchActionLabel, Mode=OneWay}"
-                        IsEnabled="{x:Bind ViewModel.CanBatchRemove, Mode=OneWay}" />
-                </StackPanel>
             </StackPanel>
         </Border>
 
         <muxc:InfoBar
             Grid.Row="2"
-            Margin="0,0,0,8"
-            IsClosable="False"
-            IsOpen="True"
-            Severity="Informational"
-            Message="{x:Bind ViewModel.ScopeDescription, Mode=OneWay}" />
-
-        <muxc:InfoBar
-            Grid.Row="3"
             Margin="0,0,0,8"
             IsClosable="True"
             IsOpen="{x:Bind ViewModel.HasActionMessage, Mode=OneWay}"
@@ -134,19 +159,19 @@
             Message="{x:Bind ViewModel.ActionMessage, Mode=OneWay}"
             Closed="OnActionInfoBarClosed" />
 
-        <muxc:ProgressBar Grid.Row="4" Margin="0,0,0,8" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
+        <muxc:ProgressBar Grid.Row="3" Margin="0,0,0,8" IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
 
         <!-- App grid: wide horizontal cards, wrapping into responsive columns -->
-        <Grid Grid.Row="5">
+        <Grid Grid.Row="4">
             <ScrollViewer Padding="0,0,12,24" VerticalScrollBarVisibility="Auto">
                 <muxc:ItemsRepeater ItemsSource="{x:Bind ViewModel.Apps}">
                     <muxc:ItemsRepeater.Layout>
                         <muxc:UniformGridLayout
                             ItemsStretch="Fill"
-                            MinColumnSpacing="12"
-                            MinItemHeight="112"
-                            MinItemWidth="348"
-                            MinRowSpacing="12" />
+                            MinColumnSpacing="10"
+                            MinItemHeight="92"
+                            MinItemWidth="340"
+                            MinRowSpacing="10" />
                     </muxc:ItemsRepeater.Layout>
                     <muxc:ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="vm:StoreAppItemViewModel">
@@ -160,8 +185,8 @@
                                     <!-- Official Microsoft Store icon (monogram fallback only if missing) -->
                                     <Grid
                                         Grid.Column="0"
-                                        Width="46"
-                                        Height="46"
+                                        Width="44"
+                                        Height="44"
                                         VerticalAlignment="Center">
                                         <Border
                                             Background="{x:Bind AvatarBrush}"
@@ -176,8 +201,8 @@
                                                 VerticalAlignment="Center" />
                                         </Border>
                                         <Image
-                                            Width="44"
-                                            Height="44"
+                                            Width="42"
+                                            Height="42"
                                             Source="{x:Bind IconSource}"
                                             Stretch="Uniform"
                                             Visibility="{x:Bind HasIcon}" />

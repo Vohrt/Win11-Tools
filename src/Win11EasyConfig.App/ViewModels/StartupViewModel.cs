@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Controls;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Features;
 
 namespace Win11EasyConfig.App.ViewModels;
@@ -74,6 +75,7 @@ public sealed partial class StartupItemViewModel : ObservableObject
 public sealed partial class StartupViewModel : ObservableObject
 {
     private readonly StartupService _startup;
+    private readonly AppLaunchOptions _launchOptions;
     private readonly List<StartupItemViewModel> _allItems = [];
 
     [ObservableProperty]
@@ -99,9 +101,10 @@ public sealed partial class StartupViewModel : ObservableObject
     [ObservableProperty]
     public partial InfoBarSeverity StatusSeverity { get; set; } = InfoBarSeverity.Informational;
 
-    public StartupViewModel(StartupService startup)
+    public StartupViewModel(StartupService startup, AppLaunchOptions launchOptions)
     {
         _startup = startup;
+        _launchOptions = launchOptions;
     }
 
     public ObservableCollection<StartupItemViewModel> Items { get; } = [];
@@ -118,7 +121,9 @@ public sealed partial class StartupViewModel : ObservableObject
         IsLoading = true;
         try
         {
-            var entries = await _startup.GetStartupEntriesAsync().ConfigureAwait(true);
+            var entries = _launchOptions.UseDemoData
+                ? AppLaunchOptions.CreateDemoStartupEntries()
+                : await _startup.GetStartupEntriesAsync().ConfigureAwait(true);
             _allItems.Clear();
             foreach (var entry in entries)
             {

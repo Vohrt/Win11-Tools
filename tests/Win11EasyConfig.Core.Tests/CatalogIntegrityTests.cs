@@ -23,16 +23,25 @@ public class CatalogIntegrityTests
     [Fact]
     public void Category_distribution_matches_the_catalog()
     {
-        Assert.Equal(9, Catalog.TweaksIn(TweakCategory.System).Count);
+        Assert.Equal(11, Catalog.TweaksIn(TweakCategory.System).Count);
         Assert.Equal(7, Catalog.TweaksIn(TweakCategory.Advanced).Count);
         Assert.Equal(15, Catalog.TweaksIn(TweakCategory.Explorer).Count);
         Assert.Equal(6, Catalog.TweaksIn(TweakCategory.Taskbar).Count);
-        Assert.Equal(25, Catalog.TweaksIn(TweakCategory.Privacy).Count);
+        Assert.Equal(23, Catalog.TweaksIn(TweakCategory.Privacy).Count);
         Assert.Equal(14, Catalog.TweaksIn(TweakCategory.Performance).Count);
         Assert.Single(Catalog.TweaksIn(TweakCategory.Network));
 
+        Assert.Equal(4, Catalog.ChoicesIn(TweakCategory.Taskbar).Count);
+        Assert.Empty(Catalog.ChoicesIn(TweakCategory.Privacy));
+
         Assert.Equal(4, Catalog.ActionsIn(TweakCategory.Performance).Count);
         Assert.Equal(10, Catalog.ActionsIn(TweakCategory.Network).Count);
+    }
+
+    [Fact]
+    public void Every_tweak_belongs_to_a_named_sub_group()
+    {
+        Assert.All(Catalog.AllTweaks, t => Assert.False(string.IsNullOrWhiteSpace(t.GroupName)));
     }
 
     [Fact]

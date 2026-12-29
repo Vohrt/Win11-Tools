@@ -27,7 +27,9 @@ public sealed class TweakFactory(IRegistryService registry)
         IReadOnlyList<string>? requiresOn = null,
         bool isReadOnly = false,
         bool isSupported = true,
-        string? unsupportedReason = null)
+        string? unsupportedReason = null,
+        string? groupName = null,
+        TweakRecommendation recommendation = TweakRecommendation.None)
     {
         return new RegistryTweak(
             id,
@@ -48,6 +50,8 @@ public sealed class TweakFactory(IRegistryService registry)
             [RegistryWrite.Int(keyPath, valueName, offValue)])
         {
             Description = description,
+            GroupName = groupName,
+            Recommendation = recommendation,
             Effect = effect,
             RequiresOn = requiresOn ?? [],
             IsReadOnly = isReadOnly,
@@ -72,7 +76,9 @@ public sealed class TweakFactory(IRegistryService registry)
         IReadOnlyList<string>? requiresOn = null,
         bool isReadOnly = false,
         bool isSupported = true,
-        string? unsupportedReason = null)
+        string? unsupportedReason = null,
+        string? groupName = null,
+        TweakRecommendation recommendation = TweakRecommendation.None)
     {
         return new RegistryTweak(
             id,
@@ -84,6 +90,8 @@ public sealed class TweakFactory(IRegistryService registry)
             [RegistryWrite.Int(keyPath, valueName, offValue)])
         {
             Description = description,
+            GroupName = groupName,
+            Recommendation = recommendation,
             Effect = effect,
             RequiresOn = requiresOn ?? [],
             IsReadOnly = isReadOnly,
@@ -105,11 +113,15 @@ public sealed class TweakFactory(IRegistryService registry)
         IReadOnlyList<string>? requiresOn = null,
         bool isReadOnly = false,
         bool isSupported = true,
-        string? unsupportedReason = null)
+        string? unsupportedReason = null,
+        string? groupName = null,
+        TweakRecommendation recommendation = TweakRecommendation.None)
     {
         return new RegistryTweak(id, title, category, _registry, probe, onWrites, offWrites)
         {
             Description = description,
+            GroupName = groupName,
+            Recommendation = recommendation,
             Effect = effect,
             RequiresOn = requiresOn ?? [],
             IsReadOnly = isReadOnly,

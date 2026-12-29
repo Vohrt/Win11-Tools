@@ -16,6 +16,12 @@ public interface ITweak
 
     TweakCategory Category { get; }
 
+    /// <summary>Optional sub-section heading used to group related toggles within a category page.</summary>
+    string? GroupName { get; }
+
+    /// <summary>Optional guidance badge (e.g. RecommendOff for telemetry/ads, Caution for security mitigations).</summary>
+    TweakRecommendation Recommendation { get; }
+
     EffectScope Effect { get; }
 
     /// <summary>

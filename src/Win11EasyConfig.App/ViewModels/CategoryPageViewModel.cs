@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Xaml;
 using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.ViewModels.Settings;
 using Win11EasyConfig.Core.Catalog;
@@ -19,6 +20,7 @@ public sealed partial class CategoryPageViewModel : ObservableObject
 {
     private readonly TweakCatalog _catalog;
     private readonly PendingEffectsService _pendingEffects;
+    private readonly AppLaunchOptions _launchOptions;
     private readonly Dictionary<string, ToggleSettingViewModel> _togglesById =
         new(StringComparer.OrdinalIgnoreCase);
 
@@ -31,10 +33,14 @@ public sealed partial class CategoryPageViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsLoading { get; set; }
 
-    public CategoryPageViewModel(TweakCatalog catalog, PendingEffectsService pendingEffects)
+    public CategoryPageViewModel(
+        TweakCatalog catalog,
+        PendingEffectsService pendingEffects,
+        AppLaunchOptions launchOptions)
     {
         _catalog = catalog;
         _pendingEffects = pendingEffects;
+        _launchOptions = launchOptions;
     }
 
     public ObservableCollection<ToggleSettingViewModel> Toggles { get; } = [];
@@ -64,12 +70,32 @@ public sealed partial class CategoryPageViewModel : ObservableObject
         ActionGroups.Clear();
         _togglesById.Clear();
 
+        string? lastGroup = null;
+        var isFirstGroup = true;
+
         foreach (var tweak in _catalog.TweaksIn(category))
         {
-            var vm = new ToggleSettingViewModel(tweak, _pendingEffects.Record)
+            var showGroup = !string.IsNullOrWhiteSpace(tweak.GroupName)
+                && !string.Equals(tweak.GroupName, lastGroup, StringComparison.Ordinal);
+
+            if (showGroup)
             {
-                IsHighlighted = IsMatch(tweak.Id, highlightSettingId)
+                lastGroup = tweak.GroupName;
+            }
+
+            var vm = new ToggleSettingViewModel(tweak, _pendingEffects.Record, _launchOptions.UseDemoData)
+            {
+                IsHighlighted = IsMatch(tweak.Id, highlightSettingId),
+                ShowGroupHeader = showGroup,
+                GroupHeaderText = showGroup ? tweak.GroupName! : string.Empty,
+                GroupHeaderMargin = isFirstGroup ? new Thickness(2, 0, 0, 6) : new Thickness(2, 12, 0, 6)
             };
+
+            if (showGroup)
+            {
+                isFirstGroup = false;
+            }
+
             vm.StateChanged += RecomputeEnablement;
             Toggles.Add(vm);
             _togglesById[vm.Id] = vm;

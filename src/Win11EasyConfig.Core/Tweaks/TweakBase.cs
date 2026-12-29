@@ -22,6 +22,10 @@ public abstract class TweakBase : ITweak
 
     public TweakCategory Category { get; }
 
+    public string? GroupName { get; init; }
+
+    public TweakRecommendation Recommendation { get; init; } = TweakRecommendation.None;
+
     public EffectScope Effect { get; init; } = EffectScope.Immediate;
 
     public bool IsReadOnly { get; init; }
