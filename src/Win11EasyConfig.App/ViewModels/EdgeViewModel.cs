@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Features;
+using Win11EasyConfig.Core.Localization;
 
 namespace Win11EasyConfig.App.ViewModels;
 
@@ -62,13 +63,13 @@ public sealed partial class EdgePolicyItemViewModel : ObservableObject
             _suppressApply = false;
 
             _reportMessage(actual
-                ? $"已恢复「{Title}」为默认启用状态，重启 Edge 后生效。"
-                : $"已通过策略关闭「{Title}」，重启 Edge 后生效。");
+                ? AppLocalization.Format("Edge.Policy.Restored", Title)
+                : AppLocalization.Format("Edge.Policy.Disabled", Title));
         }
         catch (Exception ex)
         {
             Refresh();
-            _reportMessage($"修改「{Title}」失败：{ex.Message}");
+            _reportMessage(AppLocalization.Format("Edge.Policy.Failed", Title, ex.Message));
         }
     }
 }
@@ -137,28 +138,28 @@ public sealed partial class EdgeViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private Task InstallStable() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Stable), "已启动 Edge（稳定版）安装程序。");
+    private Task InstallStable() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Stable), AppLocalization.Get("Edge.Msg.InstallStable"));
 
     [RelayCommand]
-    private Task InstallBeta() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Beta), "已启动 Edge Beta 安装程序。");
+    private Task InstallBeta() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Beta), AppLocalization.Get("Edge.Msg.InstallBeta"));
 
     [RelayCommand]
-    private Task InstallDev() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Dev), "已启动 Edge Dev 安装程序。");
+    private Task InstallDev() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Dev), AppLocalization.Get("Edge.Msg.InstallDev"));
 
     [RelayCommand]
-    private Task InstallCanary() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Canary), "已启动 Edge Canary 安装程序。");
+    private Task InstallCanary() => RunAsync(() => _edge.InstallEdgeAsync(EdgeChannel.Canary), AppLocalization.Get("Edge.Msg.InstallCanary"));
 
     [RelayCommand]
-    private Task InstallWebView2() => RunAsync(() => _edge.InstallWebView2Async(), "已启动 WebView2 运行时安装程序。");
+    private Task InstallWebView2() => RunAsync(() => _edge.InstallWebView2Async(), AppLocalization.Get("Edge.Msg.InstallWebView2"));
 
     public Task DisableAutoUpdateAsync() =>
-        RunAsync(() => _edge.DisableAutoUpdateAsync(), "已删除 Edge 更新服务与计划任务。");
+        RunAsync(() => _edge.DisableAutoUpdateAsync(), AppLocalization.Get("Edge.Msg.DisabledAutoUpdate"));
 
     public Task UninstallGlobalWebView2Async() =>
         RunAsync(async () =>
         {
             var ok = await _edge.UninstallGlobalWebView2Async().ConfigureAwait(true);
-            Message = ok ? "已卸载全局 WebView2 运行时。" : "未检测到全局 WebView2 运行时。";
+            Message = AppLocalization.Get(ok ? "Edge.Msg.WebView2Removed" : "Edge.Msg.WebView2NotFound");
         }, successMessage: null);
 
     private async Task RunAsync(Func<Task> action, string? successMessage)
@@ -195,12 +196,12 @@ public sealed partial class EdgeViewModel : ObservableObject
         {
             if (_launchOptions.UseDemoData)
             {
-                StableStatus = "已安装版本：134.0.3124.93";
-                BetaStatus = "未安装";
-                DevStatus = "未安装";
-                CanaryStatus = "未安装";
-                GlobalWebView2Status = "已安装版本：134.0.3124.93";
-                UserWebView2Status = "未安装";
+                StableStatus = CoreLocalization.Format("edge.status.installed", "134.0.3124.93");
+                BetaStatus = CoreLocalization.Get("edge.status.notInstalled");
+                DevStatus = CoreLocalization.Get("edge.status.notInstalled");
+                CanaryStatus = CoreLocalization.Get("edge.status.notInstalled");
+                GlobalWebView2Status = CoreLocalization.Format("edge.status.installed", "134.0.3124.93");
+                UserWebView2Status = CoreLocalization.Get("edge.status.notInstalled");
 
                 foreach (var item in Policies)
                 {

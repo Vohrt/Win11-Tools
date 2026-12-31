@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="action.action.addSearchFirewallRule.desc" xml:space="preserve"><value>封鎖開始功能表搜尋連線，杜絕搜尋輸入內容被上傳。不影響 Edge 瀏覽器搜尋。</value></data>
+  <data name="action.action.addSearchFirewallRule.done" xml:space="preserve"><value>已新增防火牆規則。請確認 Windows 防火牆處於開啟狀態才會生效。</value></data>
+  <data name="action.action.addSearchFirewallRule.title" xml:space="preserve"><value>新增防火牆規則</value></data>
+  <data name="action.action.clearEventLogs.confirm" xml:space="preserve"><value>這將清空 Windows 事件記錄中的所有紀錄，且無法復原。是否繼續？</value></data>
+  <data name="action.action.clearEventLogs.done" xml:space="preserve"><value>系統事件記錄已清除。</value></data>
+  <data name="action.action.clearEventLogs.title" xml:space="preserve"><value>清除系統事件記錄</value></data>
+  <data name="action.action.desktopIcons.title" xml:space="preserve"><value>桌面圖示設定…</value></data>
+  <data name="action.action.disableSearchService.confirm" xml:space="preserve"><value>這將停止並停用 Windows Search 索引服務，系統搜尋功能會受影響。是否繼續？</value></data>
+  <data name="action.action.disableSearchService.desc" xml:space="preserve"><value>搜尋索引會即時掃描檔案異動並佔用資源，可改用 Everything 等輕量搜尋工具替代。</value></data>
+  <data name="action.action.disableSearchService.done" xml:space="preserve"><value>已停止並停用 Windows Search 索引服務。</value></data>
+  <data name="action.action.disableSearchService.title" xml:space="preserve"><value>停止並停用 Windows Search 服務</value></data>
+  <data name="action.action.dnsAli.desc" xml:space="preserve"><value>主要 223.5.5.5 / 次要 223.6.6.6，適合亞洲地區快速解析。</value></data>
+  <data name="action.action.dnsAli.title" xml:space="preserve"><value>設為阿里 DNS（223.5.5.5）</value></data>
+  <data name="action.action.dnsAuto.desc" xml:space="preserve"><value>將目前使用中網路介面卡的 DNS 還原為自動從路由器/DHCP 取得。</value></data>
+  <data name="action.action.dnsAuto.title" xml:space="preserve"><value>還原自動取得 DNS（DHCP）</value></data>
+  <data name="action.action.dnsCloudflare.desc" xml:space="preserve"><value>主要 1.1.1.1 / 次要 1.0.0.1，注重隱私的全球高速公共 DNS。</value></data>
+  <data name="action.action.dnsCloudflare.title" xml:space="preserve"><value>設為 Cloudflare（1.1.1.1）</value></data>
+  <data name="action.action.dnsTencent.desc" xml:space="preserve"><value>主要 119.29.29.29 / 次要 182.254.116.116，低延遲公共 DNS。</value></data>
+  <data name="action.action.dnsTencent.title" xml:space="preserve"><value>設為騰訊 DNSPod（119.29.29.29）</value></data>
+  <data name="action.action.editHosts.title" xml:space="preserve"><value>編輯 HOSTS 檔案</value></data>
+  <data name="action.action.emptyRecycleBin.confirm" xml:space="preserve"><value>確定要清理資源回收筒嗎？此操作無法復原。</value></data>
+  <data name="action.action.emptyRecycleBin.done" xml:space="preserve"><value>資源回收筒已清空。</value></data>
+  <data name="action.action.emptyRecycleBin.title" xml:space="preserve"><value>清理資源回收筒</value></data>
+  <data name="action.action.enableSearchService.done" xml:space="preserve"><value>已還原 Windows Search 索引服務。</value></data>
+  <data name="action.action.enableSearchService.title" xml:space="preserve"><value>還原並啟用 Windows Search 服務</value></data>
+  <data name="action.action.enableUltimatePerformance.desc" xml:space="preserve"><value>解鎖並啟用隱藏的「終極效能」電源計劃，適合桌上型電腦或插電遊戲情境。</value></data>
+  <data name="action.action.enableUltimatePerformance.done" xml:space="preserve"><value>已切換至「終極效能」電源計劃。</value></data>
+  <data name="action.action.enableUltimatePerformance.failDetail" xml:space="preserve"><value>建立終極效能電源計劃失敗：{0}</value></data>
+  <data name="action.action.enableUltimatePerformance.failNoDetail" xml:space="preserve"><value>建立終極效能電源計劃失敗（部分現代待機裝置可能不支援）。</value></data>
+  <data name="action.action.enableUltimatePerformance.title" xml:space="preserve"><value>啟用「終極效能」電源計劃</value></data>
+  <data name="action.action.eventViewer.title" xml:space="preserve"><value>事件檢視器…</value></data>
+  <data name="action.action.firewallRules.title" xml:space="preserve"><value>防火牆進階規則…</value></data>
+  <data name="action.action.firewallStatus.title" xml:space="preserve"><value>防火牆狀態…</value></data>
+  <data name="action.action.flushDns.done" xml:space="preserve"><value>DNS 解析快取已清除。</value></data>
+  <data name="action.action.flushDns.fail" xml:space="preserve"><value>清除 DNS 快取失敗：{0}</value></data>
+  <data name="action.action.flushDns.title" xml:space="preserve"><value>清除 DNS 解析快取</value></data>
+  <data name="action.action.openComputerMgmt.title" xml:space="preserve"><value>電腦管理</value></data>
+  <data name="action.action.openControlPanel.title" xml:space="preserve"><value>控制台</value></data>
+  <data name="action.action.openDeviceMgr.title" xml:space="preserve"><value>裝置管理員</value></data>
+  <data name="action.action.openDiskMgmt.title" xml:space="preserve"><value>磁碟管理</value></data>
+  <data name="action.action.openGodMode.title" xml:space="preserve"><value>上帝模式</value></data>
+  <data name="action.action.openNetwork.title" xml:space="preserve"><value>網路連線</value></data>
+  <data name="action.action.openOsk.title" xml:space="preserve"><value>螢幕小鍵盤</value></data>
+  <data name="action.action.openPower.title" xml:space="preserve"><value>電源選項</value></data>
+  <data name="action.action.openPrograms.title" xml:space="preserve"><value>程式和功能</value></data>
+  <data name="action.action.openSettings.title" xml:space="preserve"><value>系統設定</value></data>
+  <data name="action.action.performanceOptions.title" xml:space="preserve"><value>效能選項…</value></data>
+  <data name="action.action.refreshIconCache.done" xml:space="preserve"><value>已通知系統重新整理圖示快取。</value></data>
+  <data name="action.action.refreshIconCache.title" xml:space="preserve"><value>重新整理系統圖示快取</value></data>
+  <data name="action.action.releaseRenewIp.desc" xml:space="preserve"><value>網路連線將短暫中斷數秒，並重新向路由器申請 IP 位址。</value></data>
+  <data name="action.action.releaseRenewIp.done" xml:space="preserve"><value>已重新取得 DHCP IP 位址。</value></data>
+  <data name="action.action.releaseRenewIp.fail" xml:space="preserve"><value>重新取得 IP 失敗：{0}</value></data>
+  <data name="action.action.releaseRenewIp.title" xml:space="preserve"><value>釋放並重新取得 DHCP IP</value></data>
+  <data name="action.action.removeSearchFirewallRule.done" xml:space="preserve"><value>已移除防火牆規則。</value></data>
+  <data name="action.action.removeSearchFirewallRule.title" xml:space="preserve"><value>移除防火牆規則</value></data>
+  <data name="action.action.resetWinsock.confirm" xml:space="preserve"><value>確定要重設 Winsock 與 TCP/IP 網路堆疊嗎？部分虛擬介面卡或自訂網路組態可能需要重新設定，且需重新啟動後生效。</value></data>
+  <data name="action.action.resetWinsock.desc" xml:space="preserve"><value>修復網頁無法開啟、代理殘留或網路通訊協定異常，執行後需重新啟動電腦生效。</value></data>
+  <data name="action.action.resetWinsock.done" xml:space="preserve"><value>Winsock 與 TCP/IP 網路堆疊已重設，重新啟動電腦後生效。</value></data>
+  <data name="action.action.resetWinsock.fail" xml:space="preserve"><value>重設網路堆疊發生錯誤：{0}</value></data>
+  <data name="action.action.resetWinsock.title" xml:space="preserve"><value>重設 Winsock 與 TCP/IP 網路堆疊</value></data>
+  <data name="action.action.restartExplorer.confirm" xml:space="preserve"><value>確定要重新啟動檔案總管嗎？桌面與工作列會短暫消失。</value></data>
+  <data name="action.action.restartExplorer.done" xml:space="preserve"><value>檔案總管已重新啟動。</value></data>
+  <data name="action.action.restartExplorer.title" xml:space="preserve"><value>重新啟動檔案總管</value></data>
+  <data name="action.action.restoreBalancedPower.desc" xml:space="preserve"><value>切回 Windows 預設的「平衡」電源計劃，兼顧效能與待機功耗。</value></data>
+  <data name="action.action.restoreBalancedPower.done" xml:space="preserve"><value>已還原為系統預設的「平衡」電源計劃。</value></data>
+  <data name="action.action.restoreBalancedPower.fail" xml:space="preserve"><value>還原電源計劃失敗：{0}</value></data>
+  <data name="action.action.restoreBalancedPower.title" xml:space="preserve"><value>還原「平衡」電源計劃</value></data>
+  <data name="action.dns.dhcpLabel" xml:space="preserve"><value>自動取得（DHCP）</value></data>
+  <data name="action.dns.doneAdapters" xml:space="preserve"><value>已為「{0}」設為 {1}，並清除 DNS 快取。</value></data>
+  <data name="action.dns.doneGeneric" xml:space="preserve"><value>已切換為 {0} 並清除 DNS 快取。</value></data>
+  <data name="action.dns.fail" xml:space="preserve"><value>設定 DNS 失敗：{0}</value></data>
+  <data name="action.powerPlan.activateFail" xml:space="preserve"><value>切換電源計劃失敗：{0}</value></data>
+  <data name="app.Clipchamp.Clipchamp.desc" xml:space="preserve"><value>微軟內建的影片製作與剪輯工具。</value></data>
+  <data name="app.Clipchamp.Clipchamp.name" xml:space="preserve"><value>Clipchamp</value></data>
+  <data name="app.DolbyLaboratories.DolbyVisionAccess.desc" xml:space="preserve"><value>觀看 HDR 與杜比視界影片必備。</value></data>
+  <data name="app.DolbyLaboratories.DolbyVisionAccess.name" xml:space="preserve"><value>Dolby Vision 擴充功能</value></data>
+  <data name="app.Microsoft.549981C3F5F10.desc" xml:space="preserve"><value>微軟已停止支援的舊版智慧助理（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.549981C3F5F10.name" xml:space="preserve"><value>Cortana</value></data>
+  <data name="app.Microsoft.AV1VideoExtension.name" xml:space="preserve"><value>AV1 視訊擴充功能</value></data>
+  <data name="app.Microsoft.BingNews.name" xml:space="preserve"><value>新聞</value></data>
+  <data name="app.Microsoft.BingSearch.desc" xml:space="preserve"><value>為 Windows 搜尋提供 Bing 網頁結果與焦點內容。不需要網路搜尋可解除安裝。</value></data>
+  <data name="app.Microsoft.BingSearch.name" xml:space="preserve"><value>Bing 搜尋（Bing Search）</value></data>
+  <data name="app.Microsoft.BingWeather.name" xml:space="preserve"><value>天氣</value></data>
+  <data name="app.Microsoft.Copilot.desc" xml:space="preserve"><value>微軟 AI 助理應用程式，不使用時可直接解除安裝。</value></data>
+  <data name="app.Microsoft.Copilot.name" xml:space="preserve"><value>Microsoft Copilot</value></data>
+  <data name="app.Microsoft.GamingApp.desc" xml:space="preserve"><value>全新 Xbox 應用程式，遊玩您喜愛的遊戲。</value></data>
+  <data name="app.Microsoft.GamingApp.name" xml:space="preserve"><value>Xbox</value></data>
+  <data name="app.Microsoft.GamingServices.desc" xml:space="preserve"><value>執行 Xbox 遊戲必備元件。不玩可解除安裝。</value></data>
+  <data name="app.Microsoft.GamingServices.name" xml:space="preserve"><value>遊戲服務</value></data>
+  <data name="app.Microsoft.GetHelp.name" xml:space="preserve"><value>取得協助</value></data>
+  <data name="app.Microsoft.Getstarted.desc" xml:space="preserve"><value>舊版 Windows 提示應用程式（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.Getstarted.name" xml:space="preserve"><value>提示</value></data>
+  <data name="app.Microsoft.HEIFImageExtension.name" xml:space="preserve"><value>HEIF 影像延伸模組</value></data>
+  <data name="app.Microsoft.HEVCVideoExtension.desc" xml:space="preserve"><value>OEM 預載通道專供的免費 HEVC 延伸模組（Microsoft Store 已限制公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.HEVCVideoExtension.name" xml:space="preserve"><value>來自裝置製造商的 HEVC 視訊延伸模組</value></data>
+  <data name="app.Microsoft.HEVCVideoExtensions.desc" xml:space="preserve"><value>付費版 HEVC 視訊延伸模組，可與 OEM 免費版共存，建議擇一保留即可。</value></data>
+  <data name="app.Microsoft.HEVCVideoExtensions.name" xml:space="preserve"><value>HEVC 視訊延伸模組</value></data>
+  <data name="app.Microsoft.MSPaint.desc" xml:space="preserve"><value>微軟已停止支援的 3D 繪圖應用程式（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.MSPaint.name" xml:space="preserve"><value>小畫家 3D</value></data>
+  <data name="app.Microsoft.Microsoft3DViewer.desc" xml:space="preserve"><value>微軟已停止支援的 3D 模型檢視器（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.Microsoft3DViewer.name" xml:space="preserve"><value>3D 檢視器</value></data>
+  <data name="app.Microsoft.MicrosoftOfficeHub.desc" xml:space="preserve"><value>Microsoft 365 生產力應用程式與雲端檔案入口中心。</value></data>
+  <data name="app.Microsoft.MicrosoftOfficeHub.name" xml:space="preserve"><value>Microsoft 365</value></data>
+  <data name="app.Microsoft.MicrosoftPCManager.desc" xml:space="preserve"><value>微軟官方推出的電腦清理、健檢與系統維護工具。</value></data>
+  <data name="app.Microsoft.MicrosoftPCManager.name" xml:space="preserve"><value>PC Manager（微軟電腦管家）</value></data>
+  <data name="app.Microsoft.MicrosoftSolitaireCollection.desc" xml:space="preserve"><value>包含接龍、連環新接龍、新接龍等經典紙牌遊戲。</value></data>
+  <data name="app.Microsoft.MicrosoftSolitaireCollection.name" xml:space="preserve"><value>Microsoft 接龍合集</value></data>
+  <data name="app.Microsoft.MicrosoftStickyNotes.name" xml:space="preserve"><value>自黏便箋</value></data>
+  <data name="app.Microsoft.OutlookForWindows.desc" xml:space="preserve"><value>新版現代化 Outlook，整合電子郵件、行事曆與聯絡人。</value></data>
+  <data name="app.Microsoft.OutlookForWindows.name" xml:space="preserve"><value>Outlook</value></data>
+  <data name="app.Microsoft.Paint.name" xml:space="preserve"><value>小畫家</value></data>
+  <data name="app.Microsoft.People.desc" xml:space="preserve"><value>舊版微軟聯絡人元件（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.People.name" xml:space="preserve"><value>Microsoft 聯絡人</value></data>
+  <data name="app.Microsoft.PhotosLegacy.desc" xml:space="preserve"><value>舊版 Windows 相片應用程式（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.PhotosLegacy.name" xml:space="preserve"><value>相片（舊版）</value></data>
+  <data name="app.Microsoft.PowerAutomateDesktop.desc" xml:space="preserve"><value>透過模擬使用者操作，在 Windows 桌面上自動化處理網頁與桌面工作流程。</value></data>
+  <data name="app.Microsoft.PowerAutomateDesktop.name" xml:space="preserve"><value>Power Automate</value></data>
+  <data name="app.Microsoft.RawImageExtension.name" xml:space="preserve"><value>Raw 影像延伸模組</value></data>
+  <data name="app.Microsoft.ScreenSketch.name" xml:space="preserve"><value>剪取工具</value></data>
+  <data name="app.Microsoft.SkypeApp.desc" xml:space="preserve"><value>微軟已退役的通訊軟體（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.SkypeApp.name" xml:space="preserve"><value>Skype</value></data>
+  <data name="app.Microsoft.Todos.name" xml:space="preserve"><value>Microsoft To Do</value></data>
+  <data name="app.Microsoft.VP9VideoExtensions.name" xml:space="preserve"><value>VP9 視訊延伸模組</value></data>
+  <data name="app.Microsoft.WebMediaExtensions.name" xml:space="preserve"><value>Web 媒體延伸模組</value></data>
+  <data name="app.Microsoft.WebpImageExtension.name" xml:space="preserve"><value>WebP 影像延伸模組</value></data>
+  <data name="app.Microsoft.Windows.DevHome.desc" xml:space="preserve"><value>追蹤開發工作流程與環境設定的控制中心與儀表板。</value></data>
+  <data name="app.Microsoft.Windows.DevHome.name" xml:space="preserve"><value>Dev Home（開發人員首頁）</value></data>
+  <data name="app.Microsoft.Windows.Photos.name" xml:space="preserve"><value>相片</value></data>
+  <data name="app.Microsoft.WindowsAlarms.name" xml:space="preserve"><value>時鐘</value></data>
+  <data name="app.Microsoft.WindowsCalculator.name" xml:space="preserve"><value>小算盤</value></data>
+  <data name="app.Microsoft.WindowsCamera.name" xml:space="preserve"><value>相機</value></data>
+  <data name="app.Microsoft.WindowsFeedbackHub.name" xml:space="preserve"><value>意見反應中樞</value></data>
+  <data name="app.Microsoft.WindowsMaps.desc" xml:space="preserve"><value>微軟地圖應用程式，官方已停止維護（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.WindowsMaps.name" xml:space="preserve"><value>地圖</value></data>
+  <data name="app.Microsoft.WindowsNotepad.name" xml:space="preserve"><value>記事本</value></data>
+  <data name="app.Microsoft.WindowsScan.desc" xml:space="preserve"><value>方便掃描文件與圖片並儲存至任意資料夾。</value></data>
+  <data name="app.Microsoft.WindowsScan.name" xml:space="preserve"><value>Windows 掃描</value></data>
+  <data name="app.Microsoft.WindowsSoundRecorder.name" xml:space="preserve"><value>錄音機</value></data>
+  <data name="app.Microsoft.WindowsStore.desc" xml:space="preserve"><value>微軟官方應用程式商店，可透過 WinGet 或商店連結重新安裝。</value></data>
+  <data name="app.Microsoft.WindowsStore.name" xml:space="preserve"><value>Microsoft Store</value></data>
+  <data name="app.Microsoft.WindowsTerminal.name" xml:space="preserve"><value>終端機</value></data>
+  <data name="app.Microsoft.Xbox.TCUI.desc" xml:space="preserve"><value>供遊戲與應用程式使用 Xbox Live 雲端功能的元件。不使用 Xbox 可解除安裝。</value></data>
+  <data name="app.Microsoft.Xbox.TCUI.name" xml:space="preserve"><value>Xbox TCUI</value></data>
+  <data name="app.Microsoft.XboxApp.desc" xml:space="preserve"><value>舊版 Xbox 應用程式，已由新版 Xbox 取代（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.XboxApp.name" xml:space="preserve"><value>Xbox 主機小幫手</value></data>
+  <data name="app.Microsoft.XboxGameOverlay.desc" xml:space="preserve"><value>Xbox Game Bar 的底層擴充元件（Microsoft Store 已停止公開取得，僅支援偵測與解除安裝）。</value></data>
+  <data name="app.Microsoft.XboxGameOverlay.name" xml:space="preserve"><value>Xbox Game Bar 外掛程式</value></data>
+  <data name="app.Microsoft.XboxGamingOverlay.desc" xml:space="preserve"><value>內建於 Windows 的遊戲覆疊工具，支援螢幕擷取、錄影與 Xbox 好友聊天。</value></data>
+  <data name="app.Microsoft.XboxGamingOverlay.name" xml:space="preserve"><value>Xbox Game Bar</value></data>
+  <data name="app.Microsoft.XboxIdentityProvider.desc" xml:space="preserve"><value>允許 PC 遊戲連線至 Xbox Live。不玩 Xbox 可解除安裝。</value></data>
+  <data name="app.Microsoft.XboxIdentityProvider.name" xml:space="preserve"><value>Xbox 身分識別提供者</value></data>
+  <data name="app.Microsoft.XboxSpeechToTextOverlay.desc" xml:space="preserve"><value>用於遊戲內語音聊天。此元件無商店產品 ID，僅支援偵測與解除安裝。</value></data>
+  <data name="app.Microsoft.XboxSpeechToTextOverlay.name" xml:space="preserve"><value>Xbox 語音轉文字覆疊</value></data>
+  <data name="app.Microsoft.YourPhone.desc" xml:space="preserve"><value>直接從電腦即時存取手機上的通知、相片與訊息。</value></data>
+  <data name="app.Microsoft.YourPhone.name" xml:space="preserve"><value>手機連結</value></data>
+  <data name="app.Microsoft.ZuneMusic.name" xml:space="preserve"><value>媒體播放器</value></data>
+  <data name="app.Microsoft.ZuneVideo.name" xml:space="preserve"><value>電影與電視</value></data>
+  <data name="app.MicrosoftCorporationII.MicrosoftFamily.desc" xml:space="preserve"><value>協助家庭建立健康數位習慣與裝置安全防護。</value></data>
+  <data name="app.MicrosoftCorporationII.MicrosoftFamily.name" xml:space="preserve"><value>Microsoft 家庭安全</value></data>
+  <data name="app.MicrosoftCorporationII.QuickAssist.desc" xml:space="preserve"><value>透過遠端連線協助親友排除電腦問題，或接受他人遠端協助。</value></data>
+  <data name="app.MicrosoftCorporationII.QuickAssist.name" xml:space="preserve"><value>快速助手</value></data>
+  <data name="app.MicrosoftTeams.desc" xml:space="preserve"><value>整合聊天、視訊會議與檔案協作的通訊軟體。</value></data>
+  <data name="app.MicrosoftTeams.name" xml:space="preserve"><value>Microsoft Teams</value></data>
+  <data name="app.MicrosoftWindows.Client.WebExperience.name" xml:space="preserve"><value>小工具（Web 體驗套件）</value></data>
+  <data name="app.MicrosoftWindows.CrossDevice.desc" xml:space="preserve"><value>用於手機連結、跨裝置接續與剪貼簿同步等體驗。不使用手機互聯可解除安裝。</value></data>
+  <data name="app.MicrosoftWindows.CrossDevice.name" xml:space="preserve"><value>跨裝置體驗主機</value></data>
+  <data name="app.microsoft.windowscommunicationsapps.name" xml:space="preserve"><value>郵件與行事曆</value></data>
+  <data name="apps.deprovisionFailCode" xml:space="preserve"><value>移除「{0}」的系統預先佈建失敗（結束碼 {1}）：{2}</value></data>
+  <data name="apps.deprovisionNeedAdmin" xml:space="preserve"><value>移除「{0}」的系統預先佈建失敗：需要系統管理員權限。</value></data>
+  <data name="apps.deprovisionNotFound" xml:space="preserve"><value>未偵測到「{0}」的系統預先佈建套件。</value></data>
+  <data name="apps.deprovisionOk" xml:space="preserve"><value>已移除「{0}」的系統預先佈建套件。</value></data>
+  <data name="apps.uninstallAndDeprovisionOk" xml:space="preserve"><value>已解除安裝「{0}」並移除系統預先佈建套件。</value></data>
+  <data name="apps.uninstallFail" xml:space="preserve"><value>解除安裝「{0}」失敗：{1}</value></data>
+  <data name="apps.uninstallOk" xml:space="preserve"><value>已解除安裝「{0}」。</value></data>
+  <data name="apps.uninstallPartialFail" xml:space="preserve"><value>已解除安裝目前使用者的「{0}」，但移除系統預先佈建失敗：{1}</value></data>
+  <data name="choice.explorer.launchTo.opt.0" xml:space="preserve"><value>首頁</value></data>
+  <data name="choice.explorer.launchTo.opt.1" xml:space="preserve"><value>本機</value></data>
+  <data name="choice.explorer.launchTo.title" xml:space="preserve"><value>開啟檔案總管時開啟</value></data>
+  <data name="choice.explorer.rightClickMenu.desc" xml:space="preserve"><value>切換 Win11 精簡右鍵功能表與 Win10 完整傳統功能表。</value></data>
+  <data name="choice.explorer.rightClickMenu.opt.0" xml:space="preserve"><value>Win11 現代功能表</value></data>
+  <data name="choice.explorer.rightClickMenu.opt.1" xml:space="preserve"><value>Win10 傳統功能表</value></data>
+  <data name="choice.explorer.rightClickMenu.title" xml:space="preserve"><value>右鍵功能表風格</value></data>
+  <data name="choice.privacy.startMenuRows.desc" xml:space="preserve"><value>調整 Windows 11 開始功能表中「已釘選」與「建議項目」區域的版面比例。</value></data>
+  <data name="choice.privacy.startMenuRows.opt.0" xml:space="preserve"><value>預設配置</value></data>
+  <data name="choice.privacy.startMenuRows.opt.1" xml:space="preserve"><value>更多釘選項目（減少建議列數）</value></data>
+  <data name="choice.privacy.startMenuRows.opt.2" xml:space="preserve"><value>更多建議項目</value></data>
+  <data name="choice.privacy.startMenuRows.title" xml:space="preserve"><value>開始功能表推薦項目版面配置</value></data>
+  <data name="choice.system.updateChannel.desc" xml:space="preserve"><value>建議選擇「僅安全性優先」：持續接收安全性更新，同時延後大版本與剛發布的品質更新以避開早期異常（專業版以上生效）。</value></data>
+  <data name="choice.system.updateChannel.opt.0" xml:space="preserve"><value>預設（依微軟步調接收全部更新）</value></data>
+  <data name="choice.system.updateChannel.opt.1" xml:space="preserve"><value>僅安全性優先（功能更新延後 365 天，品質更新延後 4 天）</value></data>
+  <data name="choice.system.updateChannel.title" xml:space="preserve"><value>Windows 更新延遲原則</value></data>
+  <data name="choice.taskbar.alignment.opt.0" xml:space="preserve"><value>靠左</value></data>
+  <data name="choice.taskbar.alignment.opt.1" xml:space="preserve"><value>置中</value></data>
+  <data name="choice.taskbar.alignment.title" xml:space="preserve"><value>工作列對齊方式</value></data>
+  <data name="choice.taskbar.buttonMerge.opt.0" xml:space="preserve"><value>一律合併</value></data>
+  <data name="choice.taskbar.buttonMerge.opt.1" xml:space="preserve"><value>工作列已滿時合併</value></data>
+  <data name="choice.taskbar.buttonMerge.opt.2" xml:space="preserve"><value>永不合併</value></data>
+  <data name="choice.taskbar.buttonMerge.title" xml:space="preserve"><value>合併工作列按鈕</value></data>
+  <data name="choice.taskbar.searchBox.opt.0" xml:space="preserve"><value>隱藏</value></data>
+  <data name="choice.taskbar.searchBox.opt.1" xml:space="preserve"><value>僅顯示搜尋圖示</value></data>
+  <data name="choice.taskbar.searchBox.opt.2" xml:space="preserve"><value>搜尋方塊</value></data>
+  <data name="choice.taskbar.searchBox.opt.3" xml:space="preserve"><value>搜尋圖示與標籤</value></data>
+  <data name="choice.taskbar.searchBox.title" xml:space="preserve"><value>搜尋按鈕</value></data>
+  <data name="common.currentVersion" xml:space="preserve"><value>目前版本</value></data>
+  <data name="common.listSep" xml:space="preserve"><value>；</value></data>
+  <data name="common.unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="common.unknownError" xml:space="preserve"><value>未知錯誤</value></data>
+  <data name="edge.channel.beta" xml:space="preserve"><value>測試版（Beta）</value></data>
+  <data name="edge.channel.canary" xml:space="preserve"><value>金絲雀版（Canary）</value></data>
+  <data name="edge.channel.dev" xml:space="preserve"><value>開發版（Dev）</value></data>
+  <data name="edge.channel.globalWebView2" xml:space="preserve"><value>全域 WebView2</value></data>
+  <data name="edge.channel.stable" xml:space="preserve"><value>正式版（Stable）</value></data>
+  <data name="edge.channel.userWebView2" xml:space="preserve"><value>目前使用者 WebView2</value></data>
+  <data name="edge.edge.backgroundMode.desc" xml:space="preserve"><value>建議關閉。關閉全部 Edge 視窗後徹底結束背景擴充功能與處理程序。</value></data>
+  <data name="edge.edge.backgroundMode.title" xml:space="preserve"><value>關閉視窗後繼續在背景執行</value></data>
+  <data name="edge.edge.diagnosticData.desc" xml:space="preserve"><value>建議關閉。停止向微軟傳送 Edge 使用統計與診斷遙測資料。</value></data>
+  <data name="edge.edge.diagnosticData.title" xml:space="preserve"><value>Edge 診斷與使用資料回報</value></data>
+  <data name="edge.edge.firstRunExperience.desc" xml:space="preserve"><value>建議關閉。關閉後建立新設定檔或首次啟動 Edge 時跳過歡迎精靈。</value></data>
+  <data name="edge.edge.firstRunExperience.title" xml:space="preserve"><value>首次執行歡迎引導體驗</value></data>
+  <data name="edge.edge.newTabContent.desc" xml:space="preserve"><value>建議關閉。關閉後新分頁不再載入 MSN 新聞資訊與推廣卡片。</value></data>
+  <data name="edge.edge.newTabContent.title" xml:space="preserve"><value>新分頁微軟新聞摘要與推廣內容</value></data>
+  <data name="edge.edge.recommendations.desc" xml:space="preserve"><value>建議關閉。禁止 Edge 彈出「使用建議設定」與功能推廣引導。</value></data>
+  <data name="edge.edge.recommendations.title" xml:space="preserve"><value>Edge 功能推薦與彈窗提示</value></data>
+  <data name="edge.edge.shoppingAssistant.desc" xml:space="preserve"><value>建議關閉。關閉購物網站自動彈出的比價與優惠券提示。</value></data>
+  <data name="edge.edge.shoppingAssistant.title" xml:space="preserve"><value>Edge 購物小幫手（比價與優惠券）</value></data>
+  <data name="edge.edge.sidebar.desc" xml:space="preserve"><value>建議關閉。關閉後隱藏右側邊欄與 Copilot 圖示，減少介面干擾。</value></data>
+  <data name="edge.edge.sidebar.title" xml:space="preserve"><value>Edge 側邊欄與 Copilot 按鈕</value></data>
+  <data name="edge.edge.startupBoost.desc" xml:space="preserve"><value>建議關閉。關閉後透過原則停用 StartupBoost，Edge 不再開機常駐背景。</value></data>
+  <data name="edge.edge.startupBoost.title" xml:space="preserve"><value>Edge 啟動增強（StartupBoost）</value></data>
+  <data name="edge.status.enterprise" xml:space="preserve"><value>{0}（企業版）</value></data>
+  <data name="edge.status.installed" xml:space="preserve"><value>已安裝版本：{0}</value></data>
+  <data name="edge.status.notInstalled" xml:space="preserve"><value>未安裝</value></data>
+  <data name="error.commandFailed" xml:space="preserve"><value>命令執行未傳回成功標誌。</value></data>
+  <data name="error.hibernateUnsupported" xml:space="preserve"><value>啟用休眠失敗：您的系統韌體不支援系統休眠。</value></data>
+  <data name="error.invalidChoice" xml:space="preserve"><value>無效的選項。</value></data>
+  <data name="error.readOnlyTweak" xml:space="preserve"><value>此項目為唯讀，無法變更。</value></data>
+  <data name="error.stuckRectsReadFailed" xml:space="preserve"><value>無法讀取工作列設定（StuckRects3\Settings），無法修改自動隱藏狀態。</value></data>
+  <data name="group.action.diagnostics" xml:space="preserve"><value>系統診斷</value></data>
+  <data name="group.action.explorerOps" xml:space="preserve"><value>檔案總管操作</value></data>
+  <data name="group.action.firewallCommon" xml:space="preserve"><value>防火牆與常用操作</value></data>
+  <data name="group.action.networkRepair" xml:space="preserve"><value>網路修復</value></data>
+  <data name="group.action.powerPlans" xml:space="preserve"><value>電源計劃</value></data>
+  <data name="group.action.publicDns" xml:space="preserve"><value>公共 DNS 快速設定（目前使用中網路介面卡）</value></data>
+  <data name="group.action.quickOpen" xml:space="preserve"><value>快速開啟</value></data>
+  <data name="group.action.windowsSearch" xml:space="preserve"><value>Windows 搜尋</value></data>
+  <data name="group.advanced.access" xml:space="preserve"><value>權限與系統儲存空間</value></data>
+  <data name="group.advanced.kernel" xml:space="preserve"><value>虛擬化與核心防護</value></data>
+  <data name="group.explorer.quickAccess" xml:space="preserve"><value>快速存取與雲端同步推廣</value></data>
+  <data name="group.explorer.shell" xml:space="preserve"><value>捷徑與介面風格</value></data>
+  <data name="group.explorer.view" xml:space="preserve"><value>檔案與檢視顯示</value></data>
+  <data name="group.network.tcp" xml:space="preserve"><value>TCP 壅塞控制</value></data>
+  <data name="group.performance.gaming" xml:space="preserve"><value>遊戲與輸入回應</value></data>
+  <data name="group.performance.memory" xml:space="preserve"><value>記憶體管理（SysMain / MMAgent）</value></data>
+  <data name="group.performance.power" xml:space="preserve"><value>電源與休眠</value></data>
+  <data name="group.performance.remote" xml:space="preserve"><value>遠端連線與驅動原則</value></data>
+  <data name="group.privacy.ads" xml:space="preserve"><value>系統廣告與推廣提示</value></data>
+  <data name="group.privacy.ai" xml:space="preserve"><value>Windows 11 AI 功能治理</value></data>
+  <data name="group.privacy.search" xml:space="preserve"><value>搜尋與個人化追蹤</value></data>
+  <data name="group.privacy.telemetry" xml:space="preserve"><value>診斷遙測與雲端活動記錄</value></data>
+  <data name="group.system.diagnostics" xml:space="preserve"><value>遙測與背景診斷服務</value></data>
+  <data name="group.system.experience" xml:space="preserve"><value>系統功能與桌面體驗</value></data>
+  <data name="group.system.update" xml:space="preserve"><value>Windows 更新與驅動程式</value></data>
+  <data name="group.taskbar.main" xml:space="preserve"><value>工作列圖示與行為</value></data>
+  <data name="health.cleanup.doCache.desc" xml:space="preserve"><value>清理 Windows 更新 P2P 傳遞最佳化快取。</value></data>
+  <data name="health.cleanup.doCache.title" xml:space="preserve"><value>傳遞最佳化下載快取</value></data>
+  <data name="health.cleanup.doneOk" xml:space="preserve"><value>清理完成，已釋放約 {0} 磁碟空間{1}。</value></data>
+  <data name="health.cleanup.doneWithErrors" xml:space="preserve"><value>清理已完成（釋放約 {0}），但部分項目發生錯誤：{1}。</value></data>
+  <data name="health.cleanup.error.winSxSCode" xml:space="preserve"><value>WinSxS 清理結束碼 {0}</value></data>
+  <data name="health.cleanup.log.doCache" xml:space="preserve"><value>正在清理傳遞最佳化快取…</value></data>
+  <data name="health.cleanup.log.userTemp" xml:space="preserve"><value>正在清理目前使用者暫存檔案…</value></data>
+  <data name="health.cleanup.log.winSxS" xml:space="preserve"><value>正在執行 DISM WinSxS 過期元件清理…</value></data>
+  <data name="health.cleanup.log.winTemp" xml:space="preserve"><value>正在清理 Windows 系統暫存檔案…</value></data>
+  <data name="health.cleanup.log.wuCache" xml:space="preserve"><value>正在清理 Windows 更新下載快取…</value></data>
+  <data name="health.cleanup.noneSelected" xml:space="preserve"><value>未選擇任何清理項目。</value></data>
+  <data name="health.cleanup.userTemp.desc" xml:space="preserve"><value>清理 {0} 中未被鎖定的暫存檔案。</value></data>
+  <data name="health.cleanup.userTemp.title" xml:space="preserve"><value>目前使用者暫存檔案</value></data>
+  <data name="health.cleanup.winSxS.desc" xml:space="preserve"><value>透過 DISM /StartComponentCleanup 安全清理已被新更新取代的舊元件備份（耗時約 1–3 分鐘）。</value></data>
+  <data name="health.cleanup.winSxS.title" xml:space="preserve"><value>WinSxS 過期更新元件</value></data>
+  <data name="health.cleanup.winSxSNote" xml:space="preserve"><value>（已同步完成 WinSxS 過期元件清理）</value></data>
+  <data name="health.cleanup.winTemp.desc" xml:space="preserve"><value>清理 {0} 中的系統暫存檔案。</value></data>
+  <data name="health.cleanup.winTemp.title" xml:space="preserve"><value>Windows 系統暫存檔案</value></data>
+  <data name="health.cleanup.wuCache.desc" xml:space="preserve"><value>暫時停止更新服務並清空 SoftwareDistribution\Download 下載快取，清理完成後自動還原服務。</value></data>
+  <data name="health.cleanup.wuCache.title" xml:space="preserve"><value>Windows 更新下載快取</value></data>
+  <data name="health.repair.checkFail" xml:space="preserve"><value>系統映像健康檢查失敗</value></data>
+  <data name="health.repair.checkOk" xml:space="preserve"><value>系統映像健康檢查已完成。</value></data>
+  <data name="health.repair.failNoLine" xml:space="preserve"><value>{0}（結束碼 {1}）。</value></data>
+  <data name="health.repair.failWithLine" xml:space="preserve"><value>{0}（結束碼 {1}）：{2}</value></data>
+  <data name="health.repair.restoreFail" xml:space="preserve"><value>DISM 系統映像修復失敗</value></data>
+  <data name="health.repair.restoreOk" xml:space="preserve"><value>DISM 系統映像修復已完成。</value></data>
+  <data name="health.repair.sfcFail" xml:space="preserve"><value>SFC 系統檔案掃描失敗</value></data>
+  <data name="health.repair.sfcOk" xml:space="preserve"><value>SFC 系統檔案掃描與修復已完成。</value></data>
+  <data name="hw.activation.grace" xml:space="preserve"><value>寬限期（待啟用）</value></data>
+  <data name="hw.activation.kms" xml:space="preserve"><value>大量授權 KMS</value></data>
+  <data name="hw.activation.licensed" xml:space="preserve"><value>已啟用</value></data>
+  <data name="hw.activation.licensedChannel" xml:space="preserve"><value>已啟用（{0}）</value></data>
+  <data name="hw.activation.mak" xml:space="preserve"><value>大量授權 MAK</value></data>
+  <data name="hw.activation.notification" xml:space="preserve"><value>通知狀態（未啟用）</value></data>
+  <data name="hw.activation.oem" xml:space="preserve"><value>OEM 授權</value></data>
+  <data name="hw.activation.retail" xml:space="preserve"><value>零售 / 數位授權</value></data>
+  <data name="hw.activation.unlicensed" xml:space="preserve"><value>未授權 / 未啟用</value></data>
+  <data name="hw.elevation.admin" xml:space="preserve"><value>系統管理員</value></data>
+  <data name="hw.elevation.user" xml:space="preserve"><value>一般使用者</value></data>
+  <data name="hw.firmware.legacy" xml:space="preserve"><value>傳統 BIOS（Legacy）</value></data>
+  <data name="hw.status.disabled" xml:space="preserve"><value>已停用</value></data>
+  <data name="hw.status.disabledOrUnsupported" xml:space="preserve"><value>未啟用或不支援</value></data>
+  <data name="hw.status.enabled" xml:space="preserve"><value>已啟用</value></data>
+  <data name="hw.summary.activation" xml:space="preserve"><value>啟用狀態：{0}</value></data>
+  <data name="hw.summary.bios" xml:space="preserve"><value>BIOS：{0}</value></data>
+  <data name="hw.summary.board" xml:space="preserve"><value>主機板：{0}</value></data>
+  <data name="hw.summary.cpu" xml:space="preserve"><value>處理器：{0} ({1} 邏輯處理器)</value></data>
+  <data name="hw.summary.disks" xml:space="preserve"><value>硬碟：共 {0} 顆，總容量約 {1:0} GB</value></data>
+  <data name="hw.summary.driveItem" xml:space="preserve"><value>  - {0}{1}：可用 {2:0.0} GB / 共 {3:0.0} GB（已用 {4:0.#}%）</value></data>
+  <data name="hw.summary.drivesHeader" xml:space="preserve"><value>磁碟區空間：</value></data>
+  <data name="hw.summary.elevation" xml:space="preserve"><value>執行權限：{0}</value></data>
+  <data name="hw.summary.gpuHeader" xml:space="preserve"><value>顯示卡：</value></data>
+  <data name="hw.summary.gpuItem" xml:space="preserve"><value>  - {0}（驅動 {1}）</value></data>
+  <data name="hw.summary.hwHeader" xml:space="preserve"><value>=== 硬體組態 ===</value></data>
+  <data name="hw.summary.installDate" xml:space="preserve"><value>安裝日期：{0}</value></data>
+  <data name="hw.summary.machine" xml:space="preserve"><value>電腦名稱：{0}</value></data>
+  <data name="hw.summary.memSlots" xml:space="preserve"><value>（{0} / {1} 插槽）</value></data>
+  <data name="hw.summary.memSticks" xml:space="preserve"><value>（{0} 條）</value></data>
+  <data name="hw.summary.memory" xml:space="preserve"><value>記憶體：共 {0:0.#} GB {1}</value></data>
+  <data name="hw.summary.os" xml:space="preserve"><value>作業系統：{0} {1} (組建 {2}, {3})</value></data>
+  <data name="hw.summary.security" xml:space="preserve"><value>開機模式：{0} | 安全開機：{1} | TPM：{2}</value></data>
+  <data name="hw.summary.sysHeader" xml:space="preserve"><value>=== 系統資訊 ===</value></data>
+  <data name="hw.tpm.disabled" xml:space="preserve"><value>已停用（{0}）</value></data>
+  <data name="hw.tpm.enabled" xml:space="preserve"><value>已啟用（{0}）</value></data>
+  <data name="hw.tpm.notFound" xml:space="preserve"><value>未偵測到 TPM</value></data>
+  <data name="hw.tpm.notFoundOrAdmin" xml:space="preserve"><value>未偵測到（或需系統管理員權限）</value></data>
+  <data name="numeric.performance.maxPrefetchFiles.desc" xml:space="preserve"><value>Operation Recorder 可記錄的最大預先擷取檔案數量。</value></data>
+  <data name="numeric.performance.maxPrefetchFiles.title" xml:space="preserve"><value>最大預先擷取檔案數</value></data>
+  <data name="numeric.performance.rdpPort.desc" xml:space="preserve"><value>變更遠端桌面監聽連接埠，並同步建立對應的防火牆規則。重新啟動後生效。</value></data>
+  <data name="numeric.performance.rdpPort.done" xml:space="preserve"><value>連接埠已變更，重新啟動電腦後生效。</value></data>
+  <data name="numeric.performance.rdpPort.title" xml:space="preserve"><value>遠端桌面連接埠</value></data>
+  <data name="startup.delete.folderOk" xml:space="preserve"><value>已刪除啟動資料夾項目「{0}」。</value></data>
+  <data name="startup.delete.genericFail" xml:space="preserve"><value>刪除「{0}」失敗：{1}</value></data>
+  <data name="startup.delete.registryOk" xml:space="preserve"><value>已刪除登錄檔啟動項目「{0}」。</value></data>
+  <data name="startup.delete.taskFail" xml:space="preserve"><value>刪除工作排程「{0}」失敗：{1}</value></data>
+  <data name="startup.delete.taskOk" xml:space="preserve"><value>已刪除工作排程「{0}」。</value></data>
+  <data name="startup.error.missingApprovalPath" xml:space="preserve"><value>缺少啟動核准登錄路徑。</value></data>
+  <data name="startup.error.taskToggleFail" xml:space="preserve"><value>修改工作排程「{0}」失敗：{1}</value></data>
+  <data name="startup.openLocation.fail" xml:space="preserve"><value>開啟位置失敗：{0}</value></data>
+  <data name="startup.openLocation.noPath" xml:space="preserve"><value>無法從此啟動項目解析出本機檔案路徑。</value></data>
+  <data name="startup.openLocation.notFound" xml:space="preserve"><value>目標檔案不存在：{0}</value></data>
+  <data name="startup.source.folderCommon" xml:space="preserve"><value>公用啟動資料夾</value></data>
+  <data name="startup.source.folderUser" xml:space="preserve"><value>目前使用者啟動資料夾</value></data>
+  <data name="startup.source.hkcu" xml:space="preserve"><value>目前使用者登錄檔</value></data>
+  <data name="startup.source.hklm32" xml:space="preserve"><value>系統登錄檔（32 位元）</value></data>
+  <data name="startup.source.hklm64" xml:space="preserve"><value>系統登錄檔（64 位元）</value></data>
+  <data name="startup.source.task" xml:space="preserve"><value>開機/登入工作排程</value></data>
+  <data name="tweak.advanced.bbr2.desc" xml:space="preserve"><value>開啟 BBR2 可提升高延遲連線吞吐量，需 Win11 22H2 以上。注意：Win11 24H2 上可能影響本機迴路連線，非必要建議保持關閉。</value></data>
+  <data name="tweak.advanced.bbr2.title" xml:space="preserve"><value>BBR2 網路壅塞控制演算法</value></data>
+  <data name="tweak.advanced.dep.desc" xml:space="preserve"><value>關閉 DEP 僅供相容極少數老舊軟體，會顯著降低記憶體防護安全性。若啟用 UEFI 安全開機則無法關閉。</value></data>
+  <data name="tweak.advanced.dep.fail" xml:space="preserve"><value>停用 DEP 失敗。若系統啟用了 UEFI 安全開機，將無法停用 DEP；可先於 BIOS 關閉安全開機後重試。</value></data>
+  <data name="tweak.advanced.dep.title" xml:space="preserve"><value>資料執行防止（DEP）</value></data>
+  <data name="tweak.advanced.hvci.desc" xml:space="preserve"><value>執行部分舊版驅動程式或特定虛擬化軟體時可能需要關閉；日常使用建議保持開啟。</value></data>
+  <data name="tweak.advanced.hvci.title" xml:space="preserve"><value>記憶體完整性（HVCI）</value></data>
+  <data name="tweak.advanced.reservedStorage.desc" xml:space="preserve"><value>為系統更新與暫存快取保留約 7 GB 磁碟空間。系統磁碟容量吃緊時可關閉。</value></data>
+  <data name="tweak.advanced.reservedStorage.fail" xml:space="preserve"><value>設定系統保留儲存空間失敗，可能是磁碟空間不足。</value></data>
+  <data name="tweak.advanced.reservedStorage.title" xml:space="preserve"><value>Windows 保留的儲存空間</value></data>
+  <data name="tweak.advanced.speculativeMitigations.desc" xml:space="preserve"><value>關閉可在較舊款 CPU 上提升一定效能，但會降低旁路攻擊漏洞防護能力。請自行權衡。</value></data>
+  <data name="tweak.advanced.speculativeMitigations.title" xml:space="preserve"><value>Meltdown / Spectre 漏洞緩解</value></data>
+  <data name="tweak.advanced.uac.desc" xml:space="preserve"><value>關閉後執行需要系統管理員權限的程式不再彈出確認視窗，雖減少打擾但會顯著降低安全性。建議保持開啟。</value></data>
+  <data name="tweak.advanced.uac.title" xml:space="preserve"><value>使用者帳戶控制（UAC）</value></data>
+  <data name="tweak.advanced.vbs.desc" xml:space="preserve"><value>執行部分虛擬機器軟體或追求極致遊戲幀率時可能需要關閉，但會降低核心隔離安全性。</value></data>
+  <data name="tweak.advanced.vbs.title" xml:space="preserve"><value>虛擬化型安全性（VBS）</value></data>
+  <data name="tweak.advanced.wdac.desc" xml:space="preserve"><value>Win11 22H2 起預設以評估模式啟用，可能導致編譯或大型程式啟動卡頓。開發者建議關閉。</value></data>
+  <data name="tweak.advanced.wdac.title" xml:space="preserve"><value>智慧型應用程式控制 / WDAC 評估模式</value></data>
+  <data name="tweak.explorer.disableOneDrive.desc" xml:space="preserve"><value>關閉後將透過群組原則停用 OneDrive 檔案同步。不使用 OneDrive 時可關閉。</value></data>
+  <data name="tweak.explorer.disableOneDrive.title" xml:space="preserve"><value>啟用 OneDrive 檔案同步</value></data>
+  <data name="tweak.explorer.hideProtectedSystemFiles.desc" xml:space="preserve"><value>建議保持開啟，避免日常瀏覽時看到 desktop.ini 或誤刪系統核心檔案。</value></data>
+  <data name="tweak.explorer.hideProtectedSystemFiles.title" xml:space="preserve"><value>隱藏保護的作業系統檔案</value></data>
+  <data name="tweak.explorer.iconsOnly.title" xml:space="preserve"><value>一律顯示圖示，永不顯示縮圖</value></data>
+  <data name="tweak.explorer.noShortcutText.desc" xml:space="preserve"><value>關閉後新建捷徑時不再於檔名後自動加上「 - 捷徑」。</value></data>
+  <data name="tweak.explorer.noShortcutText.title" xml:space="preserve"><value>建立捷徑時自動加上「捷徑」尾碼</value></data>
+  <data name="tweak.explorer.removeShieldIcon.desc" xml:space="preserve"><value>關閉後可移除需要系統管理員權限的程式圖示上的藍黃盾牌角標。</value></data>
+  <data name="tweak.explorer.removeShieldIcon.title" xml:space="preserve"><value>顯示程式圖示的系統管理員盾牌標誌</value></data>
+  <data name="tweak.explorer.removeShortcutArrow.desc" xml:space="preserve"><value>關閉後使用系統內建透明圖示替換捷徑左下角的小箭頭（避免出現黑塊問題）。</value></data>
+  <data name="tweak.explorer.removeShortcutArrow.title" xml:space="preserve"><value>顯示捷徑圖示的小箭頭</value></data>
+  <data name="tweak.explorer.showEmptyDrives.title" xml:space="preserve"><value>顯示空的磁碟機</value></data>
+  <data name="tweak.explorer.showFileExtensions.desc" xml:space="preserve"><value>隱藏副檔名容易受偽裝成圖片或文件的可執行檔欺騙，強烈建議開啟。</value></data>
+  <data name="tweak.explorer.showFileExtensions.title" xml:space="preserve"><value>顯示所有檔案的副檔名</value></data>
+  <data name="tweak.explorer.showFrequentFolders.title" xml:space="preserve"><value>在快速存取中顯示常用的資料夾</value></data>
+  <data name="tweak.explorer.showFullPath.desc" xml:space="preserve"><value>在檔案總管視窗標題中顯示目前資料夾的完整路徑。</value></data>
+  <data name="tweak.explorer.showFullPath.title" xml:space="preserve"><value>在標題列中顯示完整路徑</value></data>
+  <data name="tweak.explorer.showHiddenFiles.title" xml:space="preserve"><value>顯示隱藏的檔案、資料夾及磁碟機</value></data>
+  <data name="tweak.explorer.showOfficeFiles.desc" xml:space="preserve"><value>不在檔案總管首頁混排 OneDrive / Office 雲端最近檔案。</value></data>
+  <data name="tweak.explorer.showOfficeFiles.title" xml:space="preserve"><value>顯示來自 office.com 的雲端檔案推薦</value></data>
+  <data name="tweak.explorer.showRecentFiles.title" xml:space="preserve"><value>在快速存取中顯示最近使用的檔案</value></data>
+  <data name="tweak.explorer.syncProviderNotifications.desc" xml:space="preserve"><value>移除檔案總管頂部橫幅中的 OneDrive / Microsoft 365 備份推廣提示。</value></data>
+  <data name="tweak.explorer.syncProviderNotifications.title" xml:space="preserve"><value>檔案總管同步處理推廣通知</value></data>
+  <data name="tweak.explorer.win10Style.desc" xml:space="preserve"><value>將 Win11 的檔案總管頂部工具列與檢視切換回傳統 Win10 Ribbon 風格。</value></data>
+  <data name="tweak.explorer.win10Style.title" xml:space="preserve"><value>使用 Win10 檔案總管風格</value></data>
+  <data name="tweak.explorer.win10Style.unsupported" xml:space="preserve"><value>目前系統版本（Windows 11 21H2 / 組建 22000）不支援此項目。</value></data>
+  <data name="tweak.performance.appPrefetch.desc" xml:space="preserve"><value>系統的應用程式啟動預先擷取狀態。此項目僅供檢視，無法變更。</value></data>
+  <data name="tweak.performance.appPrefetch.title" xml:space="preserve"><value>應用程式啟動預先擷取（唯讀）</value></data>
+  <data name="tweak.performance.appPrelaunch.desc" xml:space="preserve"><value>提前在背景預先啟動應用程式以加快開啟速度。</value></data>
+  <data name="tweak.performance.appPrelaunch.title" xml:space="preserve"><value>應用程式預先啟動</value></data>
+  <data name="tweak.performance.disableUcpd.desc" xml:space="preserve"><value>UCPD 驅動程式會攔截對部分登錄機碼的修改。若某些設定屢次失敗，可先關閉並重新啟動後重試。</value></data>
+  <data name="tweak.performance.disableUcpd.title" xml:space="preserve"><value>微軟 UCPD 保護驅動程式</value></data>
+  <data name="tweak.performance.fastStartup.desc" xml:space="preserve"><value>關機時儲存核心狀態以加快開機。需先啟用系統休眠功能。</value></data>
+  <data name="tweak.performance.fastStartup.title" xml:space="preserve"><value>快速啟動</value></data>
+  <data name="tweak.performance.gameMode.desc" xml:space="preserve"><value>遊玩遊戲時優先分配系統資源並減少背景更新干擾，遊戲玩家建議開啟。</value></data>
+  <data name="tweak.performance.gameMode.title" xml:space="preserve"><value>Windows 遊戲模式</value></data>
+  <data name="tweak.performance.hags.desc" xml:space="preserve"><value>讓顯示卡直接管理視訊記憶體排程以降低延遲並支援 DLSS 畫格生成；若舊卡開啟異常可關閉。</value></data>
+  <data name="tweak.performance.hags.title" xml:space="preserve"><value>硬體加速 GPU 排程（HAGS）</value></data>
+  <data name="tweak.performance.hibernate.desc" xml:space="preserve"><value>關閉後可釋放與記憶體相近大小的 hiberfil.sys 磁碟空間，但將無法使用休眠與快速啟動。</value></data>
+  <data name="tweak.performance.hibernate.title" xml:space="preserve"><value>系統休眠</value></data>
+  <data name="tweak.performance.memoryCompression.desc" xml:space="preserve"><value>壓縮記憶體分頁以減少實體記憶體佔用，代價為少量 CPU 負荷。</value></data>
+  <data name="tweak.performance.memoryCompression.title" xml:space="preserve"><value>記憶體壓縮</value></data>
+  <data name="tweak.performance.mouseAcceleration.desc" xml:space="preserve"><value>FPS 遊戲玩家建議關閉，以獲得 1:1 線性精準滑鼠移動手感。</value></data>
+  <data name="tweak.performance.mouseAcceleration.title" xml:space="preserve"><value>滑鼠加速（增強指標精確度）</value></data>
+  <data name="tweak.performance.pageCombining.desc" xml:space="preserve"><value>合併內容相同的記憶體分頁以節省記憶體空間。</value></data>
+  <data name="tweak.performance.pageCombining.title" xml:space="preserve"><value>記憶體分頁合併</value></data>
+  <data name="tweak.performance.remoteAssistance.desc" xml:space="preserve"><value>允許他人透過「遠端協助」連線至本機。不使用時建議關閉。</value></data>
+  <data name="tweak.performance.remoteAssistance.title" xml:space="preserve"><value>遠端協助</value></data>
+  <data name="tweak.performance.remoteDesktop.desc" xml:space="preserve"><value>允許透過遠端桌面通訊協定（RDP）連線至此電腦。</value></data>
+  <data name="tweak.performance.remoteDesktop.title" xml:space="preserve"><value>遠端桌面</value></data>
+  <data name="tweak.performance.stickyKeysShortcut.desc" xml:space="preserve"><value>關閉後在遊戲中連按五次 Shift 不再彈出「是否開啟相黏鍵」而打斷全螢幕畫面。</value></data>
+  <data name="tweak.performance.stickyKeysShortcut.title" xml:space="preserve"><value>連按五次 Shift 彈出相黏鍵提示</value></data>
+  <data name="tweak.performance.sysMain.desc" xml:space="preserve"><value>維護並提升長時間運作的系統效能。停用後下方記憶體管理相關項目將無法調整。</value></data>
+  <data name="tweak.performance.sysMain.title" xml:space="preserve"><value>SysMain 服務（原 SuperFetch）</value></data>
+  <data name="tweak.privacy.activityHistory.desc" xml:space="preserve"><value>停止記錄並向微軟上傳您的應用程式活動與檔案瀏覽歷程。</value></data>
+  <data name="tweak.privacy.activityHistory.title" xml:space="preserve"><value>活動歷程記錄與時間軸收集</value></data>
+  <data name="tweak.privacy.advertisingId.desc" xml:space="preserve"><value>關閉並重設跨應用程式廣告追蹤識別碼。</value></data>
+  <data name="tweak.privacy.advertisingId.title" xml:space="preserve"><value>允許應用程式使用廣告識別碼顯示個人化廣告</value></data>
+  <data name="tweak.privacy.blockFeatureUpdate.desc" xml:space="preserve"><value>關閉後會將功能更新鎖定於目前版本（例如防止 23H2 自動升級至 24H2），仍可正常接收目前版本的安全性更新。</value></data>
+  <data name="tweak.privacy.blockFeatureUpdate.title" xml:space="preserve"><value>接收 Windows 大版本功能更新（關閉則鎖定於 {0}）</value></data>
+  <data name="tweak.privacy.clickToDo.desc" xml:space="preserve"><value>停用 Windows 11 螢幕內容辨識與 AI 快速動作功能表。</value></data>
+  <data name="tweak.privacy.clickToDo.title" xml:space="preserve"><value>Click to Do（螢幕 AI 快速動作）</value></data>
+  <data name="tweak.privacy.clipboardCloudSync.desc" xml:space="preserve"><value>阻止將剪貼簿內容同步上傳至雲端，不影響本機 Win + V 剪貼簿歷程記錄。</value></data>
+  <data name="tweak.privacy.clipboardCloudSync.title" xml:space="preserve"><value>跨裝置剪貼簿雲端同步</value></data>
+  <data name="tweak.privacy.cloudSearch.desc" xml:space="preserve"><value>雲端搜尋內容來源包含 OneDrive、SharePoint、Outlook 與 Bing 雲端結果。</value></data>
+  <data name="tweak.privacy.cloudSearch.title" xml:space="preserve"><value>允許搜尋介面進行雲端內容搜尋</value></data>
+  <data name="tweak.privacy.consumerFeatures.desc" xml:space="preserve"><value>阻止 Windows 在開始功能表推廣或於背景自動靜默安裝第三方推薦應用程式。</value></data>
+  <data name="tweak.privacy.consumerFeatures.title" xml:space="preserve"><value>微軟消費者體驗（自動推送推薦應用程式）</value></data>
+  <data name="tweak.privacy.copilotPolicy.desc" xml:space="preserve"><value>透過群組原則於系統層級停用 Windows Copilot，比單純隱藏工作列按鈕更徹底。</value></data>
+  <data name="tweak.privacy.copilotPolicy.title" xml:space="preserve"><value>Windows Copilot（群組原則）</value></data>
+  <data name="tweak.privacy.deliveryOptimization.desc" xml:space="preserve"><value>關閉後本機不再作為更新分發的上傳節點，可節省背景上傳頻寬。</value></data>
+  <data name="tweak.privacy.deliveryOptimization.title" xml:space="preserve"><value>允許 Windows 更新傳遞最佳化（P2P 上傳）</value></data>
+  <data name="tweak.privacy.diagTrack.desc" xml:space="preserve"><value>Windows 核心遙測上傳服務。關閉可減少背景持續診斷資料收集。</value></data>
+  <data name="tweak.privacy.diagTrack.title" xml:space="preserve"><value>連線的使用者體驗及遙測服務（DiagTrack）</value></data>
+  <data name="tweak.privacy.errorReporting.desc" xml:space="preserve"><value>程式當機時不再向微軟收集並上傳記憶體傾印與錯誤診斷報告。</value></data>
+  <data name="tweak.privacy.errorReporting.title" xml:space="preserve"><value>Windows 錯誤報告（WER）</value></data>
+  <data name="tweak.privacy.excludeMrt.desc" xml:space="preserve"><value>關閉後每月品質更新將不再附帶下載與執行 Windows 惡意軟體移除工具。</value></data>
+  <data name="tweak.privacy.excludeMrt.title" xml:space="preserve"><value>透過 Windows 更新推送惡意軟體移除工具（MRT）</value></data>
+  <data name="tweak.privacy.inkingDictionary.desc" xml:space="preserve"><value>避免鍵入與手寫內容被收集用於個人化使用者字典。</value></data>
+  <data name="tweak.privacy.inkingDictionary.title" xml:space="preserve"><value>自訂筆跡與鍵入字典</value></data>
+  <data name="tweak.privacy.languageList.desc" xml:space="preserve"><value>減少瀏覽器與應用程式透過系統安裝語言清單進行指紋追蹤。</value></data>
+  <data name="tweak.privacy.languageList.title" xml:space="preserve"><value>允許網站存取語言清單以提供當地相關內容</value></data>
+  <data name="tweak.privacy.lockScreenTips.desc" xml:space="preserve"><value>移除鎖定畫面上的花絮、提示與推廣文字卡片，不影響鎖定畫面桌布本身。</value></data>
+  <data name="tweak.privacy.lockScreenTips.title" xml:space="preserve"><value>鎖定畫面提示與焦點推廣卡片</value></data>
+  <data name="tweak.privacy.notepadAi.desc" xml:space="preserve"><value>關閉 Windows 記事本中整合的 Copilot 改寫、摘要等 AI 功能表與提示。</value></data>
+  <data name="tweak.privacy.notepadAi.title" xml:space="preserve"><value>記事本 AI 功能（改寫/摘要）</value></data>
+  <data name="tweak.privacy.oobeSuggestions.desc" xml:space="preserve"><value>登入或系統更新後不再全螢幕彈出「讓我們完成裝置設定」的微軟服務推銷精靈。</value></data>
+  <data name="tweak.privacy.oobeSuggestions.title" xml:space="preserve"><value>更新後「完成裝置設定」引導彈窗</value></data>
+  <data name="tweak.privacy.paintAi.desc" xml:space="preserve"><value>關閉 Windows 小畫家中的 Cocreator、影像建立與生成填滿等 AI 工具。</value></data>
+  <data name="tweak.privacy.paintAi.title" xml:space="preserve"><value>小畫家 AI 功能（影像建立/生成填滿）</value></data>
+  <data name="tweak.privacy.searchHistory.desc" xml:space="preserve"><value>避免在本機裝置上記錄開始功能表搜尋關鍵字歷程。</value></data>
+  <data name="tweak.privacy.searchHistory.title" xml:space="preserve"><value>允許本機儲存搜尋歷程記錄</value></data>
+  <data name="tweak.privacy.settingsSuggestions.desc" xml:space="preserve"><value>隱藏系統「設定」首頁與側欄中的微軟服務與訂閱推廣卡片。</value></data>
+  <data name="tweak.privacy.settingsSuggestions.title" xml:space="preserve"><value>在設定應用程式中顯示建議的內容</value></data>
+  <data name="tweak.privacy.startRecommendations.desc" xml:space="preserve"><value>隱藏開始功能表中的推薦應用程式廣告與個人頭像上的 Windows 備份推廣提示。</value></data>
+  <data name="tweak.privacy.startRecommendations.title" xml:space="preserve"><value>開始功能表應用程式推薦與帳戶備份提醒</value></data>
+  <data name="tweak.privacy.telemetryPolicy.desc" xml:space="preserve"><value>將系統遙測降至原則允許的最低等級（家用/專業版降至基本等級，企業/LTSC 可降至安全性等級）。</value></data>
+  <data name="tweak.privacy.telemetryPolicy.title" xml:space="preserve"><value>傳送診斷與遙測資料（群組原則）</value></data>
+  <data name="tweak.privacy.trackAppLaunch.desc" xml:space="preserve"><value>停止統計應用程式開啟頻率來排序開始功能表與搜尋清單。</value></data>
+  <data name="tweak.privacy.trackAppLaunch.title" xml:space="preserve"><value>允許 Windows 追蹤應用程式啟動以改進搜尋結果</value></data>
+  <data name="tweak.privacy.webSearch.desc" xml:space="preserve"><value>關閉後開始功能表搜尋僅顯示本機應用程式與檔案；若要徹底阻斷搜尋連線可搭配下方防火牆規則。</value></data>
+  <data name="tweak.privacy.webSearch.title" xml:space="preserve"><value>允許搜尋介面進行網路搜尋（目前使用者）</value></data>
+  <data name="tweak.privacy.windowsRecall.desc" xml:space="preserve"><value>透過群組原則停用 Windows Recall 螢幕快照記錄與本機 AI 資料分析。</value></data>
+  <data name="tweak.privacy.windowsRecall.title" xml:space="preserve"><value>Windows 回顧（Recall 與快照）</value></data>
+  <data name="tweak.system.autoRebootAfterUpdate.desc" xml:space="preserve"><value>關閉後在您登入使用期間，Windows 更新不會在背景強制重新啟動電腦。</value></data>
+  <data name="tweak.system.autoRebootAfterUpdate.title" xml:space="preserve"><value>有使用者登入時允許更新後自動重新啟動</value></data>
+  <data name="tweak.system.ceip.desc" xml:space="preserve"><value>一般使用者建議關閉，可減少背景體驗遙測資料上傳。</value></data>
+  <data name="tweak.system.ceip.title" xml:space="preserve"><value>微軟客戶經驗改進計畫（CEIP）</value></data>
+  <data name="tweak.system.dps.desc" xml:space="preserve"><value>提供 Windows 元件的問題偵測與自動疑難排解。停用後網路疑難排解精靈將無法使用。</value></data>
+  <data name="tweak.system.dps.title" xml:space="preserve"><value>診斷原則服務（DPS）</value></data>
+  <data name="tweak.system.newsAndInterests.desc" xml:space="preserve"><value>透過群組原則控制工作列小工具面板與背景新聞摘要服務是否啟用。</value></data>
+  <data name="tweak.system.newsAndInterests.title" xml:space="preserve"><value>小工具（新聞與興趣）</value></data>
+  <data name="tweak.system.pauseUpdates.desc" xml:space="preserve"><value>關閉後會將 Windows 更新暫停至 2042 年，等同長期停止接收更新（包含安全性修補程式）。</value></data>
+  <data name="tweak.system.pauseUpdates.title" xml:space="preserve"><value>接收 Windows 更新</value></data>
+  <data name="tweak.system.pcaSvc.desc" xml:space="preserve"><value>監視程式安裝與執行並偵測相容性問題。一般使用者可依需求停用。</value></data>
+  <data name="tweak.system.pcaSvc.title" xml:space="preserve"><value>程式相容性小幫手服務（PcaSvc）</value></data>
+  <data name="tweak.system.restore.desc" xml:space="preserve"><value>允許系統建立還原點。關閉後可節省磁碟空間，但無法透過還原點復原系統。</value></data>
+  <data name="tweak.system.restore.title" xml:space="preserve"><value>系統還原</value></data>
+  <data name="tweak.system.searchHighlights.desc" xml:space="preserve"><value>關閉後，搜尋方塊與搜尋面板不再顯示微軟推送的每日焦點圖文內容。</value></data>
+  <data name="tweak.system.searchHighlights.title" xml:space="preserve"><value>搜尋介面顯示搜尋焦點</value></data>
+  <data name="tweak.system.wuDrivers.desc" xml:space="preserve"><value>關閉後 Windows 更新不再自動安裝硬體驅動程式，避免顯示卡或音效卡驅動被意外覆蓋。</value></data>
+  <data name="tweak.system.wuDrivers.title" xml:space="preserve"><value>透過 Windows 更新自動更新硬體驅動程式</value></data>
+  <data name="tweak.taskbar.autoHide.desc" xml:space="preserve"><value>工作列將自動隱藏，僅在滑鼠移至螢幕邊緣時顯示。</value></data>
+  <data name="tweak.taskbar.autoHide.title" xml:space="preserve"><value>自動隱藏工作列</value></data>
+  <data name="tweak.taskbar.chat.desc" xml:space="preserve"><value>隱藏工作列上的 Microsoft Teams 個人版聊天入口。</value></data>
+  <data name="tweak.taskbar.chat.title" xml:space="preserve"><value>顯示「聊天」按鈕</value></data>
+  <data name="tweak.taskbar.copilot.desc" xml:space="preserve"><value>隱藏工作列上的 Copilot 圖示（若需系統層級徹底停用，請前往「隱私權」頁設定）。</value></data>
+  <data name="tweak.taskbar.copilot.title" xml:space="preserve"><value>顯示 Copilot 按鈕</value></data>
+  <data name="tweak.taskbar.secondsInClock.title" xml:space="preserve"><value>系統匣時鐘顯示秒數</value></data>
+  <data name="tweak.taskbar.taskView.title" xml:space="preserve"><value>顯示「工作檢視」按鈕</value></data>
+  <data name="tweak.taskbar.widgets.title" xml:space="preserve"><value>顯示「小工具」按鈕</value></data>
+  <data name="update.error.checksumMismatch" xml:space="preserve"><value>SHA-256 完整性驗證失敗（預期 {0}…，實際 {1}…），已自動刪除暫存檔案。</value></data>
+  <data name="update.error.downloadFailed" xml:space="preserve"><value>下載或解壓縮更新套件失敗：{0}</value></data>
+  <data name="update.error.httpStatus" xml:space="preserve"><value>檢查更新失敗（GitHub 回傳 HTTP {0}）。</value></data>
+  <data name="update.error.invalidDownloadUrl" xml:space="preserve"><value>無效的更新下載網址。</value></data>
+  <data name="update.error.invalidVersion" xml:space="preserve"><value>無法解析最新發布版本號。</value></data>
+  <data name="update.error.missingChecksum" xml:space="preserve"><value>此發布套件未提供官方 SHA-256 摘要，基於安全考量已中止自動更新，請前往 GitHub 發布頁手動下載。</value></data>
+  <data name="update.error.missingExecutable" xml:space="preserve"><value>解壓縮後的更新套件缺少 Win11EasyConfig.exe，已取消覆寫。</value></data>
+  <data name="update.error.network" xml:space="preserve"><value>連線至 GitHub 檢查更新失敗：{0}</value></data>
+  <data name="update.stage.downloading" xml:space="preserve"><value>正在下載官方更新套件…</value></data>
+  <data name="update.stage.extracting" xml:space="preserve"><value>正在解壓縮並驗證執行檔…</value></data>
+  <data name="update.stage.verifying" xml:space="preserve"><value>正在驗證 SHA-256 完整性雜湊…</value></data>
+</root>

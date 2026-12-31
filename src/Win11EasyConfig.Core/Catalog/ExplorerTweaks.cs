@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Services;
 using Win11EasyConfig.Core.Tweaks;
@@ -236,8 +237,7 @@ internal sealed class AutoHideTaskbarTweak(IRegistryService registry)
             var settings = registry.GetBinary(StuckRectsKey, "Settings");
             if (settings is null || settings.Length <= AutoHideByteIndex)
             {
-                return Task.FromResult(TweakApplyResult.Fail(
-                    @"无法读取任务栏设置（StuckRects3\Settings），无法修改自动隐藏状态。"));
+                return Task.FromResult(TweakApplyResult.Fail(CoreLocalization.Get("error.stuckRectsReadFailed")));
             }
 
             var current = settings[AutoHideByteIndex];

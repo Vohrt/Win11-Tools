@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.FooterNote" xml:space="preserve"><value>Win11 Easy Config — .NET 10 + WinUI 3. Portable &amp; stateless: never writes persistent local config or log files.</value></data>
+  <data name="App.Name" xml:space="preserve"><value>Win11 Easy Config</value></data>
+  <data name="App.SearchPlaceholder" xml:space="preserve"><value>Search settings or apps...</value></data>
+  <data name="App.TitleUnelevated" xml:space="preserve"><value>Win11 Easy Config v{0} (Not Elevated — some tweaks will fail)</value></data>
+  <data name="App.TitleWithVersion" xml:space="preserve"><value>Win11 Easy Config v{0}</value></data>
+  <data name="Apps.Batch.AllOk" xml:space="preserve"><value>Batch complete: successfully processed all {0} apps.</value></data>
+  <data name="Apps.Batch.Partial" xml:space="preserve"><value>Batch complete: {0} succeeded, {1} failed. First error: {2}</value></data>
+  <data name="Apps.Batch.Progress" xml:space="preserve"><value>Processing {0} / {1}: {2}...</value></data>
+  <data name="Apps.BatchDeprovisionLabel" xml:space="preserve"><value>Deprovision Selected ({0})</value></data>
+  <data name="Apps.BatchUninstallLabel" xml:space="preserve"><value>Uninstall Selected ({0})</value></data>
+  <data name="Apps.ClearSelection" xml:space="preserve"><value>Clear Selection</value></data>
+  <data name="Apps.Deprovision" xml:space="preserve"><value>Deprovision</value></data>
+  <data name="Apps.Dialog.BatchDeprovisionPrimary" xml:space="preserve"><value>Deprovision All</value></data>
+  <data name="Apps.Dialog.BatchDeprovisionTitle" xml:space="preserve"><value>Confirm Batch Deprovision</value></data>
+  <data name="Apps.Dialog.BatchUninstallPrimary" xml:space="preserve"><value>Uninstall All</value></data>
+  <data name="Apps.Dialog.BatchUninstallTitle" xml:space="preserve"><value>Confirm Batch Uninstall</value></data>
+  <data name="Apps.Dialog.SingleUninstallPrimary" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Apps.Dialog.SingleUninstallTitle" xml:space="preserve"><value>Confirm Uninstall</value></data>
+  <data name="Apps.EmptyResult" xml:space="preserve"><value>No apps match the current filter.</value></data>
+  <data name="Apps.Filter.All" xml:space="preserve"><value>All Statuses</value></data>
+  <data name="Apps.Filter.Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="Apps.Filter.NotInstalled" xml:space="preserve"><value>Not Installed</value></data>
+  <data name="Apps.Filter.NotProvisioned" xml:space="preserve"><value>Not Provisioned</value></data>
+  <data name="Apps.Filter.Provisioned" xml:space="preserve"><value>Provisioned</value></data>
+  <data name="Apps.Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Apps.Option.AlsoDeprovision" xml:space="preserve"><value>Also remove provisioned package on uninstall</value></data>
+  <data name="Apps.Option.AskBefore" xml:space="preserve"><value>Ask confirmation before single uninstall</value></data>
+  <data name="Apps.Option.UseWinGet" xml:space="preserve"><value>Install via WinGet</value></data>
+  <data name="Apps.OptionsButton" xml:space="preserve"><value>Options</value></data>
+  <data name="Apps.OptionsHeader" xml:space="preserve"><value>Install &amp; uninstall preferences (session-only)</value></data>
+  <data name="Apps.Prompt.BatchAlsoProvNote" xml:space="preserve"><value>
+
+Matching system provisioned packages will also be removed.</value></data>
+  <data name="Apps.Prompt.BatchHeaderSystem" xml:space="preserve"><value>Batch deprovision the following {0} packages?
+
+{1}{2}{3}</value></data>
+  <data name="Apps.Prompt.BatchHeaderUser" xml:space="preserve"><value>Batch uninstall the following {0} apps?
+
+{1}{2}{3}</value></data>
+  <data name="Apps.Prompt.BatchMore" xml:space="preserve"><value>
+... ({0} total)</value></data>
+  <data name="Apps.Prompt.BatchSystemNote" xml:space="preserve"><value>
+
+Note: Deprovisioning only affects new user accounts and cannot be undone.</value></data>
+  <data name="Apps.Prompt.SingleSystem" xml:space="preserve"><value>Remove provisioned package '{0}'?
+
+Provisioned apps auto-install for new users. Removing it:
+· Only affects future user accounts and cannot be undone;
+· Does not uninstall the app for your current account;
+· Reclaims its disk footprint.</value></data>
+  <data name="Apps.Prompt.SingleUser" xml:space="preserve"><value>Uninstall '{0}'?</value></data>
+  <data name="Apps.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Apps.Scope.CurrentUser" xml:space="preserve"><value>Current User Apps</value></data>
+  <data name="Apps.Scope.System" xml:space="preserve"><value>Provisioned (System)</value></data>
+  <data name="Apps.ScopeDesc.AllSystem" xml:space="preserve"><value>Full scan of removable system provisioned packages (shared runtimes excluded) — ideal for cleaning OEM bloatware.</value></data>
+  <data name="Apps.ScopeDesc.AllUser" xml:space="preserve"><value>Full scan of removable AppX apps for the current user (including OEM bloatware; core frameworks protected).</value></data>
+  <data name="Apps.ScopeDesc.CuratedSystem" xml:space="preserve"><value>Manage OS-provisioned packages: purple items auto-install for new user accounts (irreversible removal).</value></data>
+  <data name="Apps.ScopeDesc.CuratedUser" xml:space="preserve"><value>Manage 60 curated built-in apps &amp; media codecs (green = installed; check cards for batch removal).</value></data>
+  <data name="Apps.SearchPlaceholder" xml:space="preserve"><value>Search app name, description, or package...</value></data>
+  <data name="Apps.SelectAll" xml:space="preserve"><value>Select All Removable</value></data>
+  <data name="Apps.SelectTooltip" xml:space="preserve"><value>Select for batch removal</value></data>
+  <data name="Apps.Status.Checking" xml:space="preserve"><value>Checking...</value></data>
+  <data name="Apps.Summary.All" xml:space="preserve"><value>{0} apps</value></data>
+  <data name="Apps.Summary.Filtered" xml:space="preserve"><value>{0} / {1} apps</value></data>
+  <data name="Apps.Title" xml:space="preserve"><value>Store Apps</value></data>
+  <data name="Apps.Uninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Apps.View.AllLocal" xml:space="preserve"><value>All Local Apps (incl. OEM)</value></data>
+  <data name="Apps.View.Curated" xml:space="preserve"><value>Curated Catalog (60)</value></data>
+  <data name="Category.ActionDoneDefault" xml:space="preserve"><value>Done</value></data>
+  <data name="Category.AppliedDefault" xml:space="preserve"><value>Applied</value></data>
+  <data name="Category.ApplyButton" xml:space="preserve"><value>Apply</value></data>
+  <data name="Category.Badge.Caution" xml:space="preserve"><value>Caution</value></data>
+  <data name="Category.Badge.RecommendOff" xml:space="preserve"><value>Recommend Off</value></data>
+  <data name="Category.Badge.RecommendOn" xml:space="preserve"><value>Recommend On</value></data>
+  <data name="Category.Effect.Immediate" xml:space="preserve"><value>Immediate</value></data>
+  <data name="Category.Effect.Reboot" xml:space="preserve"><value>Reboot required</value></data>
+  <data name="Category.Effect.RestartExplorer" xml:space="preserve"><value>Restart Explorer</value></data>
+  <data name="Category.Effect.SignOut" xml:space="preserve"><value>Sign-out required</value></data>
+  <data name="Category.ReadOnlyReason" xml:space="preserve"><value>Read-only — reflects current system state.</value></data>
+  <data name="Category.Refresh" xml:space="preserve"><value>Refresh State</value></data>
+  <data name="Category.RequiresOnReason" xml:space="preserve"><value>Requires '{0}' to be turned on first.</value></data>
+  <data name="Category.Section.Actions" xml:space="preserve"><value>Quick Actions</value></data>
+  <data name="Category.Section.Choices" xml:space="preserve"><value>Options</value></data>
+  <data name="Category.Section.Numerics" xml:space="preserve"><value>Numeric Settings</value></data>
+  <data name="Category.UnknownState" xml:space="preserve"><value>Unable to read current state</value></data>
+  <data name="Category.UnsupportedDefault" xml:space="preserve"><value>Not supported on this Windows build.</value></data>
+  <data name="Demo.BiosInfo" xml:space="preserve"><value>3057 (2026-08-14)</value></data>
+  <data name="Demo.OsProductName" xml:space="preserve"><value>Windows 11 Pro</value></data>
+  <data name="Demo.Startup.Everything" xml:space="preserve"><value>Everything Search Service</value></data>
+  <data name="Dialog.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Dialog.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Dialog.ConfirmTitle" xml:space="preserve"><value>Confirmation</value></data>
+  <data name="Dialog.Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="Dialog.Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Dialog.Reboot.Body" xml:space="preserve"><value>Restarting will close all running programs immediately. Please save your work first. Restart now?</value></data>
+  <data name="Dialog.Reboot.Primary" xml:space="preserve"><value>Restart Now</value></data>
+  <data name="Dialog.Reboot.Title" xml:space="preserve"><value>Confirm Restart</value></data>
+  <data name="Dialog.SignOut.Body" xml:space="preserve"><value>Signing out will close all open apps. Please save your work first. Sign out now?</value></data>
+  <data name="Dialog.SignOut.Primary" xml:space="preserve"><value>Sign Out Now</value></data>
+  <data name="Dialog.SignOut.Title" xml:space="preserve"><value>Confirm Sign Out</value></data>
+  <data name="Edge.Dialog.DisableUpdateBody" xml:space="preserve"><value>This stops and removes EdgeUpdate services, scheduled tasks, and EdgeUpdate / EdgeCore folders.
+
+This cannot be undone directly — reinstall Edge to restore auto-updates. Continue?</value></data>
+  <data name="Edge.Dialog.DisableUpdatePrimary" xml:space="preserve"><value>Disable Updates</value></data>
+  <data name="Edge.Dialog.DisableUpdateTitle" xml:space="preserve"><value>Disable Edge Auto-Update?</value></data>
+  <data name="Edge.Dialog.UninstallWv2Body" xml:space="preserve"><value>Windows Widgets and apps depending on WebView2 may stop working until reinstalled from this page. Continue?</value></data>
+  <data name="Edge.Dialog.UninstallWv2Primary" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Edge.Dialog.UninstallWv2Title" xml:space="preserve"><value>Uninstall System WebView2?</value></data>
+  <data name="Edge.DisableAutoUpdate" xml:space="preserve"><value>Disable Edge Auto-Update</value></data>
+  <data name="Edge.DisableAutoUpdateHint" xml:space="preserve"><value>Removes EdgeUpdate services and scheduled tasks (irreversible; reinstall Edge to restore auto-updates).</value></data>
+  <data name="Edge.InstallOrUpdate" xml:space="preserve"><value>Install / Update</value></data>
+  <data name="Edge.Msg.DisabledAutoUpdate" xml:space="preserve"><value>Removed Edge update services and scheduled tasks.</value></data>
+  <data name="Edge.Msg.InstallBeta" xml:space="preserve"><value>Launched Microsoft Edge Beta installer.</value></data>
+  <data name="Edge.Msg.InstallCanary" xml:space="preserve"><value>Launched Microsoft Edge Canary installer.</value></data>
+  <data name="Edge.Msg.InstallDev" xml:space="preserve"><value>Launched Microsoft Edge Dev installer.</value></data>
+  <data name="Edge.Msg.InstallStable" xml:space="preserve"><value>Launched Microsoft Edge Stable installer.</value></data>
+  <data name="Edge.Msg.InstallWebView2" xml:space="preserve"><value>Launched WebView2 Runtime installer.</value></data>
+  <data name="Edge.Msg.WebView2NotFound" xml:space="preserve"><value>System-wide WebView2 Runtime is not installed.</value></data>
+  <data name="Edge.Msg.WebView2Removed" xml:space="preserve"><value>Uninstalled system-wide WebView2 Runtime.</value></data>
+  <data name="Edge.PoliciesSubtitle" xml:space="preserve"><value>Restart Edge to apply changes. 'Managed by your organization' in Edge Settings is expected when local policies are active.</value></data>
+  <data name="Edge.Policy.Disabled" xml:space="preserve"><value>Disabled '{0}' via policy. Restart Edge to apply.</value></data>
+  <data name="Edge.Policy.Failed" xml:space="preserve"><value>Failed to update '{0}': {1}</value></data>
+  <data name="Edge.Policy.Restored" xml:space="preserve"><value>Restored '{0}' to default enabled state. Restart Edge to apply.</value></data>
+  <data name="Edge.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Edge.Row.Beta" xml:space="preserve"><value>Edge Beta</value></data>
+  <data name="Edge.Row.Canary" xml:space="preserve"><value>Edge Canary</value></data>
+  <data name="Edge.Row.Dev" xml:space="preserve"><value>Edge Dev</value></data>
+  <data name="Edge.Row.GlobalWebView2" xml:space="preserve"><value>System-wide WebView2</value></data>
+  <data name="Edge.Row.Stable" xml:space="preserve"><value>Edge Stable</value></data>
+  <data name="Edge.Row.UserWebView2" xml:space="preserve"><value>Per-user WebView2</value></data>
+  <data name="Edge.Section.Channels" xml:space="preserve"><value>Browser Channels &amp; Runtime</value></data>
+  <data name="Edge.Section.Policies" xml:space="preserve"><value>Reversible Edge Debloat Policies</value></data>
+  <data name="Edge.Subtitle" xml:space="preserve"><value>Install or update Microsoft Edge channels &amp; WebView2 runtime, or debloat Edge with reversible Group Policies.</value></data>
+  <data name="Edge.Title" xml:space="preserve"><value>Edge Manager</value></data>
+  <data name="Edge.Uninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Health.Btn.CheckHealth" xml:space="preserve"><value>Quick Image Check (DISM)</value></data>
+  <data name="Health.Btn.RestoreHealth" xml:space="preserve"><value>Repair OS Image (DISM)</value></data>
+  <data name="Health.Btn.SfcScan" xml:space="preserve"><value>Scan System Files (SFC)</value></data>
+  <data name="Health.Busy.CheckHealth" xml:space="preserve"><value>Checking image health (DISM /CheckHealth)...</value></data>
+  <data name="Health.Busy.Cleaning" xml:space="preserve"><value>Running safe disk cleanup...</value></data>
+  <data name="Health.Busy.RestoreHealth" xml:space="preserve"><value>Repairing OS image (DISM /RestoreHealth, may take a few minutes)...</value></data>
+  <data name="Health.Busy.Scanning" xml:space="preserve"><value>Scanning reclaimable cache sizes...</value></data>
+  <data name="Health.Busy.Sfc" xml:space="preserve"><value>Scanning &amp; repairing system files (sfc /scannow)...</value></data>
+  <data name="Health.CleanException" xml:space="preserve"><value>Cleanup error: {0}</value></data>
+  <data name="Health.CleanSelected" xml:space="preserve"><value>Clean Selected Items</value></data>
+  <data name="Health.ClearLog" xml:space="preserve"><value>Clear Output</value></data>
+  <data name="Health.Desc.CheckHealth" xml:space="preserve"><value>Runs DISM /CheckHealth to detect component store corruption flags in seconds.</value></data>
+  <data name="Health.Desc.RestoreHealth" xml:space="preserve"><value>Runs DISM /RestoreHealth using Windows Update to repair the component store (~2–5 min).</value></data>
+  <data name="Health.Desc.SfcScan" xml:space="preserve"><value>Runs sfc /scannow to verify and repair protected Windows system files (run after DISM).</value></data>
+  <data name="Health.Dialog.CleanBody" xml:space="preserve"><value>Clean the following {0} cache targets (in-use files are skipped automatically):
+
+{1}</value></data>
+  <data name="Health.Dialog.CleanPrimary" xml:space="preserve"><value>Start Cleanup</value></data>
+  <data name="Health.Dialog.CleanTitle" xml:space="preserve"><value>Confirm Safe Cleanup</value></data>
+  <data name="Health.Dialog.RestoreBody" xml:space="preserve"><value>Runs DISM /Online /Cleanup-Image /RestoreHealth over the internet (~2–5 min). Keep the app open until finished. Start now?</value></data>
+  <data name="Health.Dialog.RestorePrimary" xml:space="preserve"><value>Start Repair</value></data>
+  <data name="Health.Dialog.RestoreTitle" xml:space="preserve"><value>Run DISM Image Repair?</value></data>
+  <data name="Health.Dialog.SfcBody" xml:space="preserve"><value>Runs sfc /scannow to verify and repair protected system files (takes a few minutes). Start now?</value></data>
+  <data name="Health.Dialog.SfcPrimary" xml:space="preserve"><value>Start Scan</value></data>
+  <data name="Health.Dialog.SfcTitle" xml:space="preserve"><value>Run SFC System File Scan?</value></data>
+  <data name="Health.LogExpanderHeader" xml:space="preserve"><value>Live Command Output (in-memory only, never written to disk)</value></data>
+  <data name="Health.NotScanned" xml:space="preserve"><value>Not scanned yet</value></data>
+  <data name="Health.Rescan" xml:space="preserve"><value>Rescan Caches</value></data>
+  <data name="Health.ScannedSummary" xml:space="preserve"><value>~{0} immediately reclaimable (excl. WinSxS)</value></data>
+  <data name="Health.Section.Cleanup" xml:space="preserve"><value>Safe Disk Cleanup</value></data>
+  <data name="Health.Section.Repair" xml:space="preserve"><value>System Integrity Repair</value></data>
+  <data name="Health.SizeCalculating" xml:space="preserve"><value>Calculating...</value></data>
+  <data name="Health.SizeOnDemand" xml:space="preserve"><value>Calculated on run</value></data>
+  <data name="Health.Subtitle" xml:space="preserve"><value>Repair OS integrity with native DISM / SFC tools and safely clear temporary &amp; update caches.</value></data>
+  <data name="Health.Title" xml:space="preserve"><value>Health &amp; Cleanup</value></data>
+  <data name="Nav.Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Nav.Apps" xml:space="preserve"><value>Store Apps</value></data>
+  <data name="Nav.Edge" xml:space="preserve"><value>Edge Manager</value></data>
+  <data name="Nav.Explorer" xml:space="preserve"><value>File Explorer</value></data>
+  <data name="Nav.Header.SystemTweaks" xml:space="preserve"><value>System Tweaks</value></data>
+  <data name="Nav.Header.Utilities" xml:space="preserve"><value>Utilities</value></data>
+  <data name="Nav.Health" xml:space="preserve"><value>Health &amp; Cleanup</value></data>
+  <data name="Nav.Language" xml:space="preserve"><value>Language: {0}</value></data>
+  <data name="Nav.Network" xml:space="preserve"><value>Network</value></data>
+  <data name="Nav.Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Nav.Performance" xml:space="preserve"><value>Performance &amp; Remote</value></data>
+  <data name="Nav.Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Nav.Startup" xml:space="preserve"><value>Startup Apps</value></data>
+  <data name="Nav.System" xml:space="preserve"><value>System</value></data>
+  <data name="Nav.SystemInfo" xml:space="preserve"><value>System Info</value></data>
+  <data name="Nav.Taskbar" xml:space="preserve"><value>Taskbar</value></data>
+  <data name="Overview.ActivationDetecting" xml:space="preserve"><value>Checking activation...</value></data>
+  <data name="Overview.BuildSubtitle" xml:space="preserve"><value>Build {0}  ·  {1}</value></data>
+  <data name="Overview.Card.Apps.Badge" xml:space="preserve"><value>{0}+ apps</value></data>
+  <data name="Overview.Card.Apps.Desc" xml:space="preserve"><value>Manage built-in Store apps &amp; OEM packages with batch uninstall.</value></data>
+  <data name="Overview.Card.Apps.Title" xml:space="preserve"><value>Store Apps</value></data>
+  <data name="Overview.Card.Explorer.Badge" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Overview.Card.Explorer.Desc" xml:space="preserve"><value>File extensions, classic context menu, shortcut overlays &amp; quick tools.</value></data>
+  <data name="Overview.Card.Explorer.Title" xml:space="preserve"><value>File Explorer</value></data>
+  <data name="Overview.Card.Health.Badge" xml:space="preserve"><value>DISM · SFC</value></data>
+  <data name="Overview.Card.Health.Desc" xml:space="preserve"><value>Native DISM / SFC repairs and safe Temp, Update &amp; WinSxS cleanup.</value></data>
+  <data name="Overview.Card.Health.Title" xml:space="preserve"><value>Health &amp; Clean</value></data>
+  <data name="Overview.Card.Privacy.Badge" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Overview.Card.Privacy.Desc" xml:space="preserve"><value>Disable Copilot, Recall snapshots, lock-screen nudges, ads &amp; diagnostic telemetry.</value></data>
+  <data name="Overview.Card.Privacy.Title" xml:space="preserve"><value>AI &amp; Privacy</value></data>
+  <data name="Overview.Card.Startup.Badge" xml:space="preserve"><value>3 sources</value></data>
+  <data name="Overview.Card.Startup.Desc" xml:space="preserve"><value>Manage Registry Run, Startup folders &amp; Scheduled Tasks in one place.</value></data>
+  <data name="Overview.Card.Startup.Title" xml:space="preserve"><value>Startup Apps</value></data>
+  <data name="Overview.Card.System.Badge" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Overview.Card.System.Desc" xml:space="preserve"><value>Defer feature updates, lock version, stop driver overwrites &amp; forced reboots.</value></data>
+  <data name="Overview.Card.System.Title" xml:space="preserve"><value>System Updates</value></data>
+  <data name="Overview.ElevatedReady" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Overview.HardwareLoading" xml:space="preserve"><value>Loading CPU, memory, GPU &amp; drive summary...</value></data>
+  <data name="Overview.HardwareUnavailable" xml:space="preserve"><value>Hardware summary unavailable</value></data>
+  <data name="Overview.Link.Advanced" xml:space="preserve"><value>Advanced Security</value></data>
+  <data name="Overview.Link.Edge" xml:space="preserve"><value>Edge Manager</value></data>
+  <data name="Overview.Link.Network" xml:space="preserve"><value>Network &amp; DNS</value></data>
+  <data name="Overview.Link.Performance" xml:space="preserve"><value>Performance &amp; Gaming</value></data>
+  <data name="Overview.Link.Taskbar" xml:space="preserve"><value>Taskbar &amp; Start</value></data>
+  <data name="Overview.LoadingOs" xml:space="preserve"><value>Reading system information...</value></data>
+  <data name="Overview.MoreModules" xml:space="preserve"><value>More modules:</value></data>
+  <data name="Overview.QuickSection" xml:space="preserve"><value>Quick Access</value></data>
+  <data name="Overview.RamSummary" xml:space="preserve"><value>{0:0.#} GB RAM</value></data>
+  <data name="Overview.SecurityBadge" xml:space="preserve"><value>{0} · Secure Boot: {1}</value></data>
+  <data name="Overview.SecurityDetecting" xml:space="preserve"><value>Checking firmware &amp; Secure Boot...</value></data>
+  <data name="Overview.Stat.AppsCaption" xml:space="preserve"><value>Full AppX scan &amp; batch uninstall</value></data>
+  <data name="Overview.Stat.AppsValue" xml:space="preserve"><value>{0} Curated Store Apps</value></data>
+  <data name="Overview.Stat.EdgeCaption" xml:space="preserve"><value>All channels · 100% reversible</value></data>
+  <data name="Overview.Stat.EdgeValue" xml:space="preserve"><value>{0} Edge Policies</value></data>
+  <data name="Overview.Stat.ModeCaption" xml:space="preserve"><value>In-memory only, no config files</value></data>
+  <data name="Overview.Stat.ModeValue" xml:space="preserve"><value>Zero Persistence</value></data>
+  <data name="Overview.Stat.SettingsCaption" xml:space="preserve"><value>{0} toggles · {1} opt · {2} num · {3} actions</value></data>
+  <data name="Overview.Stat.SettingsValue" xml:space="preserve"><value>{0} System Tweaks</value></data>
+  <data name="Overview.Subtitle" xml:space="preserve"><value>All-in-one Windows 10 / 11 tweaking, AI &amp; privacy governance, app management, and maintenance hub.</value></data>
+  <data name="Overview.SysDriveSummary" xml:space="preserve"><value>OS {0} {1:0.0} / {2:0.0} GB free</value></data>
+  <data name="Overview.Title" xml:space="preserve"><value>Overview</value></data>
+  <data name="Overview.TpmBadge" xml:space="preserve"><value>TPM: {0}</value></data>
+  <data name="Overview.TpmDetecting" xml:space="preserve"><value>Checking TPM...</value></data>
+  <data name="Overview.UnelevatedWarn" xml:space="preserve"><value>Not Elevated</value></data>
+  <data name="Overview.ViewHardwareBtn" xml:space="preserve"><value>Hardware &amp; Copy</value></data>
+  <data name="Pending.Reboot" xml:space="preserve"><value>Restart PC</value></data>
+  <data name="Pending.RestartExplorer" xml:space="preserve"><value>Restart File Explorer</value></data>
+  <data name="Pending.SignOut" xml:space="preserve"><value>Sign Out</value></data>
+  <data name="Pending.Summary.ExplorerOnly" xml:space="preserve"><value>{0} change(s) require restarting File Explorer to take effect.</value></data>
+  <data name="Pending.Summary.RebootAndExplorer" xml:space="preserve"><value>{0} change(s) pending (including reboot-scoped tweaks). Restart File Explorer to preview shell changes, or reboot when ready.</value></data>
+  <data name="Pending.Summary.RebootOnly" xml:space="preserve"><value>{0} change(s) require restarting your PC to take effect.</value></data>
+  <data name="Pending.Summary.SignOutAndExplorer" xml:space="preserve"><value>{0} change(s) pending (including sign-out tweaks). Restart File Explorer for shell tweaks or sign out to apply all.</value></data>
+  <data name="Pending.Summary.SignOutOnly" xml:space="preserve"><value>{0} change(s) require signing out and signing back in to take effect.</value></data>
+  <data name="Pending.Title" xml:space="preserve"><value>Pending Changes</value></data>
+  <data name="Search.Edge.Keywords" xml:space="preserve"><value>Edge Stable Beta Dev Canary WebView2 browser install update</value></data>
+  <data name="Search.Edge.Title" xml:space="preserve"><value>Edge Channels &amp; WebView2 Manager</value></data>
+  <data name="Search.EdgeDisable.Keywords" xml:space="preserve"><value>Edge auto update disable EdgeUpdate</value></data>
+  <data name="Search.EdgeDisable.Title" xml:space="preserve"><value>Disable Edge Auto-Update</value></data>
+  <data name="Search.EdgePolicyPage" xml:space="preserve"><value>Edge Manager · Policies</value></data>
+  <data name="Search.HealthClean.Keywords" xml:space="preserve"><value>cleanup cache temp SoftwareDistribution Delivery Optimization WinSxS disk</value></data>
+  <data name="Search.HealthClean.Title" xml:space="preserve"><value>Safe Disk Cleanup (Temp / Update Cache / WinSxS)</value></data>
+  <data name="Search.HealthRepair.Keywords" xml:space="preserve"><value>DISM SFC scannow RestoreHealth CheckHealth repair integrity</value></data>
+  <data name="Search.HealthRepair.Title" xml:space="preserve"><value>System Integrity Repair (DISM / SFC)</value></data>
+  <data name="Search.Overview.Keywords" xml:space="preserve"><value>overview home dashboard status summary</value></data>
+  <data name="Search.Overview.Title" xml:space="preserve"><value>Overview Dashboard &amp; Quick Access</value></data>
+  <data name="Search.Startup.Keywords" xml:space="preserve"><value>startup autorun run key folder scheduled task task manager</value></data>
+  <data name="Search.Startup.Title" xml:space="preserve"><value>Startup Manager (Registry / Folders / Tasks)</value></data>
+  <data name="Search.SysInfo.Keywords" xml:space="preserve"><value>system info hardware cpu motherboard bios uefi secure boot tpm activation ram gpu disk volume copy</value></data>
+  <data name="Search.SysInfo.Title" xml:space="preserve"><value>System Version, Security &amp; Hardware Specs</value></data>
+  <data name="Startup.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Startup.Dialog.DeleteBody" xml:space="preserve"><value>Permanently delete startup item '{0}' ({1})?
+
+To disable it reversibly, turn off the toggle switch instead. Deletion cannot be undone.</value></data>
+  <data name="Startup.Dialog.DeletePrimary" xml:space="preserve"><value>Delete Permanently</value></data>
+  <data name="Startup.Dialog.DeleteTitle" xml:space="preserve"><value>Delete Startup Entry?</value></data>
+  <data name="Startup.EmptyResult" xml:space="preserve"><value>No startup items match the current filter.</value></data>
+  <data name="Startup.Filter.All" xml:space="preserve"><value>All Sources</value></data>
+  <data name="Startup.Filter.Folder" xml:space="preserve"><value>Startup Folder</value></data>
+  <data name="Startup.Filter.Registry" xml:space="preserve"><value>Registry Run</value></data>
+  <data name="Startup.Filter.Task" xml:space="preserve"><value>Scheduled Tasks</value></data>
+  <data name="Startup.LoadError" xml:space="preserve"><value>Failed to load startup entries: {0}</value></data>
+  <data name="Startup.OpenLocation" xml:space="preserve"><value>Open Location</value></data>
+  <data name="Startup.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Startup.SearchPlaceholder" xml:space="preserve"><value>Search entry name, source, or command path...</value></data>
+  <data name="Startup.Subtitle" xml:space="preserve"><value>Manage Registry Run keys, Startup folders &amp; logon Scheduled Tasks using native Task Manager StartupApproved state.</value></data>
+  <data name="Startup.Summary.All" xml:space="preserve"><value>{0} entries</value></data>
+  <data name="Startup.Summary.Filtered" xml:space="preserve"><value>{0} / {1} entries</value></data>
+  <data name="Startup.Title" xml:space="preserve"><value>Startup Apps</value></data>
+  <data name="Startup.Toggle.Disabled" xml:space="preserve"><value>Disabled startup item '{0}' (synced with Task Manager; reversible anytime).</value></data>
+  <data name="Startup.Toggle.Enabled" xml:space="preserve"><value>Enabled startup item '{0}'.</value></data>
+  <data name="Subtitle.Advanced" xml:space="preserve"><value>Virtualization security &amp; boot-level mitigations. Most require a reboot — review descriptions carefully.</value></data>
+  <data name="Subtitle.Explorer" xml:space="preserve"><value>File Explorer display preferences, classic context menu &amp; quick-launch system tools.</value></data>
+  <data name="Subtitle.Network" xml:space="preserve"><value>TCP congestion control, one-click public DNS presets &amp; network stack repair.</value></data>
+  <data name="Subtitle.Performance" xml:space="preserve"><value>Hibernation, SysMain memory management, gaming/power tuning &amp; Remote Desktop.</value></data>
+  <data name="Subtitle.Privacy" xml:space="preserve"><value>Windows 11 AI governance, system ad/nudge removal, core telemetry &amp; search privacy.</value></data>
+  <data name="Subtitle.System" xml:space="preserve"><value>Windows Update deferral, version lock, driver updates, System Restore &amp; diagnostic services.</value></data>
+  <data name="Subtitle.Taskbar" xml:space="preserve"><value>Taskbar buttons, alignment, clock seconds &amp; Start menu layout balance.</value></data>
+  <data name="SysInfo.Card.OsAndLicense" xml:space="preserve"><value>OS &amp; Activation</value></data>
+  <data name="SysInfo.Card.SecurityAndEnv" xml:space="preserve"><value>Firmware Security &amp; Runtime</value></data>
+  <data name="SysInfo.CopiedMessage" xml:space="preserve"><value>System &amp; hardware summary copied to clipboard.</value></data>
+  <data name="SysInfo.CopySummary" xml:space="preserve"><value>Copy Specs Summary</value></data>
+  <data name="SysInfo.DiskTotalSummary" xml:space="preserve"><value>{0} drive(s), ~{1:0} GB total</value></data>
+  <data name="SysInfo.DriveDetail" xml:space="preserve"><value>{0:0.0} GB free / {1:0.0} GB ({2:0.#}% used)</value></data>
+  <data name="SysInfo.ElevatedNo" xml:space="preserve"><value>Not elevated (some features unavailable)</value></data>
+  <data name="SysInfo.ElevatedYes" xml:space="preserve"><value>Running as Administrator</value></data>
+  <data name="SysInfo.Field.Activation" xml:space="preserve"><value>Activation</value></data>
+  <data name="SysInfo.Field.Bios" xml:space="preserve"><value>BIOS</value></data>
+  <data name="SysInfo.Field.Board" xml:space="preserve"><value>Motherboard</value></data>
+  <data name="SysInfo.Field.Build" xml:space="preserve"><value>OS Build</value></data>
+  <data name="SysInfo.Field.Cpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="SysInfo.Field.DiskSummary" xml:space="preserve"><value>Storage</value></data>
+  <data name="SysInfo.Field.Disks" xml:space="preserve"><value>Physical Drives</value></data>
+  <data name="SysInfo.Field.Edition" xml:space="preserve"><value>Edition ID</value></data>
+  <data name="SysInfo.Field.Elevation" xml:space="preserve"><value>Privilege Level</value></data>
+  <data name="SysInfo.Field.Firmware" xml:space="preserve"><value>Firmware Mode</value></data>
+  <data name="SysInfo.Field.Gpus" xml:space="preserve"><value>Graphics Adapters</value></data>
+  <data name="SysInfo.Field.InstallDate" xml:space="preserve"><value>Install Date</value></data>
+  <data name="SysInfo.Field.LogicalCpus" xml:space="preserve"><value>Logical CPUs</value></data>
+  <data name="SysInfo.Field.MachineName" xml:space="preserve"><value>Computer Name</value></data>
+  <data name="SysInfo.Field.MemSticks" xml:space="preserve"><value>Memory Modules</value></data>
+  <data name="SysInfo.Field.MemSummary" xml:space="preserve"><value>Memory</value></data>
+  <data name="SysInfo.Field.Os" xml:space="preserve"><value>Operating System</value></data>
+  <data name="SysInfo.Field.SecureBoot" xml:space="preserve"><value>Secure Boot</value></data>
+  <data name="SysInfo.Field.SystemDir" xml:space="preserve"><value>System Directory</value></data>
+  <data name="SysInfo.Field.Tpm" xml:space="preserve"><value>Security Chip (TPM)</value></data>
+  <data name="SysInfo.Field.Version" xml:space="preserve"><value>Version</value></data>
+  <data name="SysInfo.Field.Volumes" xml:space="preserve"><value>Fixed Volumes</value></data>
+  <data name="SysInfo.GpuItem" xml:space="preserve"><value>{0} (Driver {1})</value></data>
+  <data name="SysInfo.LogicalCpuCount" xml:space="preserve"><value>{0} logical processors</value></data>
+  <data name="SysInfo.MemSlotsSummary" xml:space="preserve"><value>{0:0.#} GB total ({1} / {2} slots)</value></data>
+  <data name="SysInfo.MemSticksSummary" xml:space="preserve"><value>{0:0.#} GB total ({1} sticks)</value></data>
+  <data name="SysInfo.Reading" xml:space="preserve"><value>Reading...</value></data>
+  <data name="SysInfo.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SysInfo.Section.Hardware" xml:space="preserve"><value>Hardware &amp; Storage Volumes</value></data>
+  <data name="SysInfo.Subtitle" xml:space="preserve"><value>View Windows edition, activation, firmware security (UEFI / Secure Boot / TPM), and hardware specs.</value></data>
+  <data name="SysInfo.Title" xml:space="preserve"><value>System Info</value></data>
+  <data name="SysInfo.WindowsAbout" xml:space="preserve"><value>Windows About…</value></data>
+  <data name="Update.BannerAction" xml:space="preserve"><value>View &amp; Update</value></data>
+  <data name="Update.BannerMessage" xml:space="preserve"><value>Current v{0} → Latest {1} ({2}). Review changelog and update automatically with SHA-256 verification.</value></data>
+  <data name="Update.BannerTitle" xml:space="preserve"><value>New version available: {0}</value></data>
+  <data name="Update.CheckButton" xml:space="preserve"><value>Check for Updates</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Checking for updates...</value></data>
+  <data name="Update.Dialog.Applying" xml:space="preserve"><value>SHA-256 verified! Exiting to apply update and restart...</value></data>
+  <data name="Update.Dialog.AssetMeta" xml:space="preserve"><value>Official asset: {0} (~{1}) · SHA-256 ready</value></data>
+  <data name="Update.Dialog.AssetMissing" xml:space="preserve"><value>No matching release zip or SHA-256 digest was found. Please download manually from GitHub Releases.</value></data>
+  <data name="Update.Dialog.CancelDownload" xml:space="preserve"><value>Cancel Download</value></data>
+  <data name="Update.Dialog.Cancelled" xml:space="preserve"><value>Update download cancelled.</value></data>
+  <data name="Update.Dialog.ChangelogHeader" xml:space="preserve"><value>Release Notes</value></data>
+  <data name="Update.Dialog.DownloadAndUpdate" xml:space="preserve"><value>Download &amp; Update</value></data>
+  <data name="Update.Dialog.DownloadingProgress" xml:space="preserve"><value>{0}  {1} / {2} ({3:0}%)</value></data>
+  <data name="Update.Dialog.LaunchScriptFail" xml:space="preserve"><value>Failed to launch the updater helper script. Please update manually from GitHub Releases.</value></data>
+  <data name="Update.Dialog.ManualDownload" xml:space="preserve"><value>Open in Browser</value></data>
+  <data name="Update.Dialog.NoNotes" xml:space="preserve"><value>No release notes provided. Visit GitHub Releases for full details.</value></data>
+  <data name="Update.Dialog.NotWritable" xml:space="preserve"><value>The current install folder is not writable ({0}). Please download manually from GitHub Releases.</value></data>
+  <data name="Update.Dialog.Summary" xml:space="preserve"><value>Current: v{0}  →  Latest: {1}  ·  Package: {2}</value></data>
+  <data name="Update.Dialog.Title" xml:space="preserve"><value>Update Available — {0}</value></data>
+  <data name="Update.Flavor.RuntimeDependent" xml:space="preserve"><value>Runtime-dependent</value></data>
+  <data name="Update.Flavor.Standalone" xml:space="preserve"><value>Standalone</value></data>
+  <data name="Update.OpenReleasePage" xml:space="preserve"><value>Open Release Page</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>You are up to date (v{0}).</value></data>
+</root>

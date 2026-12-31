@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Settings;
 using Win11EasyConfig.Core.Tweaks;
@@ -21,7 +22,7 @@ internal static class PrivacyExtras
                     $"Remove-NetFirewallRule -DisplayName '{FirewallRuleName}' -ErrorAction SilentlyContinue;" +
                     $"New-NetFirewallRule -DisplayName '{FirewallRuleName}' -Direction Outbound " +
                     $"-Program '{SearchHostPath}' -Action Block", ct).ConfigureAwait(false);
-                return new TweakApplyResult(true, "已添加防火墙规则。请确保防火墙处于开启状态才会生效。");
+                return new TweakApplyResult(true, CoreLocalization.Get("action.action.addSearchFirewallRule.done"));
             })
         {
             Description = "阻止开始菜单搜索联网，杜绝搜索输入内容被上传。不影响 Edge 浏览器的搜索。"
@@ -33,14 +34,14 @@ internal static class PrivacyExtras
                 await runner.RunPowerShellAsync(
                     $"Remove-NetFirewallRule -DisplayName '{FirewallRuleName}' -ErrorAction SilentlyContinue", ct)
                     .ConfigureAwait(false);
-                return new TweakApplyResult(true, "已移除防火墙规则。");
+                return new TweakApplyResult(true, CoreLocalization.Get("action.action.removeSearchFirewallRule.done"));
             });
 
         yield return new ActionCommand("action.disableSearchService", "停止并禁止 Windows Search 服务", TweakCategory.Privacy, "Windows 搜索",
             async ct =>
             {
                 await runner.RunCmdAsync("sc stop WSearch & sc config WSearch start= disabled", ct).ConfigureAwait(false);
-                return new TweakApplyResult(true, "已停止并禁止 Windows Search 索引服务。");
+                return new TweakApplyResult(true, CoreLocalization.Get("action.action.disableSearchService.done"));
             })
         {
             Description = "搜索索引会实时扫描文件变化，占用较多资源。可用 Everything 等软件替代。",
@@ -52,7 +53,7 @@ internal static class PrivacyExtras
             async ct =>
             {
                 await runner.RunCmdAsync("sc config WSearch start= delayed-auto & sc start WSearch", ct).ConfigureAwait(false);
-                return new TweakApplyResult(true, "已恢复 Windows Search 索引服务。");
+                return new TweakApplyResult(true, CoreLocalization.Get("action.action.enableSearchService.done"));
             });
     }
 }

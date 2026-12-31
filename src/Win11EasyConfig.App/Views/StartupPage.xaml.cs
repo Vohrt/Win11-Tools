@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.ViewModels;
 
 namespace Win11EasyConfig.App.Views;
@@ -14,6 +15,8 @@ public sealed partial class StartupPage : Page
     }
 
     public StartupViewModel ViewModel { get; }
+
+    public string L(string key) => AppLocalization.Get(key);
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
@@ -48,11 +51,10 @@ public sealed partial class StartupPage : Page
 
         var dialog = new ContentDialog
         {
-            Title = "确认删除启动项",
-            Content = $"确定要永久删除开机启动项「{item.Name}」（{item.SourceLabel}）吗？\n\n" +
-                      "如果只是想暂时禁止其开机自启，建议直接关闭右侧开关（随时可恢复）；删除操作无法直接撤销。",
-            PrimaryButtonText = "永久删除",
-            CloseButtonText = "取消",
+            Title = AppLocalization.Get("Startup.Dialog.DeleteTitle"),
+            Content = AppLocalization.Format("Startup.Dialog.DeleteBody", item.Name, item.SourceLabel),
+            PrimaryButtonText = AppLocalization.Get("Startup.Dialog.DeletePrimary"),
+            CloseButtonText = AppLocalization.Get("Dialog.Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };

@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Settings;
 
 namespace Win11EasyConfig.App.ViewModels.Settings;
@@ -68,7 +69,7 @@ public sealed partial class ActionCommandViewModel : ObservableObject
         {
             var result = await _command.ExecuteAsync().ConfigureAwait(true);
             IsError = !result.Success;
-            StatusMessage = result.Success ? result.Message ?? "完成" : result.Message;
+            StatusMessage = result.Success ? result.Message ?? AppLocalization.Get("Category.ActionDoneDefault") : result.Message;
 
             if (result.Success)
             {

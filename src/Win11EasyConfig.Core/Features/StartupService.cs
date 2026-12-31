@@ -1,5 +1,6 @@
 using System.Runtime.Versioning;
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Tweaks;
 
 namespace Win11EasyConfig.Core.Features;
@@ -34,6 +35,8 @@ public sealed record StartupEntry(
         or StartupSourceKind.StartupFolderCommon;
 
     public bool IsScheduledTask => Source == StartupSourceKind.ScheduledTask;
+
+    public string LocalizedSourceLabel => StartupService.GetSourceLabel(Source);
 }
 
 /// <summary>
@@ -82,16 +85,27 @@ public sealed class StartupService
         _commonStartupDir = commonStartupDir;
     }
 
+    public static string GetSourceLabel(StartupSourceKind source) => source switch
+    {
+        StartupSourceKind.RegistryCurrentUser => CoreLocalization.Get("startup.source.hkcu"),
+        StartupSourceKind.RegistryLocalMachine => CoreLocalization.Get("startup.source.hklm64"),
+        StartupSourceKind.RegistryLocalMachineWow64 => CoreLocalization.Get("startup.source.hklm32"),
+        StartupSourceKind.StartupFolderUser => CoreLocalization.Get("startup.source.folderUser"),
+        StartupSourceKind.StartupFolderCommon => CoreLocalization.Get("startup.source.folderCommon"),
+        StartupSourceKind.ScheduledTask => CoreLocalization.Get("startup.source.task"),
+        _ => source.ToString()
+    };
+
     public async Task<IReadOnlyList<StartupEntry>> GetStartupEntriesAsync(CancellationToken cancellationToken = default)
     {
         var items = new List<StartupEntry>();
 
-        ReadRegistryRunKey(items, HkcuRunKey, HkcuApprovedRunKey, StartupSourceKind.RegistryCurrentUser, "当前用户注册表");
-        ReadRegistryRunKey(items, HklmRunKey, HklmApprovedRunKey, StartupSourceKind.RegistryLocalMachine, "系统注册表（64 位）");
-        ReadRegistryRunKey(items, HklmRunWow64Key, HklmApprovedRun32Key, StartupSourceKind.RegistryLocalMachineWow64, "系统注册表（32 位）");
+        ReadRegistryRunKey(items, HkcuRunKey, HkcuApprovedRunKey, StartupSourceKind.RegistryCurrentUser, GetSourceLabel(StartupSourceKind.RegistryCurrentUser));
+        ReadRegistryRunKey(items, HklmRunKey, HklmApprovedRunKey, StartupSourceKind.RegistryLocalMachine, GetSourceLabel(StartupSourceKind.RegistryLocalMachine));
+        ReadRegistryRunKey(items, HklmRunWow64Key, HklmApprovedRun32Key, StartupSourceKind.RegistryLocalMachineWow64, GetSourceLabel(StartupSourceKind.RegistryLocalMachineWow64));
 
-        ReadStartupFolder(items, _userStartupDir, HkcuApprovedFolderKey, StartupSourceKind.StartupFolderUser, "当前用户启动文件夹");
-        ReadStartupFolder(items, _commonStartupDir, HklmApprovedFolderKey, StartupSourceKind.StartupFolderCommon, "公共启动文件夹");
+        ReadStartupFolder(items, _userStartupDir, HkcuApprovedFolderKey, StartupSourceKind.StartupFolderUser, GetSourceLabel(StartupSourceKind.StartupFolderUser));
+        ReadStartupFolder(items, _commonStartupDir, HklmApprovedFolderKey, StartupSourceKind.StartupFolderCommon, GetSourceLabel(StartupSourceKind.StartupFolderCommon));
 
         var tasks = await ReadScheduledTasksAsync(cancellationToken).ConfigureAwait(false);
         items.AddRange(tasks);
@@ -123,7 +137,7 @@ public sealed class StartupService
                     var err = !string.IsNullOrWhiteSpace(result.StandardError)
                         ? result.StandardError.Trim()
                         : result.StandardOutput.Trim();
-                    return TweakApplyResult.Fail($"修改计划任务「{entry.Name}」失败：{err}");
+                    return TweakApplyResult.Fail(CoreLocalization.Format("startup.error.taskToggleFail", entry.Name, err));
                 }
 
                 return TweakApplyResult.Ok();
@@ -131,7 +145,7 @@ public sealed class StartupService
 
             if (string.IsNullOrEmpty(entry.ApprovalKeyPath))
             {
-                return TweakApplyResult.Fail("缺少启动批准注册表路径。");
+                return TweakApplyResult.Fail(CoreLocalization.Get("startup.error.missingApprovalPath"));
             }
 
             var valueName = entry.IsFolder ? Path.GetFileName(entry.LocationKeyOrPath) : entry.Name;
@@ -170,7 +184,7 @@ public sealed class StartupService
                     _registry.DeleteValue(entry.ApprovalKeyPath, entry.Name);
                 }
 
-                return new TweakApplyResult(true, $"已删除注册表启动项「{entry.Name}」。");
+                return new TweakApplyResult(true, CoreLocalization.Format("startup.delete.registryOk", entry.Name));
             }
 
             if (entry.IsFolder)
@@ -185,7 +199,7 @@ public sealed class StartupService
                     _registry.DeleteValue(entry.ApprovalKeyPath, Path.GetFileName(entry.LocationKeyOrPath));
                 }
 
-                return new TweakApplyResult(true, $"已删除启动文件夹项「{entry.Name}」。");
+                return new TweakApplyResult(true, CoreLocalization.Format("startup.delete.folderOk", entry.Name));
             }
 
             var taskPath = EscapeSingleQuoted(entry.TaskPath ?? "\\");
@@ -199,14 +213,14 @@ public sealed class StartupService
                 var err = !string.IsNullOrWhiteSpace(result.StandardError)
                     ? result.StandardError.Trim()
                     : result.StandardOutput.Trim();
-                return TweakApplyResult.Fail($"删除计划任务「{entry.Name}」失败：{err}");
+                return TweakApplyResult.Fail(CoreLocalization.Format("startup.delete.taskFail", entry.Name, err));
             }
 
-            return new TweakApplyResult(true, $"已删除计划任务「{entry.Name}」。");
+            return new TweakApplyResult(true, CoreLocalization.Format("startup.delete.taskOk", entry.Name));
         }
         catch (Exception ex)
         {
-            return TweakApplyResult.Fail($"删除「{entry.Name}」失败：{ex.Message}");
+            return TweakApplyResult.Fail(CoreLocalization.Format("startup.delete.genericFail", entry.Name, ex.Message));
         }
     }
 
@@ -215,7 +229,7 @@ public sealed class StartupService
         var target = entry.TargetPath;
         if (string.IsNullOrWhiteSpace(target))
         {
-            return TweakApplyResult.Fail("未能从该启动项解析出本地文件路径。");
+            return TweakApplyResult.Fail(CoreLocalization.Get("startup.openLocation.noPath"));
         }
 
         try
@@ -234,11 +248,11 @@ public sealed class StartupService
                 return TweakApplyResult.Ok();
             }
 
-            return TweakApplyResult.Fail($"目标文件不存在：{expanded}");
+            return TweakApplyResult.Fail(CoreLocalization.Format("startup.openLocation.notFound", expanded));
         }
         catch (Exception ex)
         {
-            return TweakApplyResult.Fail($"打开位置失败：{ex.Message}");
+            return TweakApplyResult.Fail(CoreLocalization.Format("startup.openLocation.fail", ex.Message));
         }
     }
 
@@ -415,7 +429,7 @@ public sealed class StartupService
                 Name: taskName,
                 Command: string.IsNullOrEmpty(command) ? $"{taskPath}{taskName}" : command,
                 Source: StartupSourceKind.ScheduledTask,
-                SourceLabel: "开机/登录计划任务",
+                SourceLabel: GetSourceLabel(StartupSourceKind.ScheduledTask),
                 LocationKeyOrPath: $"{taskPath}{taskName}",
                 ApprovalKeyPath: null,
                 IsEnabled: enabled,

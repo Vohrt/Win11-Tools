@@ -216,11 +216,11 @@ public sealed partial class CategoryPageViewModel : ObservableObject
         {
             if (!toggle.IsSupported)
             {
-                Disable(toggle, toggle.UnsupportedReason ?? "当前 Windows 版本不支持此项。");
+                Disable(toggle, toggle.UnsupportedReason ?? AppLocalization.Get("Category.UnsupportedDefault"));
             }
             else if (toggle.IsReadOnly)
             {
-                Disable(toggle, "此项为只读，仅反映系统当前状态。");
+                Disable(toggle, AppLocalization.Get("Category.ReadOnlyReason"));
             }
             else
             {
@@ -246,7 +246,7 @@ public sealed partial class CategoryPageViewModel : ObservableObject
             // A parent outside this page can't gate the row, so only known toggles count.
             if (_togglesById.TryGetValue(id, out var parent) && parent.CurrentState != TweakState.On)
             {
-                Disable(item, $"需先开启「{parent.Title}」。");
+                Disable(item, AppLocalization.Format("Category.RequiresOnReason", parent.Title));
                 return;
             }
         }

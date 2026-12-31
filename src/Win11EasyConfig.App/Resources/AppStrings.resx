@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.FooterNote" xml:space="preserve"><value>Windows11 轻松设置 — .NET 10 + WinUI 3。绿色无状态运行，不向本地写入任何持久化配置或日志文件。</value></data>
+  <data name="App.Name" xml:space="preserve"><value>Windows11 轻松设置</value></data>
+  <data name="App.SearchPlaceholder" xml:space="preserve"><value>搜索设置或应用…</value></data>
+  <data name="App.TitleUnelevated" xml:space="preserve"><value>Windows11 轻松设置 v{0}（未提权，部分设置将失败）</value></data>
+  <data name="App.TitleWithVersion" xml:space="preserve"><value>Windows11 轻松设置 v{0}</value></data>
+  <data name="Apps.Batch.AllOk" xml:space="preserve"><value>批量处理完成：已成功处理全部 {0} 项应用。</value></data>
+  <data name="Apps.Batch.Partial" xml:space="preserve"><value>批量处理完成：成功 {0} 项，失败 {1} 项。首条错误：{2}</value></data>
+  <data name="Apps.Batch.Progress" xml:space="preserve"><value>正在处理 {0} / {1}：{2}…</value></data>
+  <data name="Apps.BatchDeprovisionLabel" xml:space="preserve"><value>批量移除预配置 ({0})</value></data>
+  <data name="Apps.BatchUninstallLabel" xml:space="preserve"><value>批量卸载已选 ({0})</value></data>
+  <data name="Apps.ClearSelection" xml:space="preserve"><value>取消选择</value></data>
+  <data name="Apps.Deprovision" xml:space="preserve"><value>移除预配置</value></data>
+  <data name="Apps.Dialog.BatchDeprovisionPrimary" xml:space="preserve"><value>批量移除</value></data>
+  <data name="Apps.Dialog.BatchDeprovisionTitle" xml:space="preserve"><value>确认批量移除预配置</value></data>
+  <data name="Apps.Dialog.BatchUninstallPrimary" xml:space="preserve"><value>批量卸载</value></data>
+  <data name="Apps.Dialog.BatchUninstallTitle" xml:space="preserve"><value>确认批量卸载</value></data>
+  <data name="Apps.Dialog.SingleUninstallPrimary" xml:space="preserve"><value>卸载</value></data>
+  <data name="Apps.Dialog.SingleUninstallTitle" xml:space="preserve"><value>确认卸载</value></data>
+  <data name="Apps.EmptyResult" xml:space="preserve"><value>没有匹配当前筛选条件的应用。</value></data>
+  <data name="Apps.Filter.All" xml:space="preserve"><value>全部状态</value></data>
+  <data name="Apps.Filter.Installed" xml:space="preserve"><value>已安装</value></data>
+  <data name="Apps.Filter.NotInstalled" xml:space="preserve"><value>未安装</value></data>
+  <data name="Apps.Filter.NotProvisioned" xml:space="preserve"><value>未预配置</value></data>
+  <data name="Apps.Filter.Provisioned" xml:space="preserve"><value>已预配置</value></data>
+  <data name="Apps.Install" xml:space="preserve"><value>安装</value></data>
+  <data name="Apps.Option.AlsoDeprovision" xml:space="preserve"><value>卸载时同步移除系统预配置包</value></data>
+  <data name="Apps.Option.AskBefore" xml:space="preserve"><value>单项卸载前弹出确认提示</value></data>
+  <data name="Apps.Option.UseWinGet" xml:space="preserve"><value>使用 WinGet 安装应用</value></data>
+  <data name="Apps.OptionsButton" xml:space="preserve"><value>选项</value></data>
+  <data name="Apps.OptionsHeader" xml:space="preserve"><value>安装与卸载偏好（仅当前会话内存生效）</value></data>
+  <data name="Apps.Prompt.BatchAlsoProvNote" xml:space="preserve"><value>
+
+同时也会尝试移除对应的系统预配置包。</value></data>
+  <data name="Apps.Prompt.BatchHeaderSystem" xml:space="preserve"><value>确定要批量移除系统预配置以下 {0} 项应用吗？
+
+{1}{2}{3}</value></data>
+  <data name="Apps.Prompt.BatchHeaderUser" xml:space="preserve"><value>确定要批量卸载以下 {0} 项应用吗？
+
+{1}{2}{3}</value></data>
+  <data name="Apps.Prompt.BatchMore" xml:space="preserve"><value>
+… 等共 {0} 项</value></data>
+  <data name="Apps.Prompt.BatchSystemNote" xml:space="preserve"><value>
+
+注意：移除预配置仅影响新用户且不可恢复，不会卸载当前用户已安装的相同应用。</value></data>
+  <data name="Apps.Prompt.SingleSystem" xml:space="preserve"><value>确定要移除系统预装应用「{0}」吗？
+
+预装应用会在新用户首次登录时自动安装。移除后：
+· 仅影响新用户，且无法恢复为“预装”状态；
+· 不会卸载当前用户已安装的相同应用；
+· 可释放其占用的磁盘空间。</value></data>
+  <data name="Apps.Prompt.SingleUser" xml:space="preserve"><value>确定要卸载应用「{0}」吗？</value></data>
+  <data name="Apps.Refresh" xml:space="preserve"><value>刷新状态</value></data>
+  <data name="Apps.Scope.CurrentUser" xml:space="preserve"><value>当前用户应用管理</value></data>
+  <data name="Apps.Scope.System" xml:space="preserve"><value>系统预装应用卸载</value></data>
+  <data name="Apps.ScopeDesc.AllSystem" xml:space="preserve"><value>全量扫描本机全部可移除的系统预配置（Provisioned）包（已排除共享运行库），适合彻底清理 OEM 预装软件。</value></data>
+  <data name="Apps.ScopeDesc.AllUser" xml:space="preserve"><value>全量扫描本机当前用户全部可卸载的 AppX 应用（含 OEM 厂商预装，已自动排除系统核心共享运行库）。</value></data>
+  <data name="Apps.ScopeDesc.CuratedSystem" xml:space="preserve"><value>管理系统预配置（Provisioned）应用：紫色表示新用户首次登录会自动安装，移除仅影响新用户且不可恢复。</value></data>
+  <data name="Apps.ScopeDesc.CuratedUser" xml:space="preserve"><value>管理 60 项精选内置应用与媒体扩展（绿色表示已安装可直接卸载，勾选卡片右上角可批量卸载）。</value></data>
+  <data name="Apps.SearchPlaceholder" xml:space="preserve"><value>搜索应用名称、功能说明或包名…</value></data>
+  <data name="Apps.SelectAll" xml:space="preserve"><value>全选可卸载项</value></data>
+  <data name="Apps.SelectTooltip" xml:space="preserve"><value>勾选以批量卸载或移除</value></data>
+  <data name="Apps.Status.Checking" xml:space="preserve"><value>检测中…</value></data>
+  <data name="Apps.Summary.All" xml:space="preserve"><value>共 {0} 项</value></data>
+  <data name="Apps.Summary.Filtered" xml:space="preserve"><value>显示 {0} / {1} 项</value></data>
+  <data name="Apps.Title" xml:space="preserve"><value>应用商店</value></data>
+  <data name="Apps.Uninstall" xml:space="preserve"><value>卸载</value></data>
+  <data name="Apps.View.AllLocal" xml:space="preserve"><value>本机全部应用（含 OEM）</value></data>
+  <data name="Apps.View.Curated" xml:space="preserve"><value>精选清单（60 项）</value></data>
+  <data name="Category.ActionDoneDefault" xml:space="preserve"><value>完成</value></data>
+  <data name="Category.AppliedDefault" xml:space="preserve"><value>已应用</value></data>
+  <data name="Category.ApplyButton" xml:space="preserve"><value>应用</value></data>
+  <data name="Category.Badge.Caution" xml:space="preserve"><value>需谨慎</value></data>
+  <data name="Category.Badge.RecommendOff" xml:space="preserve"><value>推荐关闭</value></data>
+  <data name="Category.Badge.RecommendOn" xml:space="preserve"><value>推荐开启</value></data>
+  <data name="Category.Effect.Immediate" xml:space="preserve"><value>立即生效</value></data>
+  <data name="Category.Effect.Reboot" xml:space="preserve"><value>需重启电脑</value></data>
+  <data name="Category.Effect.RestartExplorer" xml:space="preserve"><value>需重启资源管理器</value></data>
+  <data name="Category.Effect.SignOut" xml:space="preserve"><value>需注销后生效</value></data>
+  <data name="Category.ReadOnlyReason" xml:space="preserve"><value>此项为只读，仅反映系统当前状态。</value></data>
+  <data name="Category.Refresh" xml:space="preserve"><value>重新读取状态</value></data>
+  <data name="Category.RequiresOnReason" xml:space="preserve"><value>需先开启「{0}」。</value></data>
+  <data name="Category.Section.Actions" xml:space="preserve"><value>快捷操作</value></data>
+  <data name="Category.Section.Choices" xml:space="preserve"><value>选项设置</value></data>
+  <data name="Category.Section.Numerics" xml:space="preserve"><value>数值调节</value></data>
+  <data name="Category.UnknownState" xml:space="preserve"><value>无法读取当前状态</value></data>
+  <data name="Category.UnsupportedDefault" xml:space="preserve"><value>当前 Windows 版本不支持此项。</value></data>
+  <data name="Demo.BiosInfo" xml:space="preserve"><value>3057（2026-08-14）</value></data>
+  <data name="Demo.OsProductName" xml:space="preserve"><value>Windows 11 专业版</value></data>
+  <data name="Demo.Startup.Everything" xml:space="preserve"><value>Everything 搜索服务</value></data>
+  <data name="Dialog.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Dialog.Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Dialog.ConfirmTitle" xml:space="preserve"><value>请确认</value></data>
+  <data name="Dialog.Continue" xml:space="preserve"><value>继续</value></data>
+  <data name="Dialog.Later" xml:space="preserve"><value>稍后</value></data>
+  <data name="Dialog.Reboot.Body" xml:space="preserve"><value>重启将立即关闭所有正在运行的程序。请先保存未保存的工作，确定现在重启吗？</value></data>
+  <data name="Dialog.Reboot.Primary" xml:space="preserve"><value>立即重启</value></data>
+  <data name="Dialog.Reboot.Title" xml:space="preserve"><value>确认重启电脑</value></data>
+  <data name="Dialog.SignOut.Body" xml:space="preserve"><value>注销将关闭当前所有打开的应用窗口。请先保存未保存的工作，确定现在注销吗？</value></data>
+  <data name="Dialog.SignOut.Primary" xml:space="preserve"><value>立即注销</value></data>
+  <data name="Dialog.SignOut.Title" xml:space="preserve"><value>确认注销</value></data>
+  <data name="Edge.Dialog.DisableUpdateBody" xml:space="preserve"><value>此操作将强制结束并删除 Edge 更新服务、相关计划任务以及 EdgeUpdate / EdgeCore 目录。
+
+该操作不可直接撤销，后续如需恢复自动更新需要重新安装 Edge。确定继续吗？</value></data>
+  <data name="Edge.Dialog.DisableUpdatePrimary" xml:space="preserve"><value>继续禁用</value></data>
+  <data name="Edge.Dialog.DisableUpdateTitle" xml:space="preserve"><value>确认禁止 Edge 自动更新</value></data>
+  <data name="Edge.Dialog.UninstallWv2Body" xml:space="preserve"><value>卸载全局 WebView2 运行时后，Windows 小组件及依赖 WebView2 的第三方应用可能无法正常工作（可随时在本页重新安装）。确定卸载吗？</value></data>
+  <data name="Edge.Dialog.UninstallWv2Primary" xml:space="preserve"><value>确定卸载</value></data>
+  <data name="Edge.Dialog.UninstallWv2Title" xml:space="preserve"><value>确认卸载全局 WebView2</value></data>
+  <data name="Edge.DisableAutoUpdate" xml:space="preserve"><value>禁止 Edge 自动更新</value></data>
+  <data name="Edge.DisableAutoUpdateHint" xml:space="preserve"><value>移除 EdgeUpdate 服务与后台更新计划任务（不可逆操作，如需恢复自动更新需重新运行安装程序）。</value></data>
+  <data name="Edge.InstallOrUpdate" xml:space="preserve"><value>安装 / 更新</value></data>
+  <data name="Edge.Msg.DisabledAutoUpdate" xml:space="preserve"><value>已删除 Edge 更新服务与计划任务。</value></data>
+  <data name="Edge.Msg.InstallBeta" xml:space="preserve"><value>已启动 Edge Beta 安装程序。</value></data>
+  <data name="Edge.Msg.InstallCanary" xml:space="preserve"><value>已启动 Edge Canary 安装程序。</value></data>
+  <data name="Edge.Msg.InstallDev" xml:space="preserve"><value>已启动 Edge Dev 安装程序。</value></data>
+  <data name="Edge.Msg.InstallStable" xml:space="preserve"><value>已启动 Edge（稳定版）安装程序。</value></data>
+  <data name="Edge.Msg.InstallWebView2" xml:space="preserve"><value>已启动 WebView2 运行时安装程序。</value></data>
+  <data name="Edge.Msg.WebView2NotFound" xml:space="preserve"><value>未检测到全局 WebView2 运行时。</value></data>
+  <data name="Edge.Msg.WebView2Removed" xml:space="preserve"><value>已卸载全局 WebView2 运行时。</value></data>
+  <data name="Edge.PoliciesSubtitle" xml:space="preserve"><value>修改后重启 Edge 生效；浏览器设置页出现“由您的组织管理”属于本地组策略生效的正常提示。</value></data>
+  <data name="Edge.Policy.Disabled" xml:space="preserve"><value>已通过策略关闭「{0}」，重启 Edge 后生效。</value></data>
+  <data name="Edge.Policy.Failed" xml:space="preserve"><value>修改「{0}」失败：{1}</value></data>
+  <data name="Edge.Policy.Restored" xml:space="preserve"><value>已恢复「{0}」为默认启用状态，重启 Edge 后生效。</value></data>
+  <data name="Edge.Refresh" xml:space="preserve"><value>刷新状态</value></data>
+  <data name="Edge.Row.Beta" xml:space="preserve"><value>Edge Beta</value></data>
+  <data name="Edge.Row.Canary" xml:space="preserve"><value>Edge Canary</value></data>
+  <data name="Edge.Row.Dev" xml:space="preserve"><value>Edge Dev</value></data>
+  <data name="Edge.Row.GlobalWebView2" xml:space="preserve"><value>全局 WebView2</value></data>
+  <data name="Edge.Row.Stable" xml:space="preserve"><value>Edge 稳定版</value></data>
+  <data name="Edge.Row.UserWebView2" xml:space="preserve"><value>当前用户 WebView2</value></data>
+  <data name="Edge.Section.Channels" xml:space="preserve"><value>浏览器通道与运行时</value></data>
+  <data name="Edge.Section.Policies" xml:space="preserve"><value>Edge 可逆精简策略</value></data>
+  <data name="Edge.Subtitle" xml:space="preserve"><value>安装或更新各通道 Microsoft Edge 与 WebView2 运行时，或通过官方组策略精简 Edge 干扰功能（全部策略开关均可逆）。</value></data>
+  <data name="Edge.Title" xml:space="preserve"><value>Edge 管理</value></data>
+  <data name="Edge.Uninstall" xml:space="preserve"><value>卸载</value></data>
+  <data name="Health.Btn.CheckHealth" xml:space="preserve"><value>快速检查映像健康（DISM）</value></data>
+  <data name="Health.Btn.RestoreHealth" xml:space="preserve"><value>在线修复系统映像（DISM）</value></data>
+  <data name="Health.Btn.SfcScan" xml:space="preserve"><value>扫描并修复系统文件（SFC）</value></data>
+  <data name="Health.Busy.CheckHealth" xml:space="preserve"><value>正在检查系统映像健康状态（DISM /CheckHealth）…</value></data>
+  <data name="Health.Busy.Cleaning" xml:space="preserve"><value>正在执行安全清理…</value></data>
+  <data name="Health.Busy.RestoreHealth" xml:space="preserve"><value>正在修复系统映像（DISM /RestoreHealth，可能需要数分钟）…</value></data>
+  <data name="Health.Busy.Scanning" xml:space="preserve"><value>正在扫描可清理缓存大小…</value></data>
+  <data name="Health.Busy.Sfc" xml:space="preserve"><value>正在扫描并修复受保护的系统文件（sfc /scannow，可能需要数分钟）…</value></data>
+  <data name="Health.CleanException" xml:space="preserve"><value>清理过程发生异常：{0}</value></data>
+  <data name="Health.CleanSelected" xml:space="preserve"><value>清理所选项目</value></data>
+  <data name="Health.ClearLog" xml:space="preserve"><value>清空输出</value></data>
+  <data name="Health.Desc.CheckHealth" xml:space="preserve"><value>运行 DISM /CheckHealth，几秒内快速检测系统组件存储是否存在损坏标记。</value></data>
+  <data name="Health.Desc.RestoreHealth" xml:space="preserve"><value>运行 DISM /RestoreHealth，通过 Windows 更新在线修复底层系统映像（耗时约 2–5 分钟）。</value></data>
+  <data name="Health.Desc.SfcScan" xml:space="preserve"><value>运行 sfc /scannow，校验并自动修复受保护的核心系统文件（建议在 DISM 修复后运行）。</value></data>
+  <data name="Health.Dialog.CleanBody" xml:space="preserve"><value>将清理以下 {0} 项缓存与过期组件（正在被占用的文件会自动跳过）：
+
+{1}</value></data>
+  <data name="Health.Dialog.CleanPrimary" xml:space="preserve"><value>开始清理</value></data>
+  <data name="Health.Dialog.CleanTitle" xml:space="preserve"><value>确认执行安全清理</value></data>
+  <data name="Health.Dialog.RestoreBody" xml:space="preserve"><value>将运行 DISM /Online /Cleanup-Image /RestoreHealth，需要联网从 Windows 更新获取健康文件，过程通常持续 2–5 分钟且期间不要关闭程序。确定开始吗？</value></data>
+  <data name="Health.Dialog.RestorePrimary" xml:space="preserve"><value>开始修复</value></data>
+  <data name="Health.Dialog.RestoreTitle" xml:space="preserve"><value>确认执行 DISM 系统映像修复</value></data>
+  <data name="Health.Dialog.SfcBody" xml:space="preserve"><value>将运行 sfc /scannow 校验并修复受保护的系统文件，过程通常持续数分钟。确定开始吗？</value></data>
+  <data name="Health.Dialog.SfcPrimary" xml:space="preserve"><value>开始扫描</value></data>
+  <data name="Health.Dialog.SfcTitle" xml:space="preserve"><value>确认执行 SFC 系统文件扫描</value></data>
+  <data name="Health.LogExpanderHeader" xml:space="preserve"><value>实时命令输出（仅本次会话内存显示，不写入本地日志文件）</value></data>
+  <data name="Health.NotScanned" xml:space="preserve"><value>尚未扫描</value></data>
+  <data name="Health.Rescan" xml:space="preserve"><value>重新扫描空间</value></data>
+  <data name="Health.ScannedSummary" xml:space="preserve"><value>可即时清理缓存约 {0}（不含 WinSxS）</value></data>
+  <data name="Health.Section.Cleanup" xml:space="preserve"><value>安全磁盘清理</value></data>
+  <data name="Health.Section.Repair" xml:space="preserve"><value>系统完整性检查与修复</value></data>
+  <data name="Health.SizeCalculating" xml:space="preserve"><value>计算中…</value></data>
+  <data name="Health.SizeOnDemand" xml:space="preserve"><value>按需计算</value></data>
+  <data name="Health.Subtitle" xml:space="preserve"><value>使用 Windows 原生 DISM / SFC 工具修复系统映像完整性，并安全清理临时文件与更新安装包缓存。</value></data>
+  <data name="Health.Title" xml:space="preserve"><value>健康与清理</value></data>
+  <data name="Nav.Advanced" xml:space="preserve"><value>高级设置</value></data>
+  <data name="Nav.Apps" xml:space="preserve"><value>应用商店</value></data>
+  <data name="Nav.Edge" xml:space="preserve"><value>Edge 管理</value></data>
+  <data name="Nav.Explorer" xml:space="preserve"><value>资源管理器</value></data>
+  <data name="Nav.Header.SystemTweaks" xml:space="preserve"><value>系统调整</value></data>
+  <data name="Nav.Header.Utilities" xml:space="preserve"><value>实用工具</value></data>
+  <data name="Nav.Health" xml:space="preserve"><value>健康与清理</value></data>
+  <data name="Nav.Language" xml:space="preserve"><value>语言：{0}</value></data>
+  <data name="Nav.Network" xml:space="preserve"><value>网络</value></data>
+  <data name="Nav.Overview" xml:space="preserve"><value>概览</value></data>
+  <data name="Nav.Performance" xml:space="preserve"><value>性能与远程</value></data>
+  <data name="Nav.Privacy" xml:space="preserve"><value>隐私</value></data>
+  <data name="Nav.Startup" xml:space="preserve"><value>开机启动项</value></data>
+  <data name="Nav.System" xml:space="preserve"><value>系统设置</value></data>
+  <data name="Nav.SystemInfo" xml:space="preserve"><value>系统信息</value></data>
+  <data name="Nav.Taskbar" xml:space="preserve"><value>任务栏</value></data>
+  <data name="Overview.ActivationDetecting" xml:space="preserve"><value>激活状态检测中…</value></data>
+  <data name="Overview.BuildSubtitle" xml:space="preserve"><value>内部版本 {0}  ·  {1}</value></data>
+  <data name="Overview.Card.Apps.Badge" xml:space="preserve"><value>{0}+ 应用</value></data>
+  <data name="Overview.Card.Apps.Desc" xml:space="preserve"><value>覆盖微软官方内置应用与本机 OEM 预装包扫描，支持双作用域与批量移除。</value></data>
+  <data name="Overview.Card.Apps.Title" xml:space="preserve"><value>应用商店与卸载</value></data>
+  <data name="Overview.Card.Explorer.Badge" xml:space="preserve"><value>{0} 项</value></data>
+  <data name="Overview.Card.Explorer.Desc" xml:space="preserve"><value>显示文件扩展名、切换经典右键菜单、去除小箭头并直达系统管理面板。</value></data>
+  <data name="Overview.Card.Explorer.Title" xml:space="preserve"><value>资源管理器与工具</value></data>
+  <data name="Overview.Card.Health.Badge" xml:space="preserve"><value>修复·清理</value></data>
+  <data name="Overview.Card.Health.Desc" xml:space="preserve"><value>调用原生 DISM / SFC 修复受损组件，安全清理临时缓存、更新包与 WinSxS。</value></data>
+  <data name="Overview.Card.Health.Title" xml:space="preserve"><value>健康与安全清理</value></data>
+  <data name="Overview.Card.Privacy.Badge" xml:space="preserve"><value>{0} 项</value></data>
+  <data name="Overview.Card.Privacy.Desc" xml:space="preserve"><value>一键关闭 Copilot、Recall 屏幕快照、锁屏推广卡片与后台诊断遥测上报。</value></data>
+  <data name="Overview.Card.Privacy.Title" xml:space="preserve"><value>AI 与隐私治理</value></data>
+  <data name="Overview.Card.Startup.Badge" xml:space="preserve"><value>3 类源</value></data>
+  <data name="Overview.Card.Startup.Desc" xml:space="preserve"><value>集中管理注册表 Run、启动文件夹与开机计划任务，与任务管理器原生同步。</value></data>
+  <data name="Overview.Card.Startup.Title" xml:space="preserve"><value>开机启动项管理</value></data>
+  <data name="Overview.Card.System.Badge" xml:space="preserve"><value>{0} 项</value></data>
+  <data name="Overview.Card.System.Desc" xml:space="preserve"><value>配置安全优先延迟更新、锁定大版本升级、阻止驱动覆盖与后台强制重启。</value></data>
+  <data name="Overview.Card.System.Title" xml:space="preserve"><value>系统更新与日常</value></data>
+  <data name="Overview.ElevatedReady" xml:space="preserve"><value>管理员权限已就绪</value></data>
+  <data name="Overview.HardwareLoading" xml:space="preserve"><value>正在读取处理器、内存、显卡与磁盘状态…</value></data>
+  <data name="Overview.HardwareUnavailable" xml:space="preserve"><value>硬件摘要暂不可用</value></data>
+  <data name="Overview.Link.Advanced" xml:space="preserve"><value>高级内核安全</value></data>
+  <data name="Overview.Link.Edge" xml:space="preserve"><value>Edge 浏览器管理</value></data>
+  <data name="Overview.Link.Network" xml:space="preserve"><value>网络修复与公共 DNS</value></data>
+  <data name="Overview.Link.Performance" xml:space="preserve"><value>性能、游戏与远程</value></data>
+  <data name="Overview.Link.Taskbar" xml:space="preserve"><value>任务栏与开始菜单</value></data>
+  <data name="Overview.LoadingOs" xml:space="preserve"><value>正在读取系统信息…</value></data>
+  <data name="Overview.MoreModules" xml:space="preserve"><value>更多模块：</value></data>
+  <data name="Overview.QuickSection" xml:space="preserve"><value>常用功能直达</value></data>
+  <data name="Overview.RamSummary" xml:space="preserve"><value>{0:0.#} GB 内存</value></data>
+  <data name="Overview.SecurityBadge" xml:space="preserve"><value>{0} · 安全启动：{1}</value></data>
+  <data name="Overview.SecurityDetecting" xml:space="preserve"><value>固件与安全启动检测中…</value></data>
+  <data name="Overview.Stat.AppsCaption" xml:space="preserve"><value>支持全量 AppX 扫描与批量卸载</value></data>
+  <data name="Overview.Stat.AppsValue" xml:space="preserve"><value>{0} 项精选商店应用</value></data>
+  <data name="Overview.Stat.EdgeCaption" xml:space="preserve"><value>多通道安装更新 · 策略全部可逆</value></data>
+  <data name="Overview.Stat.EdgeValue" xml:space="preserve"><value>{0} 项 Edge 精简策略</value></data>
+  <data name="Overview.Stat.ModeCaption" xml:space="preserve"><value>纯内存运行，不写本地配置</value></data>
+  <data name="Overview.Stat.ModeValue" xml:space="preserve"><value>绿色零残留</value></data>
+  <data name="Overview.Stat.SettingsCaption" xml:space="preserve"><value>{0} 开关 · {1} 选项 · {2} 数值 · {3} 操作</value></data>
+  <data name="Overview.Stat.SettingsValue" xml:space="preserve"><value>{0} 项系统设置</value></data>
+  <data name="Overview.Subtitle" xml:space="preserve"><value>一站式 Windows 10 / 11 系统设置、隐私治理、应用卸载与健康维护中心。</value></data>
+  <data name="Overview.SysDriveSummary" xml:space="preserve"><value>系统盘 {0} 可用 {1:0.0} / {2:0.0} GB</value></data>
+  <data name="Overview.Title" xml:space="preserve"><value>概览</value></data>
+  <data name="Overview.TpmBadge" xml:space="preserve"><value>TPM：{0}</value></data>
+  <data name="Overview.TpmDetecting" xml:space="preserve"><value>TPM 检测中…</value></data>
+  <data name="Overview.UnelevatedWarn" xml:space="preserve"><value>未提权运行（部分功能受限）</value></data>
+  <data name="Overview.ViewHardwareBtn" xml:space="preserve"><value>硬件详情与复制</value></data>
+  <data name="Pending.Reboot" xml:space="preserve"><value>立即重启电脑</value></data>
+  <data name="Pending.RestartExplorer" xml:space="preserve"><value>重启文件资源管理器</value></data>
+  <data name="Pending.SignOut" xml:space="preserve"><value>注销重新登录</value></data>
+  <data name="Pending.Summary.ExplorerOnly" xml:space="preserve"><value>有 {0} 项更改需要重启文件资源管理器后生效。</value></data>
+  <data name="Pending.Summary.RebootAndExplorer" xml:space="preserve"><value>有 {0} 项更改尚未生效（含需重启电脑的设置）。可先重启资源管理器预览部分效果，或在方便时重启电脑。</value></data>
+  <data name="Pending.Summary.RebootOnly" xml:space="preserve"><value>有 {0} 项更改需要重启电脑后生效。</value></data>
+  <data name="Pending.Summary.SignOutAndExplorer" xml:space="preserve"><value>有 {0} 项更改尚未生效（含需注销的设置）。可先重启资源管理器预览部分效果，或注销重新登录。</value></data>
+  <data name="Pending.Summary.SignOutOnly" xml:space="preserve"><value>有 {0} 项更改需要注销并重新登录后生效。</value></data>
+  <data name="Pending.Title" xml:space="preserve"><value>存在待生效的更改</value></data>
+  <data name="Search.Edge.Keywords" xml:space="preserve"><value>Edge Stable Beta Dev Canary WebView2 浏览器 更新</value></data>
+  <data name="Search.Edge.Title" xml:space="preserve"><value>Edge 安装与更新 / WebView2 管理</value></data>
+  <data name="Search.EdgeDisable.Keywords" xml:space="preserve"><value>Edge 自动更新 禁止 EdgeUpdate</value></data>
+  <data name="Search.EdgeDisable.Title" xml:space="preserve"><value>禁止 Edge 自动更新</value></data>
+  <data name="Search.EdgePolicyPage" xml:space="preserve"><value>Edge 管理 · 精简策略</value></data>
+  <data name="Search.HealthClean.Keywords" xml:space="preserve"><value>清理 缓存 临时文件 Temp 更新缓存 SoftwareDistribution 传递优化 WinSxS 空间</value></data>
+  <data name="Search.HealthClean.Title" xml:space="preserve"><value>安全磁盘清理（临时文件 / 更新缓存 / WinSxS）</value></data>
+  <data name="Search.HealthRepair.Keywords" xml:space="preserve"><value>DISM SFC scannow RestoreHealth CheckHealth 系统修复 完整性 健康</value></data>
+  <data name="Search.HealthRepair.Title" xml:space="preserve"><value>系统完整性修复（DISM / SFC）</value></data>
+  <data name="Search.Overview.Keywords" xml:space="preserve"><value>概览 首页 仪表盘 状态 快捷入口 overview home dashboard</value></data>
+  <data name="Search.Overview.Title" xml:space="preserve"><value>概览首页与快捷入口</value></data>
+  <data name="Search.Startup.Keywords" xml:space="preserve"><value>开机启动项 自启 Run 启动文件夹 计划任务 StartupApproved 任务管理器 startup</value></data>
+  <data name="Search.Startup.Title" xml:space="preserve"><value>开机启动项管理（注册表 / 启动文件夹 / 计划任务）</value></data>
+  <data name="Search.SysInfo.Keywords" xml:space="preserve"><value>系统信息 硬件 CPU 处理器 主板 BIOS UEFI 安全启动 Secure Boot TPM 激活 安装日期 内存 显卡 GPU 硬盘 分区 复制配置</value></data>
+  <data name="Search.SysInfo.Title" xml:space="preserve"><value>系统版本、安全状态与硬件配置信息</value></data>
+  <data name="Startup.Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Startup.Dialog.DeleteBody" xml:space="preserve"><value>确定要永久删除开机启动项「{0}」（{1}）吗？
+
+如果只是想暂时禁止其开机自启，建议直接关闭右侧开关（随时可恢复）；删除操作无法直接撤销。</value></data>
+  <data name="Startup.Dialog.DeletePrimary" xml:space="preserve"><value>永久删除</value></data>
+  <data name="Startup.Dialog.DeleteTitle" xml:space="preserve"><value>确认删除启动项</value></data>
+  <data name="Startup.EmptyResult" xml:space="preserve"><value>没有匹配当前筛选条件的开机启动项。</value></data>
+  <data name="Startup.Filter.All" xml:space="preserve"><value>全部来源</value></data>
+  <data name="Startup.Filter.Folder" xml:space="preserve"><value>启动文件夹</value></data>
+  <data name="Startup.Filter.Registry" xml:space="preserve"><value>注册表 Run</value></data>
+  <data name="Startup.Filter.Task" xml:space="preserve"><value>计划任务</value></data>
+  <data name="Startup.LoadError" xml:space="preserve"><value>读取启动项失败：{0}</value></data>
+  <data name="Startup.OpenLocation" xml:space="preserve"><value>打开位置</value></data>
+  <data name="Startup.Refresh" xml:space="preserve"><value>刷新列表</value></data>
+  <data name="Startup.SearchPlaceholder" xml:space="preserve"><value>搜索启动项名称、来源或命令行路径…</value></data>
+  <data name="Startup.Subtitle" xml:space="preserve"><value>管理注册表 Run、启动文件夹以及开机/登录计划任务。启用/禁用采用系统原生 StartupApproved 机制，与任务管理器同步且随时可逆。</value></data>
+  <data name="Startup.Summary.All" xml:space="preserve"><value>共 {0} 项</value></data>
+  <data name="Startup.Summary.Filtered" xml:space="preserve"><value>显示 {0} / {1} 项</value></data>
+  <data name="Startup.Title" xml:space="preserve"><value>开机启动项</value></data>
+  <data name="Startup.Toggle.Disabled" xml:space="preserve"><value>已禁用开机启动项「{0}」（与任务管理器同步，可随时重新开启）。</value></data>
+  <data name="Startup.Toggle.Enabled" xml:space="preserve"><value>已启用开机启动项「{0}」。</value></data>
+  <data name="Subtitle.Advanced" xml:space="preserve"><value>虚拟化防护与启动级安全缓解开关，多数需重启生效，修改前请阅读说明。</value></data>
+  <data name="Subtitle.Explorer" xml:space="preserve"><value>文件资源管理器的显示方式、右键菜单风格与常用系统工具快速入口。</value></data>
+  <data name="Subtitle.Network" xml:space="preserve"><value>TCP 拥塞控制、活动网卡公共 DNS 一键切换与网络栈故障修复。</value></data>
+  <data name="Subtitle.Performance" xml:space="preserve"><value>系统休眠、SysMain 内存管理、电源游戏优化与远程桌面连接。</value></data>
+  <data name="Subtitle.Privacy" xml:space="preserve"><value>Windows 11 AI 功能、系统广告推广推送、诊断遥测与搜索追踪治理。</value></data>
+  <data name="Subtitle.System" xml:space="preserve"><value>Windows 更新延迟、大版本锁定、驱动覆盖、系统还原与后台诊断服务。</value></data>
+  <data name="Subtitle.Taskbar" xml:space="preserve"><value>任务栏按钮、对齐方式、时钟秒数显示与开始菜单布局比例。</value></data>
+  <data name="SysInfo.Card.OsAndLicense" xml:space="preserve"><value>操作系统与授权</value></data>
+  <data name="SysInfo.Card.SecurityAndEnv" xml:space="preserve"><value>固件安全与运行环境</value></data>
+  <data name="SysInfo.CopiedMessage" xml:space="preserve"><value>系统与硬件配置摘要已复制到剪贴板。</value></data>
+  <data name="SysInfo.CopySummary" xml:space="preserve"><value>一键复制配置摘要</value></data>
+  <data name="SysInfo.DiskTotalSummary" xml:space="preserve"><value>共 {0} 块硬盘，总容量约 {1:0} GB</value></data>
+  <data name="SysInfo.DriveDetail" xml:space="preserve"><value>可用 {0:0.0} GB / 共 {1:0.0} GB（已用 {2:0.#}%）</value></data>
+  <data name="SysInfo.ElevatedNo" xml:space="preserve"><value>未提权（部分功能不可用）</value></data>
+  <data name="SysInfo.ElevatedYes" xml:space="preserve"><value>已以管理员身份运行</value></data>
+  <data name="SysInfo.Field.Activation" xml:space="preserve"><value>激活状态</value></data>
+  <data name="SysInfo.Field.Bios" xml:space="preserve"><value>BIOS</value></data>
+  <data name="SysInfo.Field.Board" xml:space="preserve"><value>主板</value></data>
+  <data name="SysInfo.Field.Build" xml:space="preserve"><value>内部版本号</value></data>
+  <data name="SysInfo.Field.Cpu" xml:space="preserve"><value>处理器</value></data>
+  <data name="SysInfo.Field.DiskSummary" xml:space="preserve"><value>硬盘汇总</value></data>
+  <data name="SysInfo.Field.Disks" xml:space="preserve"><value>物理硬盘</value></data>
+  <data name="SysInfo.Field.Edition" xml:space="preserve"><value>版本标识</value></data>
+  <data name="SysInfo.Field.Elevation" xml:space="preserve"><value>运行权限</value></data>
+  <data name="SysInfo.Field.Firmware" xml:space="preserve"><value>引导模式</value></data>
+  <data name="SysInfo.Field.Gpus" xml:space="preserve"><value>显卡适配器</value></data>
+  <data name="SysInfo.Field.InstallDate" xml:space="preserve"><value>安装日期</value></data>
+  <data name="SysInfo.Field.LogicalCpus" xml:space="preserve"><value>逻辑处理器</value></data>
+  <data name="SysInfo.Field.MachineName" xml:space="preserve"><value>计算机名</value></data>
+  <data name="SysInfo.Field.MemSticks" xml:space="preserve"><value>内存条插槽明细</value></data>
+  <data name="SysInfo.Field.MemSummary" xml:space="preserve"><value>内存汇总</value></data>
+  <data name="SysInfo.Field.Os" xml:space="preserve"><value>操作系统</value></data>
+  <data name="SysInfo.Field.SecureBoot" xml:space="preserve"><value>安全启动</value></data>
+  <data name="SysInfo.Field.SystemDir" xml:space="preserve"><value>系统目录</value></data>
+  <data name="SysInfo.Field.Tpm" xml:space="preserve"><value>安全芯片 (TPM)</value></data>
+  <data name="SysInfo.Field.Version" xml:space="preserve"><value>功能版本</value></data>
+  <data name="SysInfo.Field.Volumes" xml:space="preserve"><value>固定分区空间</value></data>
+  <data name="SysInfo.GpuItem" xml:space="preserve"><value>{0}（驱动 {1}）</value></data>
+  <data name="SysInfo.LogicalCpuCount" xml:space="preserve"><value>{0} 逻辑处理器</value></data>
+  <data name="SysInfo.MemSlotsSummary" xml:space="preserve"><value>共 {0:0.#} GB（{1} / {2} 插槽）</value></data>
+  <data name="SysInfo.MemSticksSummary" xml:space="preserve"><value>共 {0:0.#} GB，{1} 根内存条</value></data>
+  <data name="SysInfo.Reading" xml:space="preserve"><value>读取中…</value></data>
+  <data name="SysInfo.Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="SysInfo.Section.Hardware" xml:space="preserve"><value>硬件配置与分区空间</value></data>
+  <data name="SysInfo.Subtitle" xml:space="preserve"><value>查看当前 Windows 版本、授权与固件安全状态（UEFI / 安全启动 / TPM）及硬件明细。</value></data>
+  <data name="SysInfo.Title" xml:space="preserve"><value>系统信息</value></data>
+  <data name="SysInfo.WindowsAbout" xml:space="preserve"><value>系统关于…</value></data>
+  <data name="Update.BannerAction" xml:space="preserve"><value>查看并更新</value></data>
+  <data name="Update.BannerMessage" xml:space="preserve"><value>当前版本 v{0} → 最新版本 {1}（{2}）。支持查看更新日志并在校验 SHA-256 后自动更新重启。</value></data>
+  <data name="Update.BannerTitle" xml:space="preserve"><value>发现新版本 {0}</value></data>
+  <data name="Update.CheckButton" xml:space="preserve"><value>检查更新</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>正在检查更新…</value></data>
+  <data name="Update.Dialog.Applying" xml:space="preserve"><value>SHA-256 校验通过！正在退出并自动替换重启…</value></data>
+  <data name="Update.Dialog.AssetMeta" xml:space="preserve"><value>官方安装包：{0}（约 {1}） · SHA-256 校验就绪</value></data>
+  <data name="Update.Dialog.AssetMissing" xml:space="preserve"><value>未在本次发布中找到匹配当前形态的官方安装包或 SHA-256 摘要，请点击下方按钮前往 GitHub 手动下载。</value></data>
+  <data name="Update.Dialog.CancelDownload" xml:space="preserve"><value>取消下载</value></data>
+  <data name="Update.Dialog.Cancelled" xml:space="preserve"><value>已取消下载更新。</value></data>
+  <data name="Update.Dialog.ChangelogHeader" xml:space="preserve"><value>更新内容</value></data>
+  <data name="Update.Dialog.DownloadAndUpdate" xml:space="preserve"><value>下载并自动更新重启</value></data>
+  <data name="Update.Dialog.DownloadingProgress" xml:space="preserve"><value>{0}  {1} / {2}（{3:0}%）</value></data>
+  <data name="Update.Dialog.LaunchScriptFail" xml:space="preserve"><value>启动自动替换脚本失败，请点击“浏览器打开发布页”手动更新。</value></data>
+  <data name="Update.Dialog.ManualDownload" xml:space="preserve"><value>浏览器打开发布页</value></data>
+  <data name="Update.Dialog.NoNotes" xml:space="preserve"><value>暂无更新说明，可前往 GitHub 发布页查看完整变更记录。</value></data>
+  <data name="Update.Dialog.NotWritable" xml:space="preserve"><value>当前程序所在目录不可写入（{0}），无法自动替换。请前往 GitHub 发布页手动下载覆盖。</value></data>
+  <data name="Update.Dialog.Summary" xml:space="preserve"><value>当前版本：v{0}  →  最新版本：{1}  ·  当前形态：{2}</value></data>
+  <data name="Update.Dialog.Title" xml:space="preserve"><value>发现新版本 {0}</value></data>
+  <data name="Update.Flavor.RuntimeDependent" xml:space="preserve"><value>精简运行时版</value></data>
+  <data name="Update.Flavor.Standalone" xml:space="preserve"><value>独立自包含版</value></data>
+  <data name="Update.OpenReleasePage" xml:space="preserve"><value>打开发布页</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>当前已是最新版本 v{0}。</value></data>
+</root>

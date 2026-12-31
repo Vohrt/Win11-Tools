@@ -19,20 +19,20 @@
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0" ColumnDefinitions="*,Auto" ColumnSpacing="16">
                 <StackPanel Grid.Column="0">
-                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="健康与清理" />
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind L('Health.Title')}" />
                     <TextBlock
                         Margin="0,4,0,0"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource BodyTextBlockStyle}"
                         TextWrapping="Wrap"
-                        Text="使用 Windows 原生 DISM / SFC 工具修复系统映像完整性，并安全清理临时文件与更新安装包缓存。" />
+                        Text="{x:Bind L('Health.Subtitle')}" />
                 </StackPanel>
                 <Button
                     Grid.Column="1"
                     VerticalAlignment="Top"
                     IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                     Command="{x:Bind ViewModel.ScanCleanupCommand}"
-                    Content="重新扫描空间" />
+                    Content="{x:Bind L('Health.Rescan')}" />
             </Grid>
         </Grid>
 
@@ -70,7 +70,7 @@
                         Margin="2,0,0,0"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource BodyStrongTextBlockStyle}"
-                        Text="系统完整性检查与修复" />
+                        Text="{x:Bind L('Health.Section.Repair')}" />
 
                     <Border
                         Padding="14,12"
@@ -79,52 +79,52 @@
                         BorderThickness="1"
                         CornerRadius="8">
                         <StackPanel Spacing="8">
-                            <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
+                            <Grid ColumnDefinitions="235,*" ColumnSpacing="14">
                                 <Button
                                     Grid.Column="0"
                                     HorizontalAlignment="Stretch"
                                     IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                                     Click="OnCheckHealthClick"
-                                    Content="快速检查映像健康（DISM）" />
+                                    Content="{x:Bind L('Health.Btn.CheckHealth')}" />
                                 <TextBlock
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     TextWrapping="Wrap"
-                                    Text="运行 DISM /CheckHealth，几秒内快速检测系统组件存储是否存在损坏标记。" />
+                                    Text="{x:Bind L('Health.Desc.CheckHealth')}" />
                             </Grid>
 
-                            <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
+                            <Grid ColumnDefinitions="235,*" ColumnSpacing="14">
                                 <Button
                                     Grid.Column="0"
                                     HorizontalAlignment="Stretch"
                                     IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                                     Click="OnRestoreHealthClick"
-                                    Content="在线修复系统映像（DISM）" />
+                                    Content="{x:Bind L('Health.Btn.RestoreHealth')}" />
                                 <TextBlock
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     TextWrapping="Wrap"
-                                    Text="运行 DISM /RestoreHealth，通过 Windows 更新在线修复底层系统映像（耗时约 2–5 分钟）。" />
+                                    Text="{x:Bind L('Health.Desc.RestoreHealth')}" />
                             </Grid>
 
-                            <Grid ColumnDefinitions="220,*" ColumnSpacing="14">
+                            <Grid ColumnDefinitions="235,*" ColumnSpacing="14">
                                 <Button
                                     Grid.Column="0"
                                     HorizontalAlignment="Stretch"
                                     IsEnabled="{x:Bind ViewModel.IsIdle, Mode=OneWay}"
                                     Click="OnSfcScanClick"
-                                    Content="扫描并修复系统文件（SFC）" />
+                                    Content="{x:Bind L('Health.Btn.SfcScan')}" />
                                 <TextBlock
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     TextWrapping="Wrap"
-                                    Text="运行 sfc /scannow，校验并自动修复受保护的核心系统文件（建议在 DISM 修复后运行）。" />
+                                    Text="{x:Bind L('Health.Desc.SfcScan')}" />
                             </Grid>
                         </StackPanel>
                     </Border>
@@ -135,7 +135,7 @@
                             Grid.Column="0"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             Style="{StaticResource BodyStrongTextBlockStyle}"
-                            Text="安全磁盘清理" />
+                            Text="{x:Bind L('Health.Section.Cleanup')}" />
                         <TextBlock
                             Grid.Column="1"
                             VerticalAlignment="Bottom"
@@ -185,14 +185,14 @@
                             Style="{StaticResource AccentButtonStyle}"
                             Click="OnCleanSelectedClick"
                             IsEnabled="{x:Bind ViewModel.CanClean, Mode=OneWay}"
-                            Content="清理所选项目" />
+                            Content="{x:Bind L('Health.CleanSelected')}" />
                     </StackPanel>
 
                     <!-- Ephemeral in-memory command output -->
                     <muxc:Expander
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Stretch"
-                        Header="实时命令输出（仅本次会话内存显示，不写入本地日志文件）"
+                        Header="{x:Bind L('Health.LogExpanderHeader')}"
                         IsExpanded="{x:Bind ViewModel.IsLogExpanded, Mode=TwoWay}">
                         <StackPanel Spacing="8">
                             <TextBox
@@ -208,7 +208,7 @@
                                 HorizontalAlignment="Right"
                                 Command="{x:Bind ViewModel.ClearLogCommand}"
                                 IsEnabled="{x:Bind ViewModel.HasOutputLog, Mode=OneWay}"
-                                Content="清空输出" />
+                                Content="{x:Bind L('Health.ClearLog')}" />
                         </StackPanel>
                     </muxc:Expander>
                 </StackPanel>

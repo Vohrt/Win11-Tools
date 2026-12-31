@@ -1,5 +1,6 @@
 using System.Runtime.Versioning;
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Tweaks;
 
 namespace Win11EasyConfig.Core.Features;
@@ -74,8 +75,8 @@ public sealed class SystemHealthService
         CancellationToken cancellationToken = default) =>
         RunRepairCommandAsync(
             "DISM.exe /Online /Cleanup-Image /CheckHealth",
-            "系统映像健康检查已完成。",
-            "系统映像健康检查失败",
+            CoreLocalization.Get("health.repair.checkOk"),
+            CoreLocalization.Get("health.repair.checkFail"),
             onOutputLine,
             cancellationToken);
 
@@ -84,8 +85,8 @@ public sealed class SystemHealthService
         CancellationToken cancellationToken = default) =>
         RunRepairCommandAsync(
             "DISM.exe /Online /Cleanup-Image /RestoreHealth",
-            "DISM 系统映像修复已完成。",
-            "DISM 系统映像修复失败",
+            CoreLocalization.Get("health.repair.restoreOk"),
+            CoreLocalization.Get("health.repair.restoreFail"),
             onOutputLine,
             cancellationToken);
 
@@ -94,32 +95,32 @@ public sealed class SystemHealthService
         CancellationToken cancellationToken = default) =>
         RunRepairCommandAsync(
             "sfc /scannow",
-            "SFC 系统文件扫描与修复已完成。",
-            "SFC 系统文件扫描失败",
+            CoreLocalization.Get("health.repair.sfcOk"),
+            CoreLocalization.Get("health.repair.sfcFail"),
             onOutputLine,
             cancellationToken);
 
     public IReadOnlyList<CleanupTargetInfo> ScanCleanupTargets() =>
     [
         new(CleanupTargetId.UserTemp,
-            "当前用户临时文件",
-            $"清理 {_userTempDir.TrimEnd('\\')} 中未占用的临时文件。",
+            CoreLocalization.Get("health.cleanup.userTemp.title"),
+            CoreLocalization.Format("health.cleanup.userTemp.desc", _userTempDir.TrimEnd('\\')),
             MeasureDirectoryBytes(_userTempDir)),
         new(CleanupTargetId.WindowsTemp,
-            "Windows 系统临时文件",
-            $"清理 {_windowsTempDir} 中的系统临时文件。",
+            CoreLocalization.Get("health.cleanup.winTemp.title"),
+            CoreLocalization.Format("health.cleanup.winTemp.desc", _windowsTempDir),
             MeasureDirectoryBytes(_windowsTempDir)),
         new(CleanupTargetId.WindowsUpdateCache,
-            "Windows 更新下载缓存",
-            "临时暂停更新服务并清空 SoftwareDistribution\\Download 下载缓存，清理后自动恢复服务。",
+            CoreLocalization.Get("health.cleanup.wuCache.title"),
+            CoreLocalization.Get("health.cleanup.wuCache.desc"),
             MeasureDirectoryBytes(_wuDownloadDir)),
         new(CleanupTargetId.DeliveryOptimizationCache,
-            "传递优化下载缓存",
-            "清理 Windows 更新 P2P 传递优化缓存。",
+            CoreLocalization.Get("health.cleanup.doCache.title"),
+            CoreLocalization.Get("health.cleanup.doCache.desc"),
             MeasureDirectoryBytes(_doCacheDir)),
         new(CleanupTargetId.WinSxSComponentCleanup,
-            "WinSxS 过期更新组件",
-            "通过 DISM /StartComponentCleanup 安全清理被新更新取代的旧组件备份（耗时约 1–3 分钟）。",
+            CoreLocalization.Get("health.cleanup.winSxS.title"),
+            CoreLocalization.Get("health.cleanup.winSxS.desc"),
             EstimatedBytes: 0,
             SizeUnknown: true)
     ];
@@ -131,7 +132,7 @@ public sealed class SystemHealthService
     {
         if (targets.Count == 0)
         {
-            return new CleanupRunResult(true, 0, "未选择任何清理项目。");
+            return new CleanupRunResult(true, 0, CoreLocalization.Get("health.cleanup.noneSelected"));
         }
 
         long totalFreed = 0;
@@ -145,22 +146,22 @@ public sealed class SystemHealthService
             switch (target)
             {
                 case CleanupTargetId.UserTemp:
-                    onOutputLine?.Invoke("正在清理当前用户临时文件…");
+                    onOutputLine?.Invoke(CoreLocalization.Get("health.cleanup.log.userTemp"));
                     totalFreed += ClearDirectorySafely(_userTempDir);
                     break;
 
                 case CleanupTargetId.WindowsTemp:
-                    onOutputLine?.Invoke("正在清理 Windows 系统临时文件…");
+                    onOutputLine?.Invoke(CoreLocalization.Get("health.cleanup.log.winTemp"));
                     totalFreed += ClearDirectorySafely(_windowsTempDir);
                     break;
 
                 case CleanupTargetId.WindowsUpdateCache:
-                    onOutputLine?.Invoke("正在清理 Windows 更新下载缓存…");
+                    onOutputLine?.Invoke(CoreLocalization.Get("health.cleanup.log.wuCache"));
                     totalFreed += await ClearWindowsUpdateCacheAsync(cancellationToken).ConfigureAwait(false);
                     break;
 
                 case CleanupTargetId.DeliveryOptimizationCache:
-                    onOutputLine?.Invoke("正在清理传递优化缓存…");
+                    onOutputLine?.Invoke(CoreLocalization.Get("health.cleanup.log.doCache"));
                     var beforeDo = MeasureDirectoryBytes(_doCacheDir);
                     await _runner.RunPowerShellAsync(
                         "Delete-DeliveryOptimizationCache -Force -ErrorAction SilentlyContinue",
@@ -174,7 +175,7 @@ public sealed class SystemHealthService
                     break;
 
                 case CleanupTargetId.WinSxSComponentCleanup:
-                    onOutputLine?.Invoke("正在运行 DISM WinSxS 过期组件清理…");
+                    onOutputLine?.Invoke(CoreLocalization.Get("health.cleanup.log.winSxS"));
                     var dism = await _runner.RunCmdAsync(
                         "DISM.exe /Online /Cleanup-Image /StartComponentCleanup",
                         line => EmitSanitizedLine(line, onOutputLine),
@@ -185,24 +186,24 @@ public sealed class SystemHealthService
                     }
                     else
                     {
-                        errors.Add($"WinSxS 清理退出码 {dism.ExitCode}");
+                        errors.Add(CoreLocalization.Format("health.cleanup.error.winSxSCode", dism.ExitCode));
                     }
                     break;
             }
         }
 
         var freedText = FormatBytes(totalFreed);
-        var winSxSNote = ranWinSxS ? "（已同步完成 WinSxS 过期组件清理）" : string.Empty;
+        var winSxSNote = ranWinSxS ? CoreLocalization.Get("health.cleanup.winSxSNote") : string.Empty;
 
         if (errors.Count == 0)
         {
-            return new CleanupRunResult(true, totalFreed, $"清理完成，已释放约 {freedText} 磁盘空间{winSxSNote}。");
+            return new CleanupRunResult(true, totalFreed, CoreLocalization.Format("health.cleanup.doneOk", freedText, winSxSNote));
         }
 
         return new CleanupRunResult(
             false,
             totalFreed,
-            $"清理已完成（释放约 {freedText}），但部分项目出错：{string.Join("；", errors)}。");
+            CoreLocalization.Format("health.cleanup.doneWithErrors", freedText, string.Join(CoreLocalization.Get("common.listSep"), errors)));
     }
 
     public static string FormatBytes(long bytes)
@@ -247,8 +248,8 @@ public sealed class SystemHealthService
             .LastOrDefault();
 
         return TweakApplyResult.Fail(string.IsNullOrEmpty(lastLine)
-            ? $"{failurePrefix}（退出码 {result.ExitCode}）。"
-            : $"{failurePrefix}（退出码 {result.ExitCode}）：{lastLine}");
+            ? CoreLocalization.Format("health.repair.failNoLine", failurePrefix, result.ExitCode)
+            : CoreLocalization.Format("health.repair.failWithLine", failurePrefix, result.ExitCode, lastLine));
     }
 
     private async Task<long> ClearWindowsUpdateCacheAsync(CancellationToken cancellationToken)

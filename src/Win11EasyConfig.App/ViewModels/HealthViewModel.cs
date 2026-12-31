@@ -17,7 +17,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public partial bool IsSelected { get; set; } = true;
 
     [ObservableProperty]
-    public partial string SizeText { get; set; } = "计算中…";
+    public partial string SizeText { get; set; } = AppLocalization.Get("Health.SizeCalculating");
 
     [ObservableProperty]
     public partial long EstimatedBytes { get; set; }
@@ -47,7 +47,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public void Update(CleanupTargetInfo info)
     {
         EstimatedBytes = info.EstimatedBytes;
-        SizeText = info.SizeUnknown ? "按需计算" : SystemHealthService.FormatBytes(info.EstimatedBytes);
+        SizeText = info.SizeUnknown
+            ? AppLocalization.Get("Health.SizeOnDemand")
+            : SystemHealthService.FormatBytes(info.EstimatedBytes);
     }
 }
 
@@ -77,7 +79,7 @@ public sealed partial class HealthViewModel : ObservableObject
     public partial InfoBarSeverity StatusSeverity { get; set; } = InfoBarSeverity.Informational;
 
     [ObservableProperty]
-    public partial string TotalScannedSummary { get; set; } = "尚未扫描";
+    public partial string TotalScannedSummary { get; set; } = AppLocalization.Get("Health.NotScanned");
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasOutputLog))]
@@ -113,7 +115,7 @@ public sealed partial class HealthViewModel : ObservableObject
         }
 
         IsBusy = true;
-        BusyText = "正在扫描可清理缓存大小…";
+        BusyText = AppLocalization.Get("Health.Busy.Scanning");
         try
         {
             var scanned = _launchOptions.UseDemoData
@@ -136,7 +138,7 @@ public sealed partial class HealthViewModel : ObservableObject
             }
 
             var totalBytes = scanned.Where(s => !s.SizeUnknown).Sum(s => s.EstimatedBytes);
-            TotalScannedSummary = $"可即时清理缓存约 {SystemHealthService.FormatBytes(totalBytes)}（不含 WinSxS）";
+            TotalScannedSummary = AppLocalization.Format("Health.ScannedSummary", SystemHealthService.FormatBytes(totalBytes));
             OnPropertyChanged(nameof(CanClean));
         }
         finally
@@ -147,13 +149,13 @@ public sealed partial class HealthViewModel : ObservableObject
     }
 
     public Task RunCheckHealthAsync() =>
-        RunRepairAsync("正在检查系统映像健康状态（DISM /CheckHealth）…", _health.CheckImageHealthAsync);
+        RunRepairAsync(AppLocalization.Get("Health.Busy.CheckHealth"), _health.CheckImageHealthAsync);
 
     public Task RunRestoreHealthAsync() =>
-        RunRepairAsync("正在修复系统映像（DISM /RestoreHealth，可能需要数分钟）…", _health.RestoreImageHealthAsync);
+        RunRepairAsync(AppLocalization.Get("Health.Busy.RestoreHealth"), _health.RestoreImageHealthAsync);
 
     public Task RunSfcScanAsync() =>
-        RunRepairAsync("正在扫描并修复受保护的系统文件（sfc /scannow，可能需要数分钟）…", _health.RunSfcScanAsync);
+        RunRepairAsync(AppLocalization.Get("Health.Busy.Sfc"), _health.RunSfcScanAsync);
 
     public IReadOnlyList<CleanupItemViewModel> GetSelectedCleanupItems() =>
         CleanupItems.Where(i => i.IsSelected).ToArray();
@@ -167,7 +169,7 @@ public sealed partial class HealthViewModel : ObservableObject
         }
 
         IsBusy = true;
-        BusyText = "正在执行安全清理…";
+        BusyText = AppLocalization.Get("Health.Busy.Cleaning");
         StatusMessage = null;
         ClearLog();
         IsLogExpanded = true;
@@ -184,7 +186,7 @@ public sealed partial class HealthViewModel : ObservableObject
         catch (Exception ex)
         {
             StatusSeverity = InfoBarSeverity.Error;
-            StatusMessage = $"清理过程发生异常：{ex.Message}";
+            StatusMessage = AppLocalization.Format("Health.CleanException", ex.Message);
         }
         finally
         {

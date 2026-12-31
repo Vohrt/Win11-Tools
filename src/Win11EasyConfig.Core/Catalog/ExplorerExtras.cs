@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Services;
 using Win11EasyConfig.Core.Settings;
@@ -98,16 +99,16 @@ internal static class ExplorerExtras
     {
         // --- Explorer maintenance ---
         yield return new ActionCommand("action.refreshIconCache", "刷新系统图标缓存", TweakCategory.Explorer, "资源管理器操作",
-            _ => { shell.RefreshIconCache(); return Task.FromResult(new TweakApplyResult(true, "已通知系统刷新图标缓存。")); });
+            _ => { shell.RefreshIconCache(); return Task.FromResult(new TweakApplyResult(true, CoreLocalization.Get("action.action.refreshIconCache.done"))); });
 
         yield return new ActionCommand("action.restartExplorer", "重启文件资源管理器", TweakCategory.Explorer, "资源管理器操作",
-            _ => { shell.RestartExplorer(); return Task.FromResult(new TweakApplyResult(true, "文件资源管理器已重启。")); })
+            _ => { shell.RestartExplorer(); return Task.FromResult(new TweakApplyResult(true, CoreLocalization.Get("action.action.restartExplorer.done"))); })
         {
             ConfirmationMessage = "确定要重启文件资源管理器吗？桌面与任务栏会短暂消失。"
         };
 
         yield return new ActionCommand("action.emptyRecycleBin", "清空回收站", TweakCategory.Explorer, "资源管理器操作",
-            _ => { shell.EmptyRecycleBin(); return Task.FromResult(new TweakApplyResult(true, "回收站已清空。")); })
+            _ => { shell.EmptyRecycleBin(); return Task.FromResult(new TweakApplyResult(true, CoreLocalization.Get("action.action.emptyRecycleBin.done"))); })
         {
             ConfirmationMessage = "确定要清空回收站吗？此操作无法撤销。",
             IsDestructive = true

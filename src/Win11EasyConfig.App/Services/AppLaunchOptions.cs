@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Features;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Services;
 
 namespace Win11EasyConfig.App.Services;
@@ -13,20 +14,31 @@ public sealed class AppLaunchOptions
 
     public bool UseDemoData { get; private init; }
 
+    public string? LanguageOverride { get; private init; }
+
     public string? CaptureScreenshotsDirectory { get; private init; }
 
+    public string? CapturePageFilter { get; private init; }
+
     public string? ExportCatalogMarkdownPath { get; private init; }
+
+    public string? ExportCatalogEnglishMarkdownPath { get; private init; }
 
     public bool IsScreenshotCaptureMode => !string.IsNullOrWhiteSpace(CaptureScreenshotsDirectory);
 
     public bool IsHeadlessCatalogExportOnly =>
-        !IsScreenshotCaptureMode && !string.IsNullOrWhiteSpace(ExportCatalogMarkdownPath);
+        !IsScreenshotCaptureMode
+        && (!string.IsNullOrWhiteSpace(ExportCatalogMarkdownPath)
+            || !string.IsNullOrWhiteSpace(ExportCatalogEnglishMarkdownPath));
 
     public static AppLaunchOptions Parse(string[] args)
     {
         var useDemo = false;
+        string? lang = null;
         string? captureDir = null;
+        string? capturePages = null;
         string? exportMd = null;
+        string? exportEnMd = null;
 
         for (var i = 0; i < args.Length; i++)
         {
@@ -35,23 +47,36 @@ public sealed class AppLaunchOptions
             {
                 useDemo = true;
             }
-            else if (string.Equals(arg, "--capture-screenshots", StringComparison.OrdinalIgnoreCase)
-                     && i + 1 < args.Length)
+            else if (string.Equals(arg, "--lang", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+            {
+                lang = args[++i];
+            }
+            else if (string.Equals(arg, "--capture-screenshots", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
             {
                 captureDir = args[++i];
             }
-            else if (string.Equals(arg, "--export-catalog-md", StringComparison.OrdinalIgnoreCase)
-                     && i + 1 < args.Length)
+            else if (string.Equals(arg, "--pages", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+            {
+                capturePages = args[++i];
+            }
+            else if (string.Equals(arg, "--export-catalog-md", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
             {
                 exportMd = args[++i];
+            }
+            else if (string.Equals(arg, "--export-catalog-md-en", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+            {
+                exportEnMd = args[++i];
             }
         }
 
         Current = new AppLaunchOptions
         {
             UseDemoData = useDemo,
+            LanguageOverride = lang,
             CaptureScreenshotsDirectory = captureDir,
-            ExportCatalogMarkdownPath = exportMd
+            CapturePageFilter = capturePages,
+            ExportCatalogMarkdownPath = exportMd,
+            ExportCatalogEnglishMarkdownPath = exportEnMd
         };
 
         return Current;
@@ -62,7 +87,7 @@ public sealed class AppLaunchOptions
         UpdateBuildRevision: 3476,
         EditionId: "Professional",
         DisplayVersion: "24H2",
-        ProductName: "Windows 11 专业版");
+        ProductName: AppLocalization.Get("Demo.OsProductName"));
 
     public static HardwareInfo CreateDemoHardwareInfo() => new(
         ProcessorName: "AMD Ryzen 7 7800X3D 8-Core Processor",
@@ -86,11 +111,11 @@ public sealed class AppLaunchOptions
             new(@"D:\", "Workspace", FreeGb: 1412.8, TotalGb: 2283.0)
         },
         Motherboard: "ASUS ROG STRIX B650E-F GAMING WIFI",
-        BiosInfo: "3057（2026-08-14）",
+        BiosInfo: AppLocalization.Get("Demo.BiosInfo"),
         FirmwareMode: "UEFI",
-        SecureBootStatus: "已启用",
-        TpmStatus: "已启用（TPM 2.0）",
-        ActivationStatus: "已激活（零售 / 数字许可）",
+        SecureBootStatus: CoreLocalization.Get("hw.status.enabled"),
+        TpmStatus: CoreLocalization.Format("hw.tpm.enabled", "TPM 2.0"),
+        ActivationStatus: CoreLocalization.Format("hw.activation.licensedChannel", CoreLocalization.Get("hw.activation.retail")),
         InstallDate: "2026-05-18 14:20");
 
     public static string DemoMachineName => "DESKTOP-WIN11PRO";
@@ -127,20 +152,25 @@ public sealed class AppLaunchOptions
 
     public static CleanupTargetInfo[] CreateDemoCleanupTargets() =>
     [
-        new(CleanupTargetId.UserTemp, "当前用户临时文件（%TEMP%）",
-            "清理当前账户下的应用运行临时文件；正在占用的文件会自动跳过。",
+        new(CleanupTargetId.UserTemp,
+            CoreLocalization.Get("health.cleanup.userTemp.title"),
+            CoreLocalization.Format("health.cleanup.userTemp.desc", @"%TEMP%"),
             673_710_080),
-        new(CleanupTargetId.WindowsTemp, "系统临时文件（Windows\\Temp）",
-            "清理系统级后台服务产生的临时缓存文件。",
+        new(CleanupTargetId.WindowsTemp,
+            CoreLocalization.Get("health.cleanup.winTemp.title"),
+            CoreLocalization.Format("health.cleanup.winTemp.desc", @"C:\Windows\Temp"),
             193_147_699),
-        new(CleanupTargetId.WindowsUpdateCache, "Windows 更新下载缓存（SoftwareDistribution\\Download）",
-            "自动暂停 Windows Update 服务、清空已下载的旧补丁安装包并恢复服务。",
+        new(CleanupTargetId.WindowsUpdateCache,
+            CoreLocalization.Get("health.cleanup.wuCache.title"),
+            CoreLocalization.Get("health.cleanup.wuCache.desc"),
             1_374_389_535),
-        new(CleanupTargetId.DeliveryOptimizationCache, "传递优化缓存（Delivery Optimization）",
-            "清空 Windows 更新传递优化在本地占用的分发缓存。",
+        new(CleanupTargetId.DeliveryOptimizationCache,
+            CoreLocalization.Get("health.cleanup.doCache.title"),
+            CoreLocalization.Get("health.cleanup.doCache.desc"),
             101_082_726),
-        new(CleanupTargetId.WinSxSComponentCleanup, "WinSxS 旧版组件存储（DISM /StartComponentCleanup）",
-            "调用系统原生 DISM 回收已被新补丁取代的旧系统组件版本（耗时约 1–3 分钟）。",
+        new(CleanupTargetId.WinSxSComponentCleanup,
+            CoreLocalization.Get("health.cleanup.winSxS.title"),
+            CoreLocalization.Get("health.cleanup.winSxS.desc"),
             0, SizeUnknown: true)
     ];
 
@@ -148,42 +178,48 @@ public sealed class AppLaunchOptions
     [
         new("RegistryLocalMachine:SecurityHealth", "SecurityHealth",
             @"%windir%\system32\SecurityHealthSystray.exe",
-            StartupSourceKind.RegistryLocalMachine, "系统注册表（64 位）",
+            StartupSourceKind.RegistryLocalMachine,
+            StartupService.GetSourceLabel(StartupSourceKind.RegistryLocalMachine),
             @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
             @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
             IsEnabled: true,
             TargetPath: @"C:\Windows\System32\SecurityHealthSystray.exe"),
         new("RegistryCurrentUser:OneDrive", "OneDrive",
             "\"C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe\" /background",
-            StartupSourceKind.RegistryCurrentUser, "当前用户注册表",
+            StartupSourceKind.RegistryCurrentUser,
+            StartupService.GetSourceLabel(StartupSourceKind.RegistryCurrentUser),
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run",
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
             IsEnabled: false,
             TargetPath: @"C:\Program Files\Microsoft OneDrive\OneDrive.exe"),
         new("RegistryCurrentUser:MicrosoftEdgeAutoLaunch", "MicrosoftEdgeAutoLaunch",
             "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --no-startup-window",
-            StartupSourceKind.RegistryCurrentUser, "当前用户注册表",
+            StartupSourceKind.RegistryCurrentUser,
+            StartupService.GetSourceLabel(StartupSourceKind.RegistryCurrentUser),
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run",
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
             IsEnabled: false,
             TargetPath: @"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
         new("RegistryCurrentUser:PowerToys", "PowerToys.AlwaysOnTop",
             "\"C:\\Program Files\\PowerToys\\PowerToys.exe\" --start-minimized",
-            StartupSourceKind.RegistryCurrentUser, "当前用户注册表",
+            StartupSourceKind.RegistryCurrentUser,
+            StartupService.GetSourceLabel(StartupSourceKind.RegistryCurrentUser),
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run",
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
             IsEnabled: true,
             TargetPath: @"C:\Program Files\PowerToys\PowerToys.exe"),
-        new("StartupFolderUser:Everything.lnk", "Everything 搜索服务",
+        new("StartupFolderUser:Everything.lnk", AppLocalization.Get("Demo.Startup.Everything"),
             @"C:\Users\Public\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Everything.lnk",
-            StartupSourceKind.StartupFolderUser, "当前用户启动文件夹",
+            StartupSourceKind.StartupFolderUser,
+            StartupService.GetSourceLabel(StartupSourceKind.StartupFolderUser),
             @"C:\Users\Public\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Everything.lnk",
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder",
             IsEnabled: true,
             TargetPath: @"C:\Program Files\Everything\Everything.exe"),
         new("ScheduledTask:\\GoogleUpdateTaskMachineUA", "GoogleUpdateTaskMachineCore",
             "\"C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe\" /c",
-            StartupSourceKind.ScheduledTask, "开机/登录计划任务",
+            StartupSourceKind.ScheduledTask,
+            StartupService.GetSourceLabel(StartupSourceKind.ScheduledTask),
             @"\GoogleUpdateTaskMachineCore",
             ApprovalKeyPath: null,
             IsEnabled: false,

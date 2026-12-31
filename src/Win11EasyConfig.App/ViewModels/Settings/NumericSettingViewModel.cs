@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Settings;
 
@@ -44,12 +45,14 @@ public sealed partial class NumericSettingViewModel : SettingItemViewModel
 
     public int Maximum => _numeric.Maximum;
 
+    public string ApplyButtonText => AppLocalization.Get("Category.ApplyButton");
+
     public string EffectLabel => _numeric.Effect switch
     {
-        EffectScope.RestartExplorer => "需重启资源管理器",
-        EffectScope.SignOut => "需注销后生效",
-        EffectScope.Reboot => "需重启电脑",
-        _ => "立即生效"
+        EffectScope.RestartExplorer => AppLocalization.Get("Category.Effect.RestartExplorer"),
+        EffectScope.SignOut => AppLocalization.Get("Category.Effect.SignOut"),
+        EffectScope.Reboot => AppLocalization.Get("Category.Effect.Reboot"),
+        _ => AppLocalization.Get("Category.Effect.Immediate")
     };
 
     public bool ShowEffectBadge => _numeric.Effect != EffectScope.Immediate;
@@ -94,7 +97,7 @@ public sealed partial class NumericSettingViewModel : SettingItemViewModel
             var clamped = Math.Clamp((int)Math.Round(Value), Minimum, Maximum);
             var result = await _numeric.ApplyAsync(clamped).ConfigureAwait(true);
             IsError = !result.Success;
-            StatusMessage = result.Success ? (result.Message ?? "已应用") : result.Message;
+            StatusMessage = result.Success ? (result.Message ?? AppLocalization.Get("Category.AppliedDefault")) : result.Message;
             Value = await _numeric.GetValueAsync().ConfigureAwait(true);
 
             if (result.Success)

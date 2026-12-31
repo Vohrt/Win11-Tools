@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Tweaks;
 
@@ -45,17 +46,26 @@ public sealed class RegistryChoiceSetting(
     int? deleteValueForIndex = null,
     Func<Task>? afterApply = null) : IChoiceSetting
 {
+    private readonly string _defaultTitle = title;
+    private readonly string? _defaultDescription;
+    private readonly IReadOnlyList<ChoiceOption> _rawOptions = options;
+
     public string Id { get; } = id;
 
-    public string Title { get; } = title;
+    public string Title => CoreLocalization.TryGet($"choice.{Id}.title") ?? _defaultTitle;
 
-    public string? Description { get; init; }
+    public string? Description
+    {
+        get => CoreLocalization.TryGet($"choice.{Id}.desc") ?? _defaultDescription;
+        init => _defaultDescription = value;
+    }
 
     public TweakCategory Category { get; } = category;
 
     public EffectScope Effect { get; init; } = EffectScope.Immediate;
 
-    public IReadOnlyList<ChoiceOption> Options { get; } = options;
+    public IReadOnlyList<ChoiceOption> Options =>
+        [.. _rawOptions.Select((o, i) => o with { Label = CoreLocalization.TryGet($"choice.{Id}.opt.{i}") ?? o.Label })];
 
     public Task<int> GetSelectedIndexAsync(CancellationToken cancellationToken = default)
     {
@@ -65,9 +75,9 @@ public sealed class RegistryChoiceSetting(
             return Task.FromResult(fallbackIndex);
         }
 
-        for (var i = 0; i < Options.Count; i++)
+        for (var i = 0; i < _rawOptions.Count; i++)
         {
-            if (Options[i].Value == current)
+            if (_rawOptions[i].Value == current)
             {
                 return Task.FromResult(i);
             }
@@ -78,9 +88,9 @@ public sealed class RegistryChoiceSetting(
 
     public async Task<TweakApplyResult> ApplyAsync(int selectedIndex, CancellationToken cancellationToken = default)
     {
-        if (selectedIndex < 0 || selectedIndex >= Options.Count)
+        if (selectedIndex < 0 || selectedIndex >= _rawOptions.Count)
         {
-            return TweakApplyResult.Fail("无效的选项。");
+            return TweakApplyResult.Fail(CoreLocalization.Get("error.invalidChoice"));
         }
 
         try
@@ -91,7 +101,7 @@ public sealed class RegistryChoiceSetting(
             }
             else
             {
-                registry.SetInt(keyPath, valueName, Options[selectedIndex].Value);
+                registry.SetInt(keyPath, valueName, _rawOptions[selectedIndex].Value);
             }
 
             if (afterApply is not null)
@@ -117,17 +127,26 @@ public sealed class DelegateChoiceSetting(
     Func<Task<int>> read,
     Func<int, Task<TweakApplyResult>> write) : IChoiceSetting
 {
+    private readonly string _defaultTitle = title;
+    private readonly string? _defaultDescription;
+    private readonly IReadOnlyList<ChoiceOption> _rawOptions = options;
+
     public string Id { get; } = id;
 
-    public string Title { get; } = title;
+    public string Title => CoreLocalization.TryGet($"choice.{Id}.title") ?? _defaultTitle;
 
-    public string? Description { get; init; }
+    public string? Description
+    {
+        get => CoreLocalization.TryGet($"choice.{Id}.desc") ?? _defaultDescription;
+        init => _defaultDescription = value;
+    }
 
     public TweakCategory Category { get; } = category;
 
     public EffectScope Effect { get; init; } = EffectScope.Immediate;
 
-    public IReadOnlyList<ChoiceOption> Options { get; } = options;
+    public IReadOnlyList<ChoiceOption> Options =>
+        [.. _rawOptions.Select((o, i) => o with { Label = CoreLocalization.TryGet($"choice.{Id}.opt.{i}") ?? o.Label })];
 
     public Task<int> GetSelectedIndexAsync(CancellationToken cancellationToken = default) => read();
 

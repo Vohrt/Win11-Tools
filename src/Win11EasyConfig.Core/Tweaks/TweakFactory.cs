@@ -115,10 +115,12 @@ public sealed class TweakFactory(IRegistryService registry)
         bool isSupported = true,
         string? unsupportedReason = null,
         string? groupName = null,
-        TweakRecommendation recommendation = TweakRecommendation.None)
+        TweakRecommendation recommendation = TweakRecommendation.None,
+        Func<string>? titleResolver = null)
     {
         return new RegistryTweak(id, title, category, _registry, probe, onWrites, offWrites)
         {
+            TitleResolver = titleResolver,
             Description = description,
             GroupName = groupName,
             Recommendation = recommendation,

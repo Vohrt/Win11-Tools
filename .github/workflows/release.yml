@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 版本号（例如 1.7.1）
+        description: 版本号（例如 1.8.0）
         required: true
-        default: 1.7.1
+        default: 1.8.0
         type: string
       prerelease:
         description: 标记为预发布版本
@@ -60,13 +60,20 @@ jobs:
           "-p:Version=${{ steps.version.outputs.value }}"
           -o publish/runtime-dependent
 
-      - name: 打包发布文件
+      - name: 打包发布文件与 SHA256 校验清单
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
-          Compress-Archive -Path publish/standalone/* -DestinationPath "Win11EasyConfig-$env:VERSION-win-x64-standalone.zip"
-          Compress-Archive -Path publish/runtime-dependent/* -DestinationPath "Win11EasyConfig-$env:VERSION-win-x64-runtime-dependent.zip"
+          $standaloneZip = "Win11EasyConfig-$env:VERSION-win-x64-standalone.zip"
+          $runtimeZip = "Win11EasyConfig-$env:VERSION-win-x64-runtime-dependent.zip"
+          Compress-Archive -Path publish/standalone/* -DestinationPath $standaloneZip
+          Compress-Archive -Path publish/runtime-dependent/* -DestinationPath $runtimeZip
+          $lines = @($standaloneZip, $runtimeZip) | ForEach-Object {
+            $hash = (Get-FileHash -Path $_ -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $_"
+          }
+          [System.IO.File]::WriteAllLines('SHA256SUMS.txt', $lines, [System.Text.UTF8Encoding]::new($false))
 
       - name: 创建 GitHub Release
         shell: pwsh
@@ -79,6 +86,7 @@ jobs:
             "v$env:VERSION",
             "Win11EasyConfig-$env:VERSION-win-x64-standalone.zip",
             "Win11EasyConfig-$env:VERSION-win-x64-runtime-dependent.zip",
+            "SHA256SUMS.txt",
             '--title', "Windows11 轻松设置 v$env:VERSION",
             '--generate-notes',
             '--target', $env:GITHUB_SHA

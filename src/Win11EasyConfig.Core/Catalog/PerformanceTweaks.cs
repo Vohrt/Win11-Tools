@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Settings;
 using Win11EasyConfig.Core.Tweaks;
@@ -218,7 +219,7 @@ internal static class PerformanceTweaks
                         $"New-NetFirewallRule -DisplayName 'RDPPORTLatest-UDP-In' -Direction Inbound -Action Allow -Protocol UDP -LocalPort {value}")
                         .ConfigureAwait(false);
 
-                    return new TweakApplyResult(true, "端口已更改，重启电脑后生效。");
+                    return new TweakApplyResult(true, CoreLocalization.Get("numeric.performance.rdpPort.done"));
                 }
                 catch (Exception ex)
                 {
@@ -249,15 +250,15 @@ internal static class PerformanceTweaks
                     {
                         var detail = dup.Output.Trim();
                         return TweakApplyResult.Fail(string.IsNullOrEmpty(detail)
-                            ? "创建卓越性能电源计划失败（部分现代待机设备可能不支持）。"
-                            : $"创建卓越性能电源计划失败：{detail}");
+                            ? CoreLocalization.Get("action.action.enableUltimatePerformance.failNoDetail")
+                            : CoreLocalization.Format("action.action.enableUltimatePerformance.failDetail", detail));
                     }
                 }
 
                 var activate = await runner.RunCmdAsync($"powercfg /setactive {existingGuid}", ct).ConfigureAwait(false);
                 return activate.ExitCode == 0
-                    ? new TweakApplyResult(true, "已切换到“卓越性能”电源计划。")
-                    : TweakApplyResult.Fail($"切换电源计划失败：{activate.Output.Trim()}");
+                    ? new TweakApplyResult(true, CoreLocalization.Get("action.action.enableUltimatePerformance.done"))
+                    : TweakApplyResult.Fail(CoreLocalization.Format("action.powerPlan.activateFail", activate.Output.Trim()));
             })
         {
             Description = "解锁并启用隐藏的“卓越性能”电源计划，适合台式机或插电游戏场景。"
@@ -269,8 +270,8 @@ internal static class PerformanceTweaks
                 var activate = await runner.RunCmdAsync($"powercfg /setactive {BalancedPowerPlanGuid}", ct)
                     .ConfigureAwait(false);
                 return activate.ExitCode == 0
-                    ? new TweakApplyResult(true, "已恢复为系统默认的“平衡”电源计划。")
-                    : TweakApplyResult.Fail($"恢复电源计划失败：{activate.Output.Trim()}");
+                    ? new TweakApplyResult(true, CoreLocalization.Get("action.action.restoreBalancedPower.done"))
+                    : TweakApplyResult.Fail(CoreLocalization.Format("action.action.restoreBalancedPower.fail", activate.Output.Trim()));
             })
         {
             Description = "切回 Windows 默认的“平衡”电源计划，兼顾性能与待机功耗。"
@@ -286,7 +287,7 @@ internal static class PerformanceTweaks
                 await runner.RunPowerShellAsync(
                     "Get-EventLog -List | ForEach-Object { Clear-EventLog -LogName $_.Log -ErrorAction SilentlyContinue }", ct)
                     .ConfigureAwait(false);
-                return new TweakApplyResult(true, "系统日志已清除。");
+                return new TweakApplyResult(true, CoreLocalization.Get("action.action.clearEventLogs.done"));
             })
         {
             ConfirmationMessage = "这将清空 Windows 事件日志中的全部记录，且无法恢复。是否继续？",
@@ -379,7 +380,7 @@ internal sealed class HibernationTweak(ICommandRunner runner)
 
         if (enable && (result.Contains("not support") || result.Contains("不支持")))
         {
-            return TweakApplyResult.Fail("启用休眠失败：您的系统固件不支持系统休眠。");
+            return TweakApplyResult.Fail(CoreLocalization.Get("error.hibernateUnsupported"));
         }
 
         return TweakApplyResult.Ok();
@@ -568,7 +569,7 @@ internal sealed class MemoryAgentPropertyTweak(
         var command = enable ? onCommand : offCommand;
         if (command is null)
         {
-            return TweakApplyResult.Fail("此项为只读，无法更改。");
+            return TweakApplyResult.Fail(CoreLocalization.Get("error.readOnlyTweak"));
         }
 
         try

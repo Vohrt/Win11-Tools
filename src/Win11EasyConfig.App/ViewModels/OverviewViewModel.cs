@@ -22,8 +22,8 @@ public sealed record OverviewQuickLink(
     string TargetTag);
 
 /// <summary>
-/// Home dashboard view model: displays live OS / security / hardware highlights and direct entry
-/// cards into every major module of the application.
+/// Home dashboard view model: displays live OS / security / hardware highlights, manual update
+/// check trigger, and direct entry cards into every major module of the application.
 /// </summary>
 public sealed partial class OverviewViewModel : ObservableObject
 {
@@ -33,7 +33,7 @@ public sealed partial class OverviewViewModel : ObservableObject
     private bool _loaded;
 
     [ObservableProperty]
-    public partial string OsHeadline { get; set; } = "正在读取系统信息…";
+    public partial string OsHeadline { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial string BuildSubtitle { get; set; } = string.Empty;
@@ -43,19 +43,21 @@ public sealed partial class OverviewViewModel : ObservableObject
     public partial bool IsElevated { get; set; } = true;
 
     [ObservableProperty]
-    public partial string ElevationBadgeText { get; set; } = "管理员权限";
+    public partial string ElevationBadgeText { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string SecurityBadgeText { get; set; } = "固件与安全启动检测中…";
+    public partial string SecurityBadgeText { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string TpmBadgeText { get; set; } = "TPM 检测中…";
+    public partial string TpmBadgeText { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string ActivationBadgeText { get; set; } = "激活状态检测中…";
+    public partial string ActivationBadgeText { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string HardwareSummaryLine { get; set; } = "正在读取处理器、内存、显卡与磁盘状态…";
+    public partial string HardwareSummaryLine { get; set; } = string.Empty;
+
+    public UpdateSessionService UpdateSession { get; }
 
     public bool ShowUnelevatedBadge => !IsElevated;
 
@@ -71,15 +73,15 @@ public sealed partial class OverviewViewModel : ObservableObject
 
     public string StatAppsValue { get; }
 
-    public string StatAppsCaption { get; } = "支持全量 AppX 扫描与批量卸载";
+    public string StatAppsCaption { get; }
 
     public string StatEdgeValue { get; }
 
-    public string StatEdgeCaption { get; } = "多通道安装更新 · 策略全部可逆";
+    public string StatEdgeCaption { get; }
 
-    public string StatModeValue { get; } = "绿色零残留";
+    public string StatModeValue { get; }
 
-    public string StatModeCaption { get; } = "纯内存态运行，不写本地配置文件";
+    public string StatModeCaption { get; }
 
     public OverviewQuickCard[] QuickCards { get; }
 
@@ -89,11 +91,20 @@ public sealed partial class OverviewViewModel : ObservableObject
         TweakCatalog catalog,
         winServices.WindowsInfoService windowsInfo,
         HardwareInfoService hardware,
-        AppLaunchOptions launchOptions)
+        AppLaunchOptions launchOptions,
+        UpdateSessionService updateSession)
     {
         _windowsInfo = windowsInfo;
         _hardware = hardware;
         _launchOptions = launchOptions;
+        UpdateSession = updateSession;
+
+        OsHeadline = AppLocalization.Get("Overview.LoadingOs");
+        ElevationBadgeText = AppLocalization.Get("Overview.ElevatedReady");
+        SecurityBadgeText = AppLocalization.Get("Overview.SecurityDetecting");
+        TpmBadgeText = AppLocalization.Get("Overview.TpmDetecting");
+        ActivationBadgeText = AppLocalization.Get("Overview.ActivationDetecting");
+        HardwareSummaryLine = AppLocalization.Get("Overview.HardwareLoading");
 
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.png");
         if (File.Exists(iconPath))
@@ -103,11 +114,20 @@ public sealed partial class OverviewViewModel : ObservableObject
 
         var totalSettings = catalog.AllTweaks.Count + catalog.AllChoices.Count
             + catalog.AllNumerics.Count + catalog.AllActions.Count;
-        StatSettingsValue = $"{totalSettings} 项系统设置";
-        StatSettingsCaption = $"{catalog.AllTweaks.Count} 开关 · {catalog.AllChoices.Count} 选项 · {catalog.AllNumerics.Count} 数值 · {catalog.AllActions.Count} 操作";
+        StatSettingsValue = AppLocalization.Format("Overview.Stat.SettingsValue", totalSettings);
+        StatSettingsCaption = AppLocalization.Format(
+            "Overview.Stat.SettingsCaption",
+            catalog.AllTweaks.Count,
+            catalog.AllChoices.Count,
+            catalog.AllNumerics.Count,
+            catalog.AllActions.Count);
 
-        StatAppsValue = $"{AppsService.Catalog.Count} 项精选商店应用";
-        StatEdgeValue = $"{EdgeService.Policies.Count} 项 Edge 精简策略";
+        StatAppsValue = AppLocalization.Format("Overview.Stat.AppsValue", AppsService.Catalog.Count);
+        StatAppsCaption = AppLocalization.Get("Overview.Stat.AppsCaption");
+        StatEdgeValue = AppLocalization.Format("Overview.Stat.EdgeValue", EdgeService.Policies.Count);
+        StatEdgeCaption = AppLocalization.Get("Overview.Stat.EdgeCaption");
+        StatModeValue = AppLocalization.Get("Overview.Stat.ModeValue");
+        StatModeCaption = AppLocalization.Get("Overview.Stat.ModeCaption");
 
         var privacyCount = catalog.TweaksIn(TweakCategory.Privacy).Count + catalog.ActionsIn(TweakCategory.Privacy).Count;
         var systemCount = catalog.TweaksIn(TweakCategory.System).Count + catalog.ChoicesIn(TweakCategory.System).Count;
@@ -117,50 +137,50 @@ public sealed partial class OverviewViewModel : ObservableObject
         QuickCards =
         [
             new OverviewQuickCard(
-                "AI 与隐私治理",
-                "一键关闭 Copilot、Recall 屏幕快照、锁屏推广卡片与后台诊断遥测上报。",
-                $"{privacyCount} 项",
+                AppLocalization.Get("Overview.Card.Privacy.Title"),
+                AppLocalization.Get("Overview.Card.Privacy.Desc"),
+                AppLocalization.Format("Overview.Card.Privacy.Badge", privacyCount),
                 "\uE72E",
                 "Privacy"),
             new OverviewQuickCard(
-                "系统更新与日常",
-                "配置安全优先延迟更新、锁定大版本升级、阻止驱动覆盖与后台强制重启。",
-                $"{systemCount} 项",
+                AppLocalization.Get("Overview.Card.System.Title"),
+                AppLocalization.Get("Overview.Card.System.Desc"),
+                AppLocalization.Format("Overview.Card.System.Badge", systemCount),
                 "\uE770",
                 "System"),
             new OverviewQuickCard(
-                "资源管理器与工具",
-                "显示文件扩展名、切换经典右键菜单、去除小箭头并直达系统管理面板。",
-                $"{explorerCount} 项",
+                AppLocalization.Get("Overview.Card.Explorer.Title"),
+                AppLocalization.Get("Overview.Card.Explorer.Desc"),
+                AppLocalization.Format("Overview.Card.Explorer.Badge", explorerCount),
                 "\uEC50",
                 "Explorer"),
             new OverviewQuickCard(
-                "应用商店与卸载",
-                "覆盖微软官方内置应用与本机 OEM 预装包扫描，支持双作用域与批量移除。",
-                $"{AppsService.Catalog.Count}+ 应用",
+                AppLocalization.Get("Overview.Card.Apps.Title"),
+                AppLocalization.Get("Overview.Card.Apps.Desc"),
+                AppLocalization.Format("Overview.Card.Apps.Badge", AppsService.Catalog.Count),
                 "\uE71D",
                 "Apps"),
             new OverviewQuickCard(
-                "开机启动项管理",
-                "集中管理注册表 Run、启动文件夹与开机计划任务，与任务管理器原生同步。",
-                "3 类源",
+                AppLocalization.Get("Overview.Card.Startup.Title"),
+                AppLocalization.Get("Overview.Card.Startup.Desc"),
+                AppLocalization.Get("Overview.Card.Startup.Badge"),
                 "\uE7E8",
                 "Startup"),
             new OverviewQuickCard(
-                "健康与安全清理",
-                "调用原生 DISM / SFC 修复受损组件，安全清理临时缓存、更新包与 WinSxS。",
-                "修复·清理",
+                AppLocalization.Get("Overview.Card.Health.Title"),
+                AppLocalization.Get("Overview.Card.Health.Desc"),
+                AppLocalization.Get("Overview.Card.Health.Badge"),
                 "\uE95E",
                 "Health")
         ];
 
         SecondaryLinks =
         [
-            new OverviewQuickLink("任务栏与开始菜单", "\uE7F4", "Taskbar"),
-            new OverviewQuickLink("性能、游戏与远程", "\uE9D9", "Performance"),
-            new OverviewQuickLink("Edge 浏览器管理", "\uE774", "Edge"),
-            new OverviewQuickLink("网络修复与公共 DNS", "\uE968", "Network"),
-            new OverviewQuickLink("高级内核安全", "\uE9F5", "Advanced")
+            new OverviewQuickLink(AppLocalization.Get("Overview.Link.Taskbar"), "\uE7F4", "Taskbar"),
+            new OverviewQuickLink(AppLocalization.Get("Overview.Link.Performance"), "\uE9D9", "Performance"),
+            new OverviewQuickLink(AppLocalization.Get("Overview.Link.Edge"), "\uE774", "Edge"),
+            new OverviewQuickLink(AppLocalization.Get("Overview.Link.Network"), "\uE968", "Network"),
+            new OverviewQuickLink(AppLocalization.Get("Overview.Link.Advanced"), "\uE9F5", "Advanced")
         ];
     }
 
@@ -185,16 +205,16 @@ public sealed partial class OverviewViewModel : ObservableObject
         OsHeadline = string.IsNullOrWhiteSpace(version.DisplayVersion)
             ? productName
             : $"{productName} · {version.DisplayVersion}";
-        BuildSubtitle = $"内部版本 {version.FullBuild}  ·  {machineName}";
+        BuildSubtitle = AppLocalization.Format("Overview.BuildSubtitle", version.FullBuild, machineName);
         IsElevated = elevated;
-        ElevationBadgeText = elevated ? "管理员权限已就绪" : "未提权运行（部分功能受限）";
+        ElevationBadgeText = AppLocalization.Get(elevated ? "Overview.ElevatedReady" : "Overview.UnelevatedWarn");
 
         var hw = _launchOptions.UseDemoData
             ? AppLaunchOptions.CreateDemoHardwareInfo()
             : await Task.Run(_hardware.GetHardwareInfo).ConfigureAwait(true);
 
-        SecurityBadgeText = $"{hw.FirmwareMode} · 安全启动：{hw.SecureBootStatus}";
-        TpmBadgeText = $"TPM：{hw.TpmStatus}";
+        SecurityBadgeText = AppLocalization.Format("Overview.SecurityBadge", hw.FirmwareMode, hw.SecureBootStatus);
+        TpmBadgeText = AppLocalization.Format("Overview.TpmBadge", hw.TpmStatus);
         ActivationBadgeText = hw.ActivationStatus;
 
         var primaryGpu = hw.Gpus.FirstOrDefault()?.Name;
@@ -209,7 +229,7 @@ public sealed partial class OverviewViewModel : ObservableObject
 
         if (hw.TotalMemoryGb > 0)
         {
-            parts.Add($"{hw.TotalMemoryGb:0.#} GB 内存");
+            parts.Add(AppLocalization.Format("Overview.RamSummary", hw.TotalMemoryGb));
         }
 
         if (!string.IsNullOrWhiteSpace(primaryGpu))
@@ -219,9 +239,15 @@ public sealed partial class OverviewViewModel : ObservableObject
 
         if (systemDrive is not null)
         {
-            parts.Add($"系统盘 {systemDrive.Name.TrimEnd('\\')} 可用 {systemDrive.FreeGb:0.0} / {systemDrive.TotalGb:0.0} GB");
+            parts.Add(AppLocalization.Format(
+                "Overview.SysDriveSummary",
+                systemDrive.Name.TrimEnd('\\'),
+                systemDrive.FreeGb,
+                systemDrive.TotalGb));
         }
 
-        HardwareSummaryLine = parts.Count > 0 ? string.Join("  ·  ", parts) : "硬件摘要暂不可用";
+        HardwareSummaryLine = parts.Count > 0
+            ? string.Join("  ·  ", parts)
+            : AppLocalization.Get("Overview.HardwareUnavailable");
     }
 }

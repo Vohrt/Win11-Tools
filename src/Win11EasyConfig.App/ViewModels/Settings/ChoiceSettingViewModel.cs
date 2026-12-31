@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Settings;
 
@@ -38,10 +39,10 @@ public sealed partial class ChoiceSettingViewModel : SettingItemViewModel
 
     public string EffectLabel => _choice.Effect switch
     {
-        EffectScope.RestartExplorer => "需重启资源管理器",
-        EffectScope.SignOut => "需注销后生效",
-        EffectScope.Reboot => "需重启电脑",
-        _ => "立即生效"
+        EffectScope.RestartExplorer => AppLocalization.Get("Category.Effect.RestartExplorer"),
+        EffectScope.SignOut => AppLocalization.Get("Category.Effect.SignOut"),
+        EffectScope.Reboot => AppLocalization.Get("Category.Effect.Reboot"),
+        _ => AppLocalization.Get("Category.Effect.Immediate")
     };
 
     public bool ShowEffectBadge => _choice.Effect != EffectScope.Immediate;

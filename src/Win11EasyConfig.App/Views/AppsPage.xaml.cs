@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.ViewModels;
 
 namespace Win11EasyConfig.App.Views;
@@ -14,6 +15,8 @@ public sealed partial class AppsPage : Page
     }
 
     public AppsViewModel ViewModel { get; }
+
+    public string L(string key) => AppLocalization.Get(key);
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
@@ -96,10 +99,10 @@ public sealed partial class AppsPage : Page
 
         var dialog = new ContentDialog
         {
-            Title = ViewModel.IsCurrentUserScope ? "确认批量卸载" : "确认批量移除预配置",
+            Title = AppLocalization.Get(ViewModel.IsCurrentUserScope ? "Apps.Dialog.BatchUninstallTitle" : "Apps.Dialog.BatchDeprovisionTitle"),
             Content = ViewModel.BuildBatchUninstallPrompt(selected),
-            PrimaryButtonText = ViewModel.IsCurrentUserScope ? "批量卸载" : "批量移除",
-            CloseButtonText = "取消",
+            PrimaryButtonText = AppLocalization.Get(ViewModel.IsCurrentUserScope ? "Apps.Dialog.BatchUninstallPrimary" : "Apps.Dialog.BatchDeprovisionPrimary"),
+            CloseButtonText = AppLocalization.Get("Dialog.Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -124,10 +127,10 @@ public sealed partial class AppsPage : Page
         {
             var dialog = new ContentDialog
             {
-                Title = "确认卸载",
+                Title = AppLocalization.Get("Apps.Dialog.SingleUninstallTitle"),
                 Content = prompt,
-                PrimaryButtonText = "卸载",
-                CloseButtonText = "取消",
+                PrimaryButtonText = AppLocalization.Get("Apps.Dialog.SingleUninstallPrimary"),
+                CloseButtonText = AppLocalization.Get("Dialog.Cancel"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = XamlRoot
             };

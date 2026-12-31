@@ -11,6 +11,7 @@ public partial class App : Application
     public App()
     {
         _launchOptions = AppLaunchOptions.Parse(Environment.GetCommandLineArgs());
+        AppLocalization.Initialize(_launchOptions.LanguageOverride);
         InitializeComponent();
         AppHost.Initialize(_launchOptions);
     }
@@ -21,7 +22,7 @@ public partial class App : Application
         {
             try
             {
-                ScreenshotCaptureRunner.ExportCatalogMarkdown(_launchOptions.ExportCatalogMarkdownPath!);
+                ScreenshotCaptureRunner.ExportRequestedCatalogs(_launchOptions);
                 Environment.Exit(0);
             }
             catch (Exception ex)

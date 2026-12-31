@@ -19,15 +19,15 @@
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0" ColumnDefinitions="*,Auto" ColumnSpacing="16">
                 <StackPanel Grid.Column="0">
-                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="开机启动项" />
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind L('Startup.Title')}" />
                     <TextBlock
                         Margin="0,4,0,0"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource BodyTextBlockStyle}"
                         TextWrapping="Wrap"
-                        Text="管理注册表 Run、启动文件夹以及开机/登录计划任务。启用/禁用采用系统原生 StartupApproved 机制，与任务管理器同步且随时可逆。" />
+                        Text="{x:Bind L('Startup.Subtitle')}" />
                 </StackPanel>
-                <Button Grid.Column="1" VerticalAlignment="Top" Command="{x:Bind ViewModel.LoadCommand}" Content="刷新列表" />
+                <Button Grid.Column="1" VerticalAlignment="Top" Command="{x:Bind ViewModel.LoadCommand}" Content="{x:Bind L('Startup.Refresh')}" />
             </Grid>
         </Grid>
 
@@ -47,7 +47,7 @@
                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
                     <TextBox
                         Grid.Column="0"
-                        PlaceholderText="搜索启动项名称、来源或命令行路径…"
+                        PlaceholderText="{x:Bind L('Startup.SearchPlaceholder')}"
                         Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <ComboBox
                         x:Name="SourceFilterSelector"
@@ -55,10 +55,10 @@
                         MinWidth="148"
                         SelectedIndex="0"
                         SelectionChanged="OnSourceFilterSelectionChanged">
-                        <x:String>全部来源</x:String>
-                        <x:String>注册表 Run</x:String>
-                        <x:String>启动文件夹</x:String>
-                        <x:String>计划任务</x:String>
+                        <ComboBoxItem Content="{x:Bind L('Startup.Filter.All')}" />
+                        <ComboBoxItem Content="{x:Bind L('Startup.Filter.Registry')}" />
+                        <ComboBoxItem Content="{x:Bind L('Startup.Filter.Folder')}" />
+                        <ComboBoxItem Content="{x:Bind L('Startup.Filter.Task')}" />
                     </ComboBox>
                     <TextBlock
                         Grid.Column="2"
@@ -151,12 +151,12 @@
                                                 Command="{x:Bind OpenLocationCommand}"
                                                 IsEnabled="{x:Bind IsIdle, Mode=OneWay}"
                                                 Visibility="{x:Bind HasTargetPath}"
-                                                Content="打开位置" />
+                                                Content="{x:Bind OpenLocationLabel}" />
                                             <Button
                                                 Click="OnDeleteClick"
                                                 Tag="{x:Bind}"
                                                 IsEnabled="{x:Bind IsIdle, Mode=OneWay}"
-                                                Content="删除" />
+                                                Content="{x:Bind DeleteLabel}" />
                                             <ToggleSwitch
                                                 MinWidth="0"
                                                 IsEnabled="{x:Bind IsIdle, Mode=OneWay}"
@@ -183,7 +183,7 @@
                     VerticalAlignment="Center"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Style="{StaticResource BodyTextBlockStyle}"
-                    Text="没有匹配当前筛选条件的开机启动项。"
+                    Text="{x:Bind L('Startup.EmptyResult')}"
                     Visibility="{x:Bind ViewModel.IsEmptyResult, Mode=OneWay}" />
             </Grid>
         </Grid>

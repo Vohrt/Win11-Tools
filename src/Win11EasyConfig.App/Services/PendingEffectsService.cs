@@ -71,6 +71,8 @@ public sealed partial class PendingEffectsService : ObservableObject
         IsBarOpen = false;
     }
 
+    public void RefreshLocalizedSummary() => UpdateState();
+
     private void UpdateState()
     {
         var total = _explorerIds.Count + _signOutIds.Count + _rebootIds.Count;
@@ -91,18 +93,18 @@ public sealed partial class PendingEffectsService : ObservableObject
         if (_rebootIds.Count > 0)
         {
             SummaryMessage = _explorerIds.Count > 0
-                ? $"有 {total} 项更改尚未生效（含需重启电脑的设置）。可先重启资源管理器预览部分效果，或在方便时重启电脑。"
-                : $"有 {total} 项更改需要重启电脑后生效。";
+                ? AppLocalization.Format("Pending.Summary.RebootAndExplorer", total)
+                : AppLocalization.Format("Pending.Summary.RebootOnly", total);
         }
         else if (_signOutIds.Count > 0)
         {
             SummaryMessage = _explorerIds.Count > 0
-                ? $"有 {total} 项更改尚未生效（含需注销的设置）。可先重启资源管理器预览部分效果，或注销重新登录。"
-                : $"有 {total} 项更改需要注销并重新登录后生效。";
+                ? AppLocalization.Format("Pending.Summary.SignOutAndExplorer", total)
+                : AppLocalization.Format("Pending.Summary.SignOutOnly", total);
         }
         else
         {
-            SummaryMessage = $"有 {_explorerIds.Count} 项更改需要重启文件资源管理器后生效。";
+            SummaryMessage = AppLocalization.Format("Pending.Summary.ExplorerOnly", _explorerIds.Count);
         }
 
         IsBarOpen = !_dismissed;

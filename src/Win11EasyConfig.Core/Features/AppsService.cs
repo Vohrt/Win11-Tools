@@ -1,5 +1,6 @@
 using System.Runtime.Versioning;
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Tweaks;
 
 namespace Win11EasyConfig.Core.Features;
@@ -8,21 +9,34 @@ namespace Win11EasyConfig.Core.Features;
 /// A Microsoft Store app the tool can install or remove. <see cref="PackagePrefix"/> is the
 /// package full-name prefix used to detect installation and to remove the app.
 /// </summary>
-public sealed record StoreApp(
+public sealed class StoreApp(
     string Name,
     string StoreId,
     string PackagePrefix,
     string? Description = null,
     bool CanInstall = true)
 {
+    private readonly string _defaultName = Name;
+    private readonly string? _defaultDescription = Description;
+
+    public string StoreId { get; } = StoreId;
+
+    public string PackagePrefix { get; } = PackagePrefix;
+
+    public bool CanInstall { get; } = CanInstall;
+
+    /// <summary>File stem used to locate the bundled PNG icon under Assets\AppIcons.</summary>
+    public string IconKey => PackagePrefix.TrimEnd('_');
+
     /// <summary>
     /// False for apps without a Store product id or apps whose public acquisition has been
     /// retired/restricted on Microsoft Store: they can still be detected and removed.
     /// </summary>
     public bool CanInstallFromStore => CanInstall && !string.IsNullOrEmpty(StoreId);
 
-    /// <summary>File stem used to locate the bundled PNG icon under Assets\AppIcons.</summary>
-    public string IconKey => PackagePrefix.TrimEnd('_');
+    public string Name => CoreLocalization.TryGet($"app.{IconKey}.name") ?? _defaultName;
+
+    public string? Description => CoreLocalization.TryGet($"app.{IconKey}.desc") ?? _defaultDescription;
 }
 
 /// <summary>
@@ -259,7 +273,7 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
         if (result.ExitCode != 0 || !string.IsNullOrWhiteSpace(result.StandardError))
         {
             var detail = ExtractErrorDetail(result);
-            return TweakApplyResult.Fail($"卸载「{app.Name}」失败：{detail}");
+            return TweakApplyResult.Fail(CoreLocalization.Format("apps.uninstallFail", app.Name, detail));
         }
 
         if (alsoRemoveProvisioned && FindProvisionedName(app) is not null)
@@ -267,13 +281,13 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
             var provResult = await RemoveProvisionedAsync(app, cancellationToken).ConfigureAwait(false);
             if (!provResult.Success)
             {
-                return TweakApplyResult.Fail($"已卸载当前用户的「{app.Name}」，但移除系统预配置失败：{provResult.Message}");
+                return TweakApplyResult.Fail(CoreLocalization.Format("apps.uninstallPartialFail", app.Name, provResult.Message ?? string.Empty));
             }
 
-            return new TweakApplyResult(true, $"已卸载「{app.Name}」并移除了系统预配置。");
+            return new TweakApplyResult(true, CoreLocalization.Format("apps.uninstallAndDeprovisionOk", app.Name));
         }
 
-        return new TweakApplyResult(true, $"已卸载「{app.Name}」。");
+        return new TweakApplyResult(true, CoreLocalization.Format("apps.uninstallOk", app.Name));
     }
 
     /// <summary>Removes an arbitrary installed AppX package by its exact <c>PackageFullName</c>.</summary>
@@ -290,7 +304,7 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
 
         if (result.ExitCode != 0 || !string.IsNullOrWhiteSpace(result.StandardError))
         {
-            return TweakApplyResult.Fail($"卸载「{displayName}」失败：{ExtractErrorDetail(result)}");
+            return TweakApplyResult.Fail(CoreLocalization.Format("apps.uninstallFail", displayName, ExtractErrorDetail(result)));
         }
 
         if (alsoRemoveProvisioned)
@@ -304,14 +318,14 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
                     .ConfigureAwait(false);
                 if (!provResult.Success)
                 {
-                    return TweakApplyResult.Fail($"已卸载当前用户的「{displayName}」，但移除系统预配置失败：{provResult.Message}");
+                    return TweakApplyResult.Fail(CoreLocalization.Format("apps.uninstallPartialFail", displayName, provResult.Message ?? string.Empty));
                 }
 
-                return new TweakApplyResult(true, $"已卸载「{displayName}」并移除了系统预配置。");
+                return new TweakApplyResult(true, CoreLocalization.Format("apps.uninstallAndDeprovisionOk", displayName));
             }
         }
 
-        return new TweakApplyResult(true, $"已卸载「{displayName}」。");
+        return new TweakApplyResult(true, CoreLocalization.Format("apps.uninstallOk", displayName));
     }
 
     /// <summary>
@@ -322,7 +336,7 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
     {
         var packageName = FindProvisionedName(app);
         return packageName is null
-            ? Task.FromResult(TweakApplyResult.Fail($"未检测到「{app.Name}」的系统预配置包。"))
+            ? Task.FromResult(TweakApplyResult.Fail(CoreLocalization.Format("apps.deprovisionNotFound", app.Name)))
             : RemoveProvisionedByPackageNameAsync(app.Name, packageName, cancellationToken);
     }
 
@@ -342,13 +356,13 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
             var detail = ExtractErrorDetail(result);
             if (result.ExitCode == 740 || detail.Contains("740", StringComparison.Ordinal))
             {
-                return TweakApplyResult.Fail($"移除「{displayName}」的系统预配置失败：需要管理员权限。");
+                return TweakApplyResult.Fail(CoreLocalization.Format("apps.deprovisionNeedAdmin", displayName));
             }
 
-            return TweakApplyResult.Fail($"移除「{displayName}」的系统预配置失败（退出码 {result.ExitCode}）：{detail}");
+            return TweakApplyResult.Fail(CoreLocalization.Format("apps.deprovisionFailCode", displayName, result.ExitCode, detail));
         }
 
-        return new TweakApplyResult(true, $"已移除「{displayName}」的系统预配置。");
+        return new TweakApplyResult(true, CoreLocalization.Format("apps.deprovisionOk", displayName));
     }
 
     private static string EscapeSingleQuoted(string value) => value.Replace("'", "''", StringComparison.Ordinal);
@@ -366,7 +380,7 @@ public sealed class AppsService(ICommandRunner runner, IRegistryService registry
             || l.Contains("HRESULT", StringComparison.OrdinalIgnoreCase)
             || l.Contains("0x", StringComparison.OrdinalIgnoreCase));
 
-        return errorLine ?? lines.LastOrDefault() ?? "未知错误";
+        return errorLine ?? lines.LastOrDefault() ?? CoreLocalization.Get("common.unknownError");
     }
 
     private static IReadOnlyList<string> SplitLines(string output) =>

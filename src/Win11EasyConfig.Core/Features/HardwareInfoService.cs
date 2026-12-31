@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Services;
 
 namespace Win11EasyConfig.Core.Features;
@@ -79,36 +80,36 @@ public sealed class HardwareInfoService(IRegistryService registry)
         bool isElevated)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("=== 系统信息 ===");
-        sb.AppendLine($"操作系统：{version.ProductName} {version.DisplayVersion} (内部版本 {version.FullBuild}, {version.EditionId})");
-        sb.AppendLine($"计算机名：{machineName}");
-        sb.AppendLine($"安装日期：{hardware.InstallDate}");
-        sb.AppendLine($"激活状态：{hardware.ActivationStatus}");
-        sb.AppendLine($"引导模式：{hardware.FirmwareMode} | 安全启动：{hardware.SecureBootStatus} | TPM：{hardware.TpmStatus}");
-        sb.AppendLine($"运行权限：{(isElevated ? "管理员" : "普通用户")}");
+        sb.AppendLine(CoreLocalization.Get("hw.summary.sysHeader"));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.os", version.ProductName, version.DisplayVersion, version.FullBuild, version.EditionId));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.machine", machineName));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.installDate", hardware.InstallDate));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.activation", hardware.ActivationStatus));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.security", hardware.FirmwareMode, hardware.SecureBootStatus, hardware.TpmStatus));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.elevation", CoreLocalization.Get(isElevated ? "hw.elevation.admin" : "hw.elevation.user")));
         sb.AppendLine();
-        sb.AppendLine("=== 硬件配置 ===");
-        sb.AppendLine($"处理器：{hardware.ProcessorName} ({logicalProcessors} 逻辑处理器)");
-        sb.AppendLine($"主板：{hardware.Motherboard}");
-        sb.AppendLine($"BIOS：{hardware.BiosInfo}");
+        sb.AppendLine(CoreLocalization.Get("hw.summary.hwHeader"));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.cpu", hardware.ProcessorName, logicalProcessors));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.board", hardware.Motherboard));
+        sb.AppendLine(CoreLocalization.Format("hw.summary.bios", hardware.BiosInfo));
 
         var slotText = hardware.MemoryTotalSlots > 0
-            ? $"（{hardware.MemorySticks.Count} / {hardware.MemoryTotalSlots} 插槽）"
-            : $"（{hardware.MemorySticks.Count} 根）";
-        sb.AppendLine($"内存：共 {hardware.TotalMemoryGb:0.#} GB {slotText}");
+            ? CoreLocalization.Format("hw.summary.memSlots", hardware.MemorySticks.Count, hardware.MemoryTotalSlots)
+            : CoreLocalization.Format("hw.summary.memSticks", hardware.MemorySticks.Count);
+        sb.AppendLine(CoreLocalization.Format("hw.summary.memory", hardware.TotalMemoryGb, slotText));
         foreach (var stick in hardware.MemorySticks)
         {
             var speed = stick.SpeedMhz > 0 ? $" · {stick.SpeedMhz} MHz" : string.Empty;
             sb.AppendLine($"  - {stick.CapacityGb:0.#} GB{speed} · {stick.Manufacturer}");
         }
 
-        sb.AppendLine("显卡：");
+        sb.AppendLine(CoreLocalization.Get("hw.summary.gpuHeader"));
         foreach (var gpu in hardware.Gpus)
         {
-            sb.AppendLine($"  - {gpu.Name}（驱动 {gpu.DriverVersion}）");
+            sb.AppendLine(CoreLocalization.Format("hw.summary.gpuItem", gpu.Name, gpu.DriverVersion));
         }
 
-        sb.AppendLine($"硬盘：共 {hardware.Disks.Count} 块，总容量约 {hardware.TotalDiskGb:0} GB");
+        sb.AppendLine(CoreLocalization.Format("hw.summary.disks", hardware.Disks.Count, hardware.TotalDiskGb));
         foreach (var disk in hardware.Disks)
         {
             sb.AppendLine($"  - {disk.Model} · {disk.CapacityGb:0} GB");
@@ -116,11 +117,11 @@ public sealed class HardwareInfoService(IRegistryService registry)
 
         if (hardware.Drives.Count > 0)
         {
-            sb.AppendLine("分区空间：");
+            sb.AppendLine(CoreLocalization.Get("hw.summary.drivesHeader"));
             foreach (var d in hardware.Drives)
             {
                 var label = string.IsNullOrWhiteSpace(d.VolumeLabel) ? string.Empty : $" ({d.VolumeLabel})";
-                sb.AppendLine($"  - {d.Name}{label}：可用 {d.FreeGb:0.0} GB / 共 {d.TotalGb:0.0} GB（已用 {d.UsedPercent:0.#}%）");
+                sb.AppendLine(CoreLocalization.Format("hw.summary.driveItem", d.Name, label, d.FreeGb, d.TotalGb, d.UsedPercent));
             }
         }
 
@@ -132,9 +133,9 @@ public sealed class HardwareInfoService(IRegistryService registry)
         var value = registry.GetInt(SecureBootStateKey, "UEFISecureBootEnabled");
         return value switch
         {
-            1 => "已启用",
-            0 => "已关闭",
-            _ => "未启用或不支持"
+            1 => CoreLocalization.Get("hw.status.enabled"),
+            0 => CoreLocalization.Get("hw.status.disabled"),
+            _ => CoreLocalization.Get("hw.status.disabledOrUnsupported")
         };
     }
 
@@ -143,7 +144,7 @@ public sealed class HardwareInfoService(IRegistryService registry)
         var unixSeconds = registry.GetInt(CurrentVersionKey, "InstallDate");
         if (unixSeconds is null or <= 0)
         {
-            return "未知";
+            return CoreLocalization.Get("common.unknown");
         }
 
         try
@@ -154,7 +155,7 @@ public sealed class HardwareInfoService(IRegistryService registry)
         }
         catch
         {
-            return "未知";
+            return CoreLocalization.Get("common.unknown");
         }
     }
 
@@ -166,9 +167,9 @@ public sealed class HardwareInfoService(IRegistryService registry)
             {
                 return type switch
                 {
-                    1 => "传统 BIOS（Legacy）",
+                    1 => CoreLocalization.Get("hw.firmware.legacy"),
                     2 => "UEFI",
-                    _ => "未知"
+                    _ => CoreLocalization.Get("common.unknown")
                 };
             }
         }
@@ -176,7 +177,7 @@ public sealed class HardwareInfoService(IRegistryService registry)
         {
         }
 
-        return "未知";
+        return CoreLocalization.Get("common.unknown");
     }
 
     private static string QueryMotherboard()
@@ -239,14 +240,16 @@ public sealed class HardwareInfoService(IRegistryService registry)
                 var specRaw = item["SpecVersion"]?.ToString()?.Split(',')[0].Trim();
                 var enabled = item["IsEnabled_InitialValue"] is bool b && b;
                 var versionLabel = string.IsNullOrWhiteSpace(specRaw) ? "TPM" : $"TPM {specRaw}";
-                return enabled ? $"已启用（{versionLabel}）" : $"已关闭（{versionLabel}）";
+                return enabled
+                    ? CoreLocalization.Format("hw.tpm.enabled", versionLabel)
+                    : CoreLocalization.Format("hw.tpm.disabled", versionLabel);
             }
 
-            return "未检测到 TPM";
+            return CoreLocalization.Get("hw.tpm.notFound");
         }
         catch
         {
-            return "未检测到（或需管理员权限）";
+            return CoreLocalization.Get("hw.tpm.notFoundOrAdmin");
         }
     }
 
@@ -262,19 +265,19 @@ public sealed class HardwareInfoService(IRegistryService registry)
             {
                 var status = Convert.ToInt32(item["LicenseStatus"] ?? 0);
                 var desc = item["Description"]?.ToString() ?? string.Empty;
-                var channel = desc.Contains("RETAIL", StringComparison.OrdinalIgnoreCase) ? "零售 / 数字许可"
-                    : desc.Contains("OEM", StringComparison.OrdinalIgnoreCase) ? "OEM 许可"
-                    : desc.Contains("KMS", StringComparison.OrdinalIgnoreCase) ? "批量 KMS 许可"
-                    : desc.Contains("MAK", StringComparison.OrdinalIgnoreCase) ? "批量 MAK 许可"
+                var channel = desc.Contains("RETAIL", StringComparison.OrdinalIgnoreCase) ? CoreLocalization.Get("hw.activation.retail")
+                    : desc.Contains("OEM", StringComparison.OrdinalIgnoreCase) ? CoreLocalization.Get("hw.activation.oem")
+                    : desc.Contains("KMS", StringComparison.OrdinalIgnoreCase) ? CoreLocalization.Get("hw.activation.kms")
+                    : desc.Contains("MAK", StringComparison.OrdinalIgnoreCase) ? CoreLocalization.Get("hw.activation.mak")
                     : null;
 
                 return status switch
                 {
-                    1 => channel is not null ? $"已激活（{channel}）" : "已激活",
-                    0 => "未授权 / 未激活",
-                    2 or 3 or 4 => "宽限期（待激活）",
-                    5 => "通知状态（未激活）",
-                    _ => "未知"
+                    1 => channel is not null ? CoreLocalization.Format("hw.activation.licensedChannel", channel) : CoreLocalization.Get("hw.activation.licensed"),
+                    0 => CoreLocalization.Get("hw.activation.unlicensed"),
+                    2 or 3 or 4 => CoreLocalization.Get("hw.activation.grace"),
+                    5 => CoreLocalization.Get("hw.activation.notification"),
+                    _ => CoreLocalization.Get("common.unknown")
                 };
             }
         }
@@ -282,7 +285,7 @@ public sealed class HardwareInfoService(IRegistryService registry)
         {
         }
 
-        return "未知";
+        return CoreLocalization.Get("common.unknown");
     }
 
     private static string QueryProcessor()

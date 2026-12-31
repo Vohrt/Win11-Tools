@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.ViewModels;
 using Win11EasyConfig.App.ViewModels.Settings;
 using Win11EasyConfig.Core.Models;
@@ -23,6 +24,8 @@ public sealed partial class CategoryPage : Page
     }
 
     public CategoryPageViewModel ViewModel { get; }
+
+    public string L(string key) => AppLocalization.Get(key);
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
@@ -82,10 +85,10 @@ public sealed partial class CategoryPage : Page
         {
             var dialog = new ContentDialog
             {
-                Title = "请确认",
+                Title = AppLocalization.Get("Dialog.ConfirmTitle"),
                 Content = vm.ConfirmationMessage,
-                PrimaryButtonText = "继续",
-                CloseButtonText = "取消",
+                PrimaryButtonText = AppLocalization.Get("Dialog.Continue"),
+                CloseButtonText = AppLocalization.Get("Dialog.Cancel"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = XamlRoot
             };

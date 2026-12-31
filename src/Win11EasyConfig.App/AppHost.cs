@@ -34,6 +34,8 @@ public static class AppHost
         // App services (session-only, no persistence)
         services.AddSingleton(launchOptions ?? AppLaunchOptions.Current);
         services.AddSingleton<PendingEffectsService>();
+        services.AddSingleton<UpdateService>();
+        services.AddSingleton<UpdateSessionService>();
 
         // Feature services
         services.AddSingleton<EdgeService>();

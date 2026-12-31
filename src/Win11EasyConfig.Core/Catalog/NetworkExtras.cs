@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Settings;
 using Win11EasyConfig.Core.Tweaks;
@@ -24,8 +25,8 @@ internal static class NetworkExtras
             {
                 var result = await runner.RunCmdAsync("ipconfig /flushdns", ct).ConfigureAwait(false);
                 return result.ExitCode == 0
-                    ? new TweakApplyResult(true, "DNS 解析缓存已刷新。")
-                    : TweakApplyResult.Fail($"刷新 DNS 缓存失败：{result.Output.Trim()}");
+                    ? new TweakApplyResult(true, CoreLocalization.Get("action.action.flushDns.done"))
+                    : TweakApplyResult.Fail(CoreLocalization.Format("action.action.flushDns.fail", result.Output.Trim()));
             });
 
         yield return new ActionCommand("action.editHosts", "修改 HOSTS 文件", TweakCategory.Network, "防火墙与常用操作",
@@ -46,10 +47,10 @@ internal static class NetworkExtras
                 {
                     var detail = string.Join("；", new[] { winsock.Output.Trim(), ip.Output.Trim() }
                         .Where(s => !string.IsNullOrWhiteSpace(s)));
-                    return TweakApplyResult.Fail($"重置网络栈出现错误：{detail}");
+                    return TweakApplyResult.Fail(CoreLocalization.Format("action.action.resetWinsock.fail", detail));
                 }
 
-                return new TweakApplyResult(true, "Winsock 与 TCP/IP 网络栈已重置，重启电脑后生效。");
+                return new TweakApplyResult(true, CoreLocalization.Get("action.action.resetWinsock.done"));
             })
         {
             Description = "修复网页打不开、代理残留或网络协议异常，执行后需重启电脑生效。",
@@ -63,8 +64,8 @@ internal static class NetworkExtras
                 await runner.RunCmdAsync("ipconfig /release", ct).ConfigureAwait(false);
                 var renew = await runner.RunCmdAsync("ipconfig /renew", ct).ConfigureAwait(false);
                 return renew.ExitCode == 0
-                    ? new TweakApplyResult(true, "已重新获取 DHCP IP 地址。")
-                    : TweakApplyResult.Fail($"重新获取 IP 失败：{renew.Output.Trim()}");
+                    ? new TweakApplyResult(true, CoreLocalization.Get("action.action.releaseRenewIp.done"))
+                    : TweakApplyResult.Fail(CoreLocalization.Format("action.action.releaseRenewIp.fail", renew.Output.Trim()));
             })
         {
             Description = "网络连接短暂中断数秒后重新向路由器申请 IP 地址。"
@@ -128,18 +129,18 @@ internal static class NetworkExtras
                     var error = !string.IsNullOrWhiteSpace(result.StandardError)
                         ? result.StandardError.Trim()
                         : result.StandardOutput.Trim();
-                    return TweakApplyResult.Fail($"设置 DNS 失败：{error}");
+                    return TweakApplyResult.Fail(CoreLocalization.Format("action.dns.fail", error));
                 }
 
                 await runner.RunCmdAsync("ipconfig /flushdns", ct).ConfigureAwait(false);
 
                 var appliedAdapters = result.StandardOutput.Trim();
-                var label = servers is null ? "自动获取（DHCP）" : string.Join(" / ", servers);
+                var label = servers is null ? CoreLocalization.Get("action.dns.dhcpLabel") : string.Join(" / ", servers);
                 return new TweakApplyResult(
                     true,
                     string.IsNullOrEmpty(appliedAdapters)
-                        ? $"已切换为 {label} 并刷新 DNS 缓存。"
-                        : $"已为「{appliedAdapters}」设为 {label}，并刷新 DNS 缓存。");
+                        ? CoreLocalization.Format("action.dns.doneGeneric", label)
+                        : CoreLocalization.Format("action.dns.doneAdapters", appliedAdapters, label));
             })
         {
             Description = description

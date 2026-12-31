@@ -34,7 +34,11 @@ public sealed partial class StartupItemViewModel : ObservableObject
 
     public string Command => Entry.Command;
 
-    public string SourceLabel => Entry.SourceLabel;
+    public string SourceLabel => Entry.LocalizedSourceLabel;
+
+    public string OpenLocationLabel => AppLocalization.Get("Startup.OpenLocation");
+
+    public string DeleteLabel => AppLocalization.Get("Startup.Delete");
 
     public bool HasTargetPath => !string.IsNullOrWhiteSpace(Entry.TargetPath);
 
@@ -135,7 +139,7 @@ public sealed partial class StartupViewModel : ObservableObject
         catch (Exception ex)
         {
             StatusSeverity = InfoBarSeverity.Error;
-            StatusMessage = $"读取启动项失败：{ex.Message}";
+            StatusMessage = AppLocalization.Format("Startup.LoadError", ex.Message);
         }
         finally
         {
@@ -157,8 +161,8 @@ public sealed partial class StartupViewModel : ObservableObject
         var actual = item.Entry.IsScheduledTask ? enable : _startup.ProbeIsEnabled(item.Entry);
         StatusSeverity = InfoBarSeverity.Success;
         StatusMessage = actual
-            ? $"已启用开机启动项「{item.Name}」。"
-            : $"已禁用开机启动项「{item.Name}」（与任务管理器同步，可随时重新开启）。";
+            ? AppLocalization.Format("Startup.Toggle.Enabled", item.Name)
+            : AppLocalization.Format("Startup.Toggle.Disabled", item.Name);
         return actual;
     }
 
@@ -213,8 +217,8 @@ public sealed partial class StartupViewModel : ObservableObject
 
         IsEmptyResult = Items.Count == 0 && !IsLoading;
         FilterSummary = Items.Count == _allItems.Count
-            ? $"共 {_allItems.Count} 项"
-            : $"显示 {Items.Count} / {_allItems.Count} 项";
+            ? AppLocalization.Format("Startup.Summary.All", _allItems.Count)
+            : AppLocalization.Format("Startup.Summary.Filtered", Items.Count, _allItems.Count);
     }
 
     private bool MatchesSourceFilter(StartupItemViewModel item) => SourceFilterIndex switch

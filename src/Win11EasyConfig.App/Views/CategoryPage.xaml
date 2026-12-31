@@ -60,7 +60,7 @@
                                             <TextBlock
                                                 Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Text="推荐开启" />
+                                                Text="{x:Bind RecommendOnLabel}" />
                                         </Border>
                                         <Border
                                             Padding="6,1"
@@ -71,7 +71,7 @@
                                             <TextBlock
                                                 Foreground="{ThemeResource RecommendOffBadgeForegroundBrush}"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Text="推荐关闭" />
+                                                Text="{x:Bind RecommendOffLabel}" />
                                         </Border>
                                         <Border
                                             Padding="6,1"
@@ -82,7 +82,7 @@
                                             <TextBlock
                                                 Foreground="{ThemeResource SystemFillColorCautionBrush}"
                                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                                Text="需谨慎" />
+                                                Text="{x:Bind CautionLabel}" />
                                         </Border>
                                     </StackPanel>
 
@@ -114,7 +114,7 @@
                                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                             Style="{StaticResource CaptionTextBlockStyle}"
                                             Visibility="{x:Bind IsUnknown, Mode=OneWay}"
-                                            Text="无法读取当前状态" />
+                                            Text="{x:Bind UnknownStateLabel}" />
                                         <TextBlock
                                             Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                             Style="{StaticResource CaptionTextBlockStyle}"
@@ -267,7 +267,7 @@
                                     SpinButtonPlacementMode="Inline"
                                     Value="{x:Bind Value, Mode=TwoWay}" />
                                 <Button
-                                    Content="应用"
+                                    Content="{x:Bind ApplyButtonText}"
                                     IsEnabled="{x:Bind IsAvailable, Mode=OneWay}"
                                     Command="{x:Bind ApplyCommand}" />
                             </StackPanel>
@@ -405,7 +405,7 @@
                         TextWrapping="Wrap"
                         Text="{x:Bind ViewModel.Subtitle, Mode=OneWay}" />
                 </StackPanel>
-                <Button Grid.Column="1" VerticalAlignment="Top" Command="{x:Bind ViewModel.RefreshCommand}" Content="重新读取状态" />
+                <Button Grid.Column="1" VerticalAlignment="Top" Command="{x:Bind ViewModel.RefreshCommand}" Content="{x:Bind L('Category.Refresh')}" />
             </Grid>
         </Grid>
 
@@ -434,7 +434,7 @@
                         Margin="2,12,0,6"
                         Style="{StaticResource BodyStrongTextBlockStyle}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="选项设置"
+                        Text="{x:Bind L('Category.Section.Choices')}"
                         Visibility="{x:Bind ViewModel.HasChoices, Mode=OneWay}" />
                     <ItemsControl
                         x:Name="ChoicesList"
@@ -445,7 +445,7 @@
                         Margin="2,12,0,6"
                         Style="{StaticResource BodyStrongTextBlockStyle}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="数值调节"
+                        Text="{x:Bind L('Category.Section.Numerics')}"
                         Visibility="{x:Bind ViewModel.HasNumerics, Mode=OneWay}" />
                     <ItemsControl
                         x:Name="NumericsList"
@@ -456,7 +456,7 @@
                         Margin="2,12,0,6"
                         Style="{StaticResource BodyStrongTextBlockStyle}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Text="快捷操作"
+                        Text="{x:Bind L('Category.Section.Actions')}"
                         Visibility="{x:Bind ViewModel.HasActionGroups, Mode=OneWay}" />
                     <ItemsControl
                         x:Name="ActionsList"

@@ -67,77 +67,77 @@
             </muxc:NavigationView.AutoSuggestBox>
 
             <muxc:NavigationView.MenuItems>
-                <muxc:NavigationViewItem Content="概览" Tag="Overview">
+                <muxc:NavigationViewItem x:Name="NavOverview" Content="概览" Tag="Overview">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE80F;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItemHeader Content="系统调整" />
+                <muxc:NavigationViewItemHeader x:Name="NavHeaderSystem" Content="系统调整" />
 
-                <muxc:NavigationViewItem Content="系统设置" Tag="System">
+                <muxc:NavigationViewItem x:Name="NavSystem" Content="系统设置" Tag="System">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE770;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="高级设置" Tag="Advanced">
+                <muxc:NavigationViewItem x:Name="NavAdvanced" Content="高级设置" Tag="Advanced">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE9F5;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="资源管理器" Tag="Explorer">
+                <muxc:NavigationViewItem x:Name="NavExplorer" Content="资源管理器" Tag="Explorer">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xEC50;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="任务栏" Tag="Taskbar">
+                <muxc:NavigationViewItem x:Name="NavTaskbar" Content="任务栏" Tag="Taskbar">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE7F4;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="隐私" Tag="Privacy">
+                <muxc:NavigationViewItem x:Name="NavPrivacy" Content="隐私" Tag="Privacy">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE72E;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="性能与远程" Tag="Performance">
+                <muxc:NavigationViewItem x:Name="NavPerformance" Content="性能与远程" Tag="Performance">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE9D9;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="网络" Tag="Network">
+                <muxc:NavigationViewItem x:Name="NavNetwork" Content="网络" Tag="Network">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE968;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItemHeader Content="实用工具" />
+                <muxc:NavigationViewItemHeader x:Name="NavHeaderUtilities" Content="实用工具" />
 
-                <muxc:NavigationViewItem Content="Edge 管理" Tag="Edge">
+                <muxc:NavigationViewItem x:Name="NavEdge" Content="Edge 管理" Tag="Edge">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE774;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="应用商店" Tag="Apps">
+                <muxc:NavigationViewItem x:Name="NavApps" Content="应用商店" Tag="Apps">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE71D;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="开机启动项" Tag="Startup">
+                <muxc:NavigationViewItem x:Name="NavStartup" Content="开机启动项" Tag="Startup">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE7E8;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
 
-                <muxc:NavigationViewItem Content="健康与清理" Tag="Health">
+                <muxc:NavigationViewItem x:Name="NavHealth" Content="健康与清理" Tag="Health">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE95E;" />
                     </muxc:NavigationViewItem.Icon>
@@ -145,16 +145,54 @@
             </muxc:NavigationView.MenuItems>
 
             <muxc:NavigationView.FooterMenuItems>
-                <muxc:NavigationViewItem Content="系统信息" Tag="SystemInfo">
+                <muxc:NavigationViewItem
+                    x:Name="NavLanguageItem"
+                    Content="语言：简体中文"
+                    SelectsOnInvoked="False"
+                    Tapped="OnLanguageNavItemTapped">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xF2B7;" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+
+                <muxc:NavigationViewItem x:Name="NavSystemInfo" Content="系统信息" Tag="SystemInfo">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE946;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
             </muxc:NavigationView.FooterMenuItems>
 
-            <Grid RowDefinitions="Auto,*">
+            <Grid RowDefinitions="Auto,Auto,*">
+                <!-- Update notification banner -->
                 <muxc:InfoBar
+                    x:Name="UpdateBanner"
                     Grid.Row="0"
+                    Margin="28,8,28,0"
+                    Severity="Informational"
+                    IsClosable="True"
+                    IsOpen="{x:Bind UpdateSession.IsBannerOpen, Mode=OneWay}"
+                    Title="{x:Bind UpdateSession.BannerTitle, Mode=OneWay}"
+                    Message="{x:Bind UpdateSession.BannerMessage, Mode=OneWay}"
+                    Closed="UpdateBanner_Closed">
+                    <muxc:InfoBar.Content>
+                        <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
+                            <Button
+                                x:Name="UpdateBannerActionBtn"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Click="OnOpenUpdateDialogClick"
+                                Content="查看并更新" />
+                            <Button
+                                x:Name="UpdateBannerReleaseBtn"
+                                Click="OnOpenReleasePageClick"
+                                Content="打开发布页" />
+                        </StackPanel>
+                    </muxc:InfoBar.Content>
+                </muxc:InfoBar>
+
+                <!-- Pending system effects banner -->
+                <muxc:InfoBar
+                    x:Name="PendingEffectsBar"
+                    Grid.Row="1"
                     Margin="28,8,28,0"
                     Title="存在待生效的更改"
                     Severity="Warning"
@@ -165,15 +203,18 @@
                     <muxc:InfoBar.Content>
                         <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
                             <Button
+                                x:Name="RestartExplorerBtn"
                                 Style="{StaticResource AccentButtonStyle}"
                                 Click="OnRestartExplorerClick"
                                 Content="重启文件资源管理器"
                                 Visibility="{x:Bind PendingEffects.ShowRestartExplorerAction, Mode=OneWay}" />
                             <Button
+                                x:Name="SignOutBtn"
                                 Click="OnSignOutClick"
                                 Content="注销重新登录"
                                 Visibility="{x:Bind PendingEffects.ShowSignOutAction, Mode=OneWay}" />
                             <Button
+                                x:Name="RebootBtn"
                                 Click="OnRebootClick"
                                 Content="立即重启电脑"
                                 Visibility="{x:Bind PendingEffects.ShowRebootAction, Mode=OneWay}" />
@@ -181,7 +222,7 @@
                     </muxc:InfoBar.Content>
                 </muxc:InfoBar>
 
-                <Frame x:Name="ContentFrame" Grid.Row="1" />
+                <Frame x:Name="ContentFrame" Grid.Row="2" />
             </Grid>
         </muxc:NavigationView>
     </Grid>

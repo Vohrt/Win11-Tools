@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="action.action.addSearchFirewallRule.desc" xml:space="preserve"><value>Blocks outbound internet access for SearchHost.exe without affecting Edge browser searches.</value></data>
+  <data name="action.action.addSearchFirewallRule.done" xml:space="preserve"><value>Firewall rule added. Ensure Windows Firewall is enabled for it to take effect.</value></data>
+  <data name="action.action.addSearchFirewallRule.title" xml:space="preserve"><value>Add Search Firewall Rule</value></data>
+  <data name="action.action.clearEventLogs.confirm" xml:space="preserve"><value>This will permanently clear all Windows Event Logs. Continue?</value></data>
+  <data name="action.action.clearEventLogs.done" xml:space="preserve"><value>Windows Event Logs cleared.</value></data>
+  <data name="action.action.clearEventLogs.title" xml:space="preserve"><value>Clear Windows Event Logs</value></data>
+  <data name="action.action.desktopIcons.title" xml:space="preserve"><value>Desktop Icon Settings…</value></data>
+  <data name="action.action.disableSearchService.confirm" xml:space="preserve"><value>This stops and disables the Windows Search indexing service, which affects built-in search. Continue?</value></data>
+  <data name="action.action.disableSearchService.desc" xml:space="preserve"><value>Stops real-time file indexing to save disk/CPU resources. Great if you use tools like Everything.</value></data>
+  <data name="action.action.disableSearchService.done" xml:space="preserve"><value>Windows Search indexing service stopped and disabled.</value></data>
+  <data name="action.action.disableSearchService.title" xml:space="preserve"><value>Stop &amp; Disable Windows Search Service</value></data>
+  <data name="action.action.dnsAli.desc" xml:space="preserve"><value>Primary 223.5.5.5 / Secondary 223.6.6.6 — fast public DNS in Mainland China / Asia.</value></data>
+  <data name="action.action.dnsAli.title" xml:space="preserve"><value>Set Alibaba DNS (223.5.5.5)</value></data>
+  <data name="action.action.dnsAuto.desc" xml:space="preserve"><value>Resets active network adapters to obtain DNS servers automatically via DHCP.</value></data>
+  <data name="action.action.dnsAuto.title" xml:space="preserve"><value>Restore Automatic DNS (DHCP)</value></data>
+  <data name="action.action.dnsCloudflare.desc" xml:space="preserve"><value>Primary 1.1.1.1 / Secondary 1.0.0.1 — fast, privacy-focused global public DNS.</value></data>
+  <data name="action.action.dnsCloudflare.title" xml:space="preserve"><value>Set Cloudflare DNS (1.1.1.1)</value></data>
+  <data name="action.action.dnsTencent.desc" xml:space="preserve"><value>Primary 119.29.29.29 / Secondary 182.254.116.116 — low-latency public DNS.</value></data>
+  <data name="action.action.dnsTencent.title" xml:space="preserve"><value>Set DNSPod Public DNS (119.29.29.29)</value></data>
+  <data name="action.action.editHosts.title" xml:space="preserve"><value>Edit HOSTS File</value></data>
+  <data name="action.action.emptyRecycleBin.confirm" xml:space="preserve"><value>Empty the Recycle Bin? This action cannot be undone.</value></data>
+  <data name="action.action.emptyRecycleBin.done" xml:space="preserve"><value>Recycle Bin emptied.</value></data>
+  <data name="action.action.emptyRecycleBin.title" xml:space="preserve"><value>Empty Recycle Bin</value></data>
+  <data name="action.action.enableSearchService.done" xml:space="preserve"><value>Windows Search indexing service restored.</value></data>
+  <data name="action.action.enableSearchService.title" xml:space="preserve"><value>Restore Windows Search Service</value></data>
+  <data name="action.action.enableUltimatePerformance.desc" xml:space="preserve"><value>Unlocks and activates Windows' hidden Ultimate Performance power scheme for desktops and plugged-in gaming.</value></data>
+  <data name="action.action.enableUltimatePerformance.done" xml:space="preserve"><value>Switched to the Ultimate Performance power plan.</value></data>
+  <data name="action.action.enableUltimatePerformance.failDetail" xml:space="preserve"><value>Failed to create Ultimate Performance plan: {0}</value></data>
+  <data name="action.action.enableUltimatePerformance.failNoDetail" xml:space="preserve"><value>Failed to create Ultimate Performance plan (some Modern Standby laptops do not support it).</value></data>
+  <data name="action.action.enableUltimatePerformance.title" xml:space="preserve"><value>Enable Ultimate Performance Plan</value></data>
+  <data name="action.action.eventViewer.title" xml:space="preserve"><value>Event Viewer…</value></data>
+  <data name="action.action.firewallRules.title" xml:space="preserve"><value>Advanced Firewall Rules…</value></data>
+  <data name="action.action.firewallStatus.title" xml:space="preserve"><value>Windows Firewall Status…</value></data>
+  <data name="action.action.flushDns.done" xml:space="preserve"><value>DNS resolver cache flushed.</value></data>
+  <data name="action.action.flushDns.fail" xml:space="preserve"><value>Failed to flush DNS cache: {0}</value></data>
+  <data name="action.action.flushDns.title" xml:space="preserve"><value>Flush DNS Cache</value></data>
+  <data name="action.action.openComputerMgmt.title" xml:space="preserve"><value>Computer Management</value></data>
+  <data name="action.action.openControlPanel.title" xml:space="preserve"><value>Control Panel</value></data>
+  <data name="action.action.openDeviceMgr.title" xml:space="preserve"><value>Device Manager</value></data>
+  <data name="action.action.openDiskMgmt.title" xml:space="preserve"><value>Disk Management</value></data>
+  <data name="action.action.openGodMode.title" xml:space="preserve"><value>God Mode</value></data>
+  <data name="action.action.openNetwork.title" xml:space="preserve"><value>Network Connections</value></data>
+  <data name="action.action.openOsk.title" xml:space="preserve"><value>On-Screen Keyboard</value></data>
+  <data name="action.action.openPower.title" xml:space="preserve"><value>Power Options</value></data>
+  <data name="action.action.openPrograms.title" xml:space="preserve"><value>Programs &amp; Features</value></data>
+  <data name="action.action.openSettings.title" xml:space="preserve"><value>Windows Settings</value></data>
+  <data name="action.action.performanceOptions.title" xml:space="preserve"><value>Performance Options…</value></data>
+  <data name="action.action.refreshIconCache.done" xml:space="preserve"><value>Notified Windows Shell to refresh the icon cache.</value></data>
+  <data name="action.action.refreshIconCache.title" xml:space="preserve"><value>Refresh Icon Cache</value></data>
+  <data name="action.action.releaseRenewIp.desc" xml:space="preserve"><value>Briefly drops the connection to request a fresh DHCP lease from your router.</value></data>
+  <data name="action.action.releaseRenewIp.done" xml:space="preserve"><value>DHCP IP address renewed.</value></data>
+  <data name="action.action.releaseRenewIp.fail" xml:space="preserve"><value>Failed to renew IP address: {0}</value></data>
+  <data name="action.action.releaseRenewIp.title" xml:space="preserve"><value>Release &amp; Renew DHCP IP</value></data>
+  <data name="action.action.removeSearchFirewallRule.done" xml:space="preserve"><value>Firewall rule removed.</value></data>
+  <data name="action.action.removeSearchFirewallRule.title" xml:space="preserve"><value>Remove Search Firewall Rule</value></data>
+  <data name="action.action.resetWinsock.confirm" xml:space="preserve"><value>Reset the Winsock and TCP/IP stack? Virtual adapters or custom configs may need reconfiguring, and a reboot is required.</value></data>
+  <data name="action.action.resetWinsock.desc" xml:space="preserve"><value>Repairs broken proxy remnants and corrupted network sockets. Reboot required after running.</value></data>
+  <data name="action.action.resetWinsock.done" xml:space="preserve"><value>Winsock and TCP/IP stack reset. Restart your PC to apply.</value></data>
+  <data name="action.action.resetWinsock.fail" xml:space="preserve"><value>Error resetting network stack: {0}</value></data>
+  <data name="action.action.resetWinsock.title" xml:space="preserve"><value>Reset Winsock &amp; TCP/IP Stack</value></data>
+  <data name="action.action.restartExplorer.confirm" xml:space="preserve"><value>Restart File Explorer now? The desktop and taskbar will briefly disappear.</value></data>
+  <data name="action.action.restartExplorer.done" xml:space="preserve"><value>File Explorer has been restarted.</value></data>
+  <data name="action.action.restartExplorer.title" xml:space="preserve"><value>Restart File Explorer</value></data>
+  <data name="action.action.restoreBalancedPower.desc" xml:space="preserve"><value>Switches back to the default Windows Balanced power scheme.</value></data>
+  <data name="action.action.restoreBalancedPower.done" xml:space="preserve"><value>Restored the default Balanced power plan.</value></data>
+  <data name="action.action.restoreBalancedPower.fail" xml:space="preserve"><value>Failed to restore power plan: {0}</value></data>
+  <data name="action.action.restoreBalancedPower.title" xml:space="preserve"><value>Restore Balanced Power Plan</value></data>
+  <data name="action.dns.dhcpLabel" xml:space="preserve"><value>Automatic (DHCP)</value></data>
+  <data name="action.dns.doneAdapters" xml:space="preserve"><value>Applied {1} to '{0}' and flushed DNS cache.</value></data>
+  <data name="action.dns.doneGeneric" xml:space="preserve"><value>Switched DNS to {0} and flushed DNS cache.</value></data>
+  <data name="action.dns.fail" xml:space="preserve"><value>Failed to apply DNS: {0}</value></data>
+  <data name="action.powerPlan.activateFail" xml:space="preserve"><value>Failed to activate power plan: {0}</value></data>
+  <data name="app.Clipchamp.Clipchamp.desc" xml:space="preserve"><value>Microsoft's built-in video creation and editing app.</value></data>
+  <data name="app.Clipchamp.Clipchamp.name" xml:space="preserve"><value>Clipchamp</value></data>
+  <data name="app.DolbyLaboratories.DolbyVisionAccess.desc" xml:space="preserve"><value>Required for HDR and Dolby Vision video playback.</value></data>
+  <data name="app.DolbyLaboratories.DolbyVisionAccess.name" xml:space="preserve"><value>Dolby Vision Extensions</value></data>
+  <data name="app.Microsoft.549981C3F5F10.desc" xml:space="preserve"><value>Discontinued Windows assistant (no longer available on Store; detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.549981C3F5F10.name" xml:space="preserve"><value>Cortana</value></data>
+  <data name="app.Microsoft.AV1VideoExtension.name" xml:space="preserve"><value>AV1 Video Extension</value></data>
+  <data name="app.Microsoft.BingNews.name" xml:space="preserve"><value>Microsoft News</value></data>
+  <data name="app.Microsoft.BingSearch.desc" xml:space="preserve"><value>Powers Bing web results inside Windows Search. Safe to uninstall for local-only search.</value></data>
+  <data name="app.Microsoft.BingSearch.name" xml:space="preserve"><value>Bing Search</value></data>
+  <data name="app.Microsoft.BingWeather.name" xml:space="preserve"><value>Weather</value></data>
+  <data name="app.Microsoft.Copilot.desc" xml:space="preserve"><value>Microsoft's standalone Copilot AI app. Safe to uninstall if unused.</value></data>
+  <data name="app.Microsoft.Copilot.name" xml:space="preserve"><value>Microsoft Copilot</value></data>
+  <data name="app.Microsoft.GamingApp.desc" xml:space="preserve"><value>Xbox app for PC Game Pass and Xbox gaming.</value></data>
+  <data name="app.Microsoft.GamingApp.name" xml:space="preserve"><value>Xbox</value></data>
+  <data name="app.Microsoft.GamingServices.desc" xml:space="preserve"><value>Required to run Xbox / Game Pass games. Safe to remove if unused.</value></data>
+  <data name="app.Microsoft.GamingServices.name" xml:space="preserve"><value>Gaming Services</value></data>
+  <data name="app.Microsoft.GetHelp.name" xml:space="preserve"><value>Get Help</value></data>
+  <data name="app.Microsoft.Getstarted.desc" xml:space="preserve"><value>Legacy Windows Tips app (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.Getstarted.name" xml:space="preserve"><value>Microsoft Tips</value></data>
+  <data name="app.Microsoft.HEIFImageExtension.name" xml:space="preserve"><value>HEIF Image Extensions</value></data>
+  <data name="app.Microsoft.HEVCVideoExtension.desc" xml:space="preserve"><value>OEM-bundled free HEVC codec (restricted on Store; detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.HEVCVideoExtension.name" xml:space="preserve"><value>HEVC Video Extensions from Device Manufacturer</value></data>
+  <data name="app.Microsoft.HEVCVideoExtensions.desc" xml:space="preserve"><value>Paid HEVC codec from Store. Keep only one if the OEM edition is already installed.</value></data>
+  <data name="app.Microsoft.HEVCVideoExtensions.name" xml:space="preserve"><value>HEVC Video Extensions</value></data>
+  <data name="app.Microsoft.MSPaint.desc" xml:space="preserve"><value>Discontinued 3D drawing app (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.MSPaint.name" xml:space="preserve"><value>Paint 3D</value></data>
+  <data name="app.Microsoft.Microsoft3DViewer.desc" xml:space="preserve"><value>Discontinued 3D model viewer (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.Microsoft3DViewer.name" xml:space="preserve"><value>3D Viewer</value></data>
+  <data name="app.Microsoft.MicrosoftOfficeHub.desc" xml:space="preserve"><value>Hub app for Microsoft 365 web and desktop productivity apps.</value></data>
+  <data name="app.Microsoft.MicrosoftOfficeHub.name" xml:space="preserve"><value>Microsoft 365</value></data>
+  <data name="app.Microsoft.MicrosoftPCManager.desc" xml:space="preserve"><value>Microsoft's official PC cleanup and system maintenance utility.</value></data>
+  <data name="app.Microsoft.MicrosoftPCManager.name" xml:space="preserve"><value>Microsoft PC Manager</value></data>
+  <data name="app.Microsoft.MicrosoftSolitaireCollection.desc" xml:space="preserve"><value>Classic Microsoft card game bundle (Klondike, Spider, FreeCell, TriPeaks, Pyramid).</value></data>
+  <data name="app.Microsoft.MicrosoftSolitaireCollection.name" xml:space="preserve"><value>Microsoft Solitaire Collection</value></data>
+  <data name="app.Microsoft.MicrosoftStickyNotes.name" xml:space="preserve"><value>Sticky Notes</value></data>
+  <data name="app.Microsoft.OutlookForWindows.desc" xml:space="preserve"><value>New web-based Outlook client combining email, calendar, and contacts.</value></data>
+  <data name="app.Microsoft.OutlookForWindows.name" xml:space="preserve"><value>Outlook for Windows</value></data>
+  <data name="app.Microsoft.Paint.name" xml:space="preserve"><value>Paint</value></data>
+  <data name="app.Microsoft.People.desc" xml:space="preserve"><value>Legacy Windows contacts component (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.People.name" xml:space="preserve"><value>Microsoft People</value></data>
+  <data name="app.Microsoft.PhotosLegacy.desc" xml:space="preserve"><value>Legacy Windows Photos app (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.PhotosLegacy.name" xml:space="preserve"><value>Photos Legacy</value></data>
+  <data name="app.Microsoft.PowerAutomateDesktop.desc" xml:space="preserve"><value>Microsoft's desktop RPA tool for automating repetitive UI tasks.</value></data>
+  <data name="app.Microsoft.PowerAutomateDesktop.name" xml:space="preserve"><value>Power Automate</value></data>
+  <data name="app.Microsoft.RawImageExtension.name" xml:space="preserve"><value>Raw Image Extension</value></data>
+  <data name="app.Microsoft.ScreenSketch.name" xml:space="preserve"><value>Snipping Tool</value></data>
+  <data name="app.Microsoft.SkypeApp.desc" xml:space="preserve"><value>Retired Microsoft messaging app (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.SkypeApp.name" xml:space="preserve"><value>Skype</value></data>
+  <data name="app.Microsoft.Todos.name" xml:space="preserve"><value>Microsoft To Do</value></data>
+  <data name="app.Microsoft.VP9VideoExtensions.name" xml:space="preserve"><value>VP9 Video Extensions</value></data>
+  <data name="app.Microsoft.WebMediaExtensions.name" xml:space="preserve"><value>Web Media Extensions</value></data>
+  <data name="app.Microsoft.WebpImageExtension.name" xml:space="preserve"><value>WebP Image Extensions</value></data>
+  <data name="app.Microsoft.Windows.DevHome.desc" xml:space="preserve"><value>Developer dashboard for machine configuration, GitHub widgets, and Dev Drives.</value></data>
+  <data name="app.Microsoft.Windows.DevHome.name" xml:space="preserve"><value>Dev Home</value></data>
+  <data name="app.Microsoft.Windows.Photos.name" xml:space="preserve"><value>Photos</value></data>
+  <data name="app.Microsoft.WindowsAlarms.name" xml:space="preserve"><value>Clock</value></data>
+  <data name="app.Microsoft.WindowsCalculator.name" xml:space="preserve"><value>Calculator</value></data>
+  <data name="app.Microsoft.WindowsCamera.name" xml:space="preserve"><value>Camera</value></data>
+  <data name="app.Microsoft.WindowsFeedbackHub.name" xml:space="preserve"><value>Feedback Hub</value></data>
+  <data name="app.Microsoft.WindowsMaps.desc" xml:space="preserve"><value>Deprecated Microsoft Maps app (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.WindowsMaps.name" xml:space="preserve"><value>Windows Maps</value></data>
+  <data name="app.Microsoft.WindowsNotepad.name" xml:space="preserve"><value>Notepad</value></data>
+  <data name="app.Microsoft.WindowsScan.desc" xml:space="preserve"><value>Scan documents and photos directly from connected scanners.</value></data>
+  <data name="app.Microsoft.WindowsScan.name" xml:space="preserve"><value>Windows Scan</value></data>
+  <data name="app.Microsoft.WindowsSoundRecorder.name" xml:space="preserve"><value>Sound Recorder</value></data>
+  <data name="app.Microsoft.WindowsStore.desc" xml:space="preserve"><value>Official Microsoft Store client. Can be reinstalled via WinGet or Store.</value></data>
+  <data name="app.Microsoft.WindowsStore.name" xml:space="preserve"><value>Microsoft Store</value></data>
+  <data name="app.Microsoft.WindowsTerminal.name" xml:space="preserve"><value>Windows Terminal</value></data>
+  <data name="app.Microsoft.Xbox.TCUI.desc" xml:space="preserve"><value>Xbox Live cloud API component for games. Safe to remove if unused.</value></data>
+  <data name="app.Microsoft.Xbox.TCUI.name" xml:space="preserve"><value>Xbox TCUI</value></data>
+  <data name="app.Microsoft.XboxApp.desc" xml:space="preserve"><value>Legacy Xbox app replaced by the new Xbox app (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.XboxApp.name" xml:space="preserve"><value>Xbox Console Companion</value></data>
+  <data name="app.Microsoft.XboxGameOverlay.desc" xml:space="preserve"><value>Companion plugin for Xbox Game Bar (detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.XboxGameOverlay.name" xml:space="preserve"><value>Xbox Game Bar Plugin</value></data>
+  <data name="app.Microsoft.XboxGamingOverlay.desc" xml:space="preserve"><value>Built-in Windows gaming overlay for screen capture, performance monitoring, and Xbox chat.</value></data>
+  <data name="app.Microsoft.XboxGamingOverlay.name" xml:space="preserve"><value>Xbox Game Bar</value></data>
+  <data name="app.Microsoft.XboxIdentityProvider.desc" xml:space="preserve"><value>Enables Xbox Live sign-in for PC games. Safe to remove if you don't use Xbox.</value></data>
+  <data name="app.Microsoft.XboxIdentityProvider.name" xml:space="preserve"><value>Xbox Identity Provider</value></data>
+  <data name="app.Microsoft.XboxSpeechToTextOverlay.desc" xml:space="preserve"><value>In-game speech-to-text overlay (no public Store ID; detect &amp; remove only).</value></data>
+  <data name="app.Microsoft.XboxSpeechToTextOverlay.name" xml:space="preserve"><value>Xbox Game Speech Window</value></data>
+  <data name="app.Microsoft.YourPhone.desc" xml:space="preserve"><value>Sync calls, texts, photos, and notifications between your phone and PC.</value></data>
+  <data name="app.Microsoft.YourPhone.name" xml:space="preserve"><value>Phone Link</value></data>
+  <data name="app.Microsoft.ZuneMusic.name" xml:space="preserve"><value>Media Player</value></data>
+  <data name="app.Microsoft.ZuneVideo.name" xml:space="preserve"><value>Movies &amp; TV</value></data>
+  <data name="app.MicrosoftCorporationII.MicrosoftFamily.desc" xml:space="preserve"><value>Parental controls and digital safety monitoring for family accounts.</value></data>
+  <data name="app.MicrosoftCorporationII.MicrosoftFamily.name" xml:space="preserve"><value>Microsoft Family Safety</value></data>
+  <data name="app.MicrosoftCorporationII.QuickAssist.desc" xml:space="preserve"><value>Remote screen-sharing assistance tool for helping friends or family.</value></data>
+  <data name="app.MicrosoftCorporationII.QuickAssist.name" xml:space="preserve"><value>Quick Assist</value></data>
+  <data name="app.MicrosoftTeams.desc" xml:space="preserve"><value>Chat, video meetings, and collaboration client from Microsoft.</value></data>
+  <data name="app.MicrosoftTeams.name" xml:space="preserve"><value>Microsoft Teams</value></data>
+  <data name="app.MicrosoftWindows.Client.WebExperience.name" xml:space="preserve"><value>Widgets (Web Experience Pack)</value></data>
+  <data name="app.MicrosoftWindows.CrossDevice.desc" xml:space="preserve"><value>Background host for Phone Link, mobile camera sharing, and cross-device features.</value></data>
+  <data name="app.MicrosoftWindows.CrossDevice.name" xml:space="preserve"><value>Cross-Device Experience Host</value></data>
+  <data name="app.microsoft.windowscommunicationsapps.name" xml:space="preserve"><value>Mail and Calendar</value></data>
+  <data name="apps.deprovisionFailCode" xml:space="preserve"><value>Failed to remove provisioned package '{0}' (exit code {1}): {2}</value></data>
+  <data name="apps.deprovisionNeedAdmin" xml:space="preserve"><value>Failed to remove provisioned package '{0}': administrator privileges required.</value></data>
+  <data name="apps.deprovisionNotFound" xml:space="preserve"><value>No provisioned package found for '{0}'.</value></data>
+  <data name="apps.deprovisionOk" xml:space="preserve"><value>Removed provisioned package for '{0}'.</value></data>
+  <data name="apps.uninstallAndDeprovisionOk" xml:space="preserve"><value>Uninstalled '{0}' and removed its provisioned package.</value></data>
+  <data name="apps.uninstallFail" xml:space="preserve"><value>Failed to uninstall '{0}': {1}</value></data>
+  <data name="apps.uninstallOk" xml:space="preserve"><value>Uninstalled '{0}'.</value></data>
+  <data name="apps.uninstallPartialFail" xml:space="preserve"><value>Uninstalled '{0}' for current user, but failed to remove provisioned package: {1}</value></data>
+  <data name="choice.explorer.launchTo.opt.0" xml:space="preserve"><value>Home</value></data>
+  <data name="choice.explorer.launchTo.opt.1" xml:space="preserve"><value>This PC</value></data>
+  <data name="choice.explorer.launchTo.title" xml:space="preserve"><value>Open File Explorer To</value></data>
+  <data name="choice.explorer.rightClickMenu.desc" xml:space="preserve"><value>Switch between Windows 11's compact context menu and the full classic Windows 10 menu.</value></data>
+  <data name="choice.explorer.rightClickMenu.opt.0" xml:space="preserve"><value>Windows 11 Modern Menu</value></data>
+  <data name="choice.explorer.rightClickMenu.opt.1" xml:space="preserve"><value>Windows 10 Classic Menu</value></data>
+  <data name="choice.explorer.rightClickMenu.title" xml:space="preserve"><value>Context Menu Style</value></data>
+  <data name="choice.privacy.startMenuRows.desc" xml:space="preserve"><value>Adjusts the balance between Pinned apps and Recommended items in the Windows 11 Start menu.</value></data>
+  <data name="choice.privacy.startMenuRows.opt.0" xml:space="preserve"><value>Default Layout</value></data>
+  <data name="choice.privacy.startMenuRows.opt.1" xml:space="preserve"><value>More Pins (Fewer Recommendations)</value></data>
+  <data name="choice.privacy.startMenuRows.opt.2" xml:space="preserve"><value>More Recommendations</value></data>
+  <data name="choice.privacy.startMenuRows.title" xml:space="preserve"><value>Start Menu Layout Balance</value></data>
+  <data name="choice.system.updateChannel.desc" xml:space="preserve"><value>Recommended 'Security First': receive security fixes while deferring feature upgrades by 365 days and quality updates by 4 days (Pro+).</value></data>
+  <data name="choice.system.updateChannel.opt.0" xml:space="preserve"><value>Default (receive all updates as released)</value></data>
+  <data name="choice.system.updateChannel.opt.1" xml:space="preserve"><value>Security First (defer feature 365d, quality 4d)</value></data>
+  <data name="choice.system.updateChannel.title" xml:space="preserve"><value>Windows Update Deferral Policy</value></data>
+  <data name="choice.taskbar.alignment.opt.0" xml:space="preserve"><value>Left</value></data>
+  <data name="choice.taskbar.alignment.opt.1" xml:space="preserve"><value>Center</value></data>
+  <data name="choice.taskbar.alignment.title" xml:space="preserve"><value>Taskbar Alignment</value></data>
+  <data name="choice.taskbar.buttonMerge.opt.0" xml:space="preserve"><value>Always</value></data>
+  <data name="choice.taskbar.buttonMerge.opt.1" xml:space="preserve"><value>When Taskbar Is Full</value></data>
+  <data name="choice.taskbar.buttonMerge.opt.2" xml:space="preserve"><value>Never</value></data>
+  <data name="choice.taskbar.buttonMerge.title" xml:space="preserve"><value>Combine Taskbar Buttons</value></data>
+  <data name="choice.taskbar.searchBox.opt.0" xml:space="preserve"><value>Hidden</value></data>
+  <data name="choice.taskbar.searchBox.opt.1" xml:space="preserve"><value>Search Icon Only</value></data>
+  <data name="choice.taskbar.searchBox.opt.2" xml:space="preserve"><value>Search Box</value></data>
+  <data name="choice.taskbar.searchBox.opt.3" xml:space="preserve"><value>Search Icon and Label</value></data>
+  <data name="choice.taskbar.searchBox.title" xml:space="preserve"><value>Taskbar Search Style</value></data>
+  <data name="common.currentVersion" xml:space="preserve"><value>current version</value></data>
+  <data name="common.listSep" xml:space="preserve"><value>; </value></data>
+  <data name="common.unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="common.unknownError" xml:space="preserve"><value>Unknown error</value></data>
+  <data name="edge.channel.beta" xml:space="preserve"><value>Beta</value></data>
+  <data name="edge.channel.canary" xml:space="preserve"><value>Canary</value></data>
+  <data name="edge.channel.dev" xml:space="preserve"><value>Dev</value></data>
+  <data name="edge.channel.globalWebView2" xml:space="preserve"><value>System-wide WebView2</value></data>
+  <data name="edge.channel.stable" xml:space="preserve"><value>Stable</value></data>
+  <data name="edge.channel.userWebView2" xml:space="preserve"><value>Per-user WebView2</value></data>
+  <data name="edge.edge.backgroundMode.desc" xml:space="preserve"><value>Recommended off. Fully exits Edge background processes once all browser windows are closed.</value></data>
+  <data name="edge.edge.backgroundMode.title" xml:space="preserve"><value>Continue Running Background Apps After Closing</value></data>
+  <data name="edge.edge.diagnosticData.desc" xml:space="preserve"><value>Recommended off. Stops sending Edge usage statistics and diagnostic telemetry to Microsoft.</value></data>
+  <data name="edge.edge.diagnosticData.title" xml:space="preserve"><value>Edge Diagnostic &amp; Usage Telemetry</value></data>
+  <data name="edge.edge.firstRunExperience.desc" xml:space="preserve"><value>Recommended off. Skips the onboarding wizard on first launch or new profile creation.</value></data>
+  <data name="edge.edge.firstRunExperience.title" xml:space="preserve"><value>First-Run Welcome Experience</value></data>
+  <data name="edge.edge.newTabContent.desc" xml:space="preserve"><value>Recommended off. Removes MSN news feeds and promotional cards from the New Tab page.</value></data>
+  <data name="edge.edge.newTabContent.title" xml:space="preserve"><value>New Tab MSN Feed &amp; Promotions</value></data>
+  <data name="edge.edge.recommendations.desc" xml:space="preserve"><value>Recommended off. Suppresses 'Use recommended settings' and feature promotion popups.</value></data>
+  <data name="edge.edge.recommendations.title" xml:space="preserve"><value>Edge Feature Recommendations &amp; Prompts</value></data>
+  <data name="edge.edge.shoppingAssistant.desc" xml:space="preserve"><value>Recommended off. Stops automatic price-comparison and coupon popups on shopping sites.</value></data>
+  <data name="edge.edge.shoppingAssistant.title" xml:space="preserve"><value>Edge Shopping Assistant</value></data>
+  <data name="edge.edge.sidebar.desc" xml:space="preserve"><value>Recommended off. Hides the right-hand sidebar and Copilot icon for a cleaner browser UI.</value></data>
+  <data name="edge.edge.sidebar.title" xml:space="preserve"><value>Edge Sidebar &amp; Copilot Button</value></data>
+  <data name="edge.edge.startupBoost.desc" xml:space="preserve"><value>Recommended off. Disables Startup Boost so Edge stops preloading in the background at logon.</value></data>
+  <data name="edge.edge.startupBoost.title" xml:space="preserve"><value>Edge Startup Boost</value></data>
+  <data name="edge.status.enterprise" xml:space="preserve"><value>{0} (Enterprise)</value></data>
+  <data name="edge.status.installed" xml:space="preserve"><value>Installed: {0}</value></data>
+  <data name="edge.status.notInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="error.commandFailed" xml:space="preserve"><value>The command did not report a success indicator.</value></data>
+  <data name="error.hibernateUnsupported" xml:space="preserve"><value>Failed to enable hibernation: your system firmware does not support it.</value></data>
+  <data name="error.invalidChoice" xml:space="preserve"><value>Invalid option.</value></data>
+  <data name="error.readOnlyTweak" xml:space="preserve"><value>This setting is read-only and cannot be modified.</value></data>
+  <data name="error.stuckRectsReadFailed" xml:space="preserve"><value>Unable to read taskbar settings (StuckRects3\Settings); cannot toggle auto-hide.</value></data>
+  <data name="group.action.diagnostics" xml:space="preserve"><value>System Diagnostics</value></data>
+  <data name="group.action.explorerOps" xml:space="preserve"><value>Explorer Maintenance</value></data>
+  <data name="group.action.firewallCommon" xml:space="preserve"><value>Firewall &amp; Common Utilities</value></data>
+  <data name="group.action.networkRepair" xml:space="preserve"><value>Network Stack Repair</value></data>
+  <data name="group.action.powerPlans" xml:space="preserve"><value>Power Plans</value></data>
+  <data name="group.action.publicDns" xml:space="preserve"><value>Public DNS Presets (Active Adapters)</value></data>
+  <data name="group.action.quickOpen" xml:space="preserve"><value>Quick Launch</value></data>
+  <data name="group.action.windowsSearch" xml:space="preserve"><value>Windows Search</value></data>
+  <data name="group.advanced.access" xml:space="preserve"><value>Permissions &amp; Reserved Storage</value></data>
+  <data name="group.advanced.kernel" xml:space="preserve"><value>Virtualization &amp; Kernel Security</value></data>
+  <data name="group.explorer.quickAccess" xml:space="preserve"><value>Quick Access &amp; Cloud Sync Banners</value></data>
+  <data name="group.explorer.shell" xml:space="preserve"><value>Shortcuts &amp; Shell Style</value></data>
+  <data name="group.explorer.view" xml:space="preserve"><value>Files &amp; View Options</value></data>
+  <data name="group.network.tcp" xml:space="preserve"><value>TCP Congestion Control</value></data>
+  <data name="group.performance.gaming" xml:space="preserve"><value>Gaming &amp; Input Responsiveness</value></data>
+  <data name="group.performance.memory" xml:space="preserve"><value>Memory Management (SysMain / MMAgent)</value></data>
+  <data name="group.performance.power" xml:space="preserve"><value>Power &amp; Hibernation</value></data>
+  <data name="group.performance.remote" xml:space="preserve"><value>Remote Access &amp; Driver Policies</value></data>
+  <data name="group.privacy.ads" xml:space="preserve"><value>System Ads, Tips &amp; Nudges</value></data>
+  <data name="group.privacy.ai" xml:space="preserve"><value>Windows 11 AI Governance</value></data>
+  <data name="group.privacy.search" xml:space="preserve"><value>Search &amp; Personalization Tracking</value></data>
+  <data name="group.privacy.telemetry" xml:space="preserve"><value>Telemetry &amp; Cloud Activity</value></data>
+  <data name="group.system.diagnostics" xml:space="preserve"><value>Telemetry &amp; Diagnostic Services</value></data>
+  <data name="group.system.experience" xml:space="preserve"><value>System Features &amp; Desktop</value></data>
+  <data name="group.system.update" xml:space="preserve"><value>Windows Update &amp; Drivers</value></data>
+  <data name="group.taskbar.main" xml:space="preserve"><value>Taskbar Icons &amp; Behavior</value></data>
+  <data name="health.cleanup.doCache.desc" xml:space="preserve"><value>Clears local P2P Delivery Optimization update caches.</value></data>
+  <data name="health.cleanup.doCache.title" xml:space="preserve"><value>Delivery Optimization Cache</value></data>
+  <data name="health.cleanup.doneOk" xml:space="preserve"><value>Cleanup complete — freed ~{0}{1}.</value></data>
+  <data name="health.cleanup.doneWithErrors" xml:space="preserve"><value>Cleanup finished (~{0} freed) with partial errors: {1}.</value></data>
+  <data name="health.cleanup.error.winSxSCode" xml:space="preserve"><value>WinSxS cleanup exit code {0}</value></data>
+  <data name="health.cleanup.log.doCache" xml:space="preserve"><value>Cleaning Delivery Optimization cache...</value></data>
+  <data name="health.cleanup.log.userTemp" xml:space="preserve"><value>Cleaning current user temp files...</value></data>
+  <data name="health.cleanup.log.winSxS" xml:space="preserve"><value>Running DISM WinSxS component cleanup...</value></data>
+  <data name="health.cleanup.log.winTemp" xml:space="preserve"><value>Cleaning Windows system temp files...</value></data>
+  <data name="health.cleanup.log.wuCache" xml:space="preserve"><value>Cleaning Windows Update download cache...</value></data>
+  <data name="health.cleanup.noneSelected" xml:space="preserve"><value>No cleanup items selected.</value></data>
+  <data name="health.cleanup.userTemp.desc" xml:space="preserve"><value>Cleans unlocked temporary files in {0}.</value></data>
+  <data name="health.cleanup.userTemp.title" xml:space="preserve"><value>Current User Temp Files</value></data>
+  <data name="health.cleanup.winSxS.desc" xml:space="preserve"><value>Safely removes superseded component backups via DISM /StartComponentCleanup (~1–3 minutes).</value></data>
+  <data name="health.cleanup.winSxS.title" xml:space="preserve"><value>WinSxS Superseded Components</value></data>
+  <data name="health.cleanup.winSxSNote" xml:space="preserve"><value> (including WinSxS component cleanup)</value></data>
+  <data name="health.cleanup.winTemp.desc" xml:space="preserve"><value>Cleans system-level temporary files in {0}.</value></data>
+  <data name="health.cleanup.winTemp.title" xml:space="preserve"><value>Windows System Temp Files</value></data>
+  <data name="health.cleanup.wuCache.desc" xml:space="preserve"><value>Temporarily stops Windows Update, clears SoftwareDistribution\Download, then restarts the service.</value></data>
+  <data name="health.cleanup.wuCache.title" xml:space="preserve"><value>Windows Update Download Cache</value></data>
+  <data name="health.repair.checkFail" xml:space="preserve"><value>DISM image health check failed</value></data>
+  <data name="health.repair.checkOk" xml:space="preserve"><value>DISM image health check completed.</value></data>
+  <data name="health.repair.failNoLine" xml:space="preserve"><value>{0} (exit code {1}).</value></data>
+  <data name="health.repair.failWithLine" xml:space="preserve"><value>{0} (exit code {1}): {2}</value></data>
+  <data name="health.repair.restoreFail" xml:space="preserve"><value>DISM image repair failed</value></data>
+  <data name="health.repair.restoreOk" xml:space="preserve"><value>DISM image repair completed.</value></data>
+  <data name="health.repair.sfcFail" xml:space="preserve"><value>SFC system file scan failed</value></data>
+  <data name="health.repair.sfcOk" xml:space="preserve"><value>SFC system file scan completed.</value></data>
+  <data name="hw.activation.grace" xml:space="preserve"><value>Grace Period</value></data>
+  <data name="hw.activation.kms" xml:space="preserve"><value>Volume KMS</value></data>
+  <data name="hw.activation.licensed" xml:space="preserve"><value>Activated</value></data>
+  <data name="hw.activation.licensedChannel" xml:space="preserve"><value>Activated ({0})</value></data>
+  <data name="hw.activation.mak" xml:space="preserve"><value>Volume MAK</value></data>
+  <data name="hw.activation.notification" xml:space="preserve"><value>Notification (Unlicensed)</value></data>
+  <data name="hw.activation.oem" xml:space="preserve"><value>OEM</value></data>
+  <data name="hw.activation.retail" xml:space="preserve"><value>Retail / Digital</value></data>
+  <data name="hw.activation.unlicensed" xml:space="preserve"><value>Not Activated</value></data>
+  <data name="hw.elevation.admin" xml:space="preserve"><value>Administrator</value></data>
+  <data name="hw.elevation.user" xml:space="preserve"><value>Standard User</value></data>
+  <data name="hw.firmware.legacy" xml:space="preserve"><value>Legacy BIOS</value></data>
+  <data name="hw.status.disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="hw.status.disabledOrUnsupported" xml:space="preserve"><value>Disabled or Unsupported</value></data>
+  <data name="hw.status.enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="hw.summary.activation" xml:space="preserve"><value>Activation: {0}</value></data>
+  <data name="hw.summary.bios" xml:space="preserve"><value>BIOS: {0}</value></data>
+  <data name="hw.summary.board" xml:space="preserve"><value>Motherboard: {0}</value></data>
+  <data name="hw.summary.cpu" xml:space="preserve"><value>CPU: {0} ({1} logical processors)</value></data>
+  <data name="hw.summary.disks" xml:space="preserve"><value>Disks: {0} drive(s), ~{1:0} GB total</value></data>
+  <data name="hw.summary.driveItem" xml:space="preserve"><value>  - {0}{1}: {2:0.0} GB free / {3:0.0} GB ({4:0.#}% used)</value></data>
+  <data name="hw.summary.drivesHeader" xml:space="preserve"><value>Volumes:</value></data>
+  <data name="hw.summary.elevation" xml:space="preserve"><value>Privilege: {0}</value></data>
+  <data name="hw.summary.gpuHeader" xml:space="preserve"><value>GPUs:</value></data>
+  <data name="hw.summary.gpuItem" xml:space="preserve"><value>  - {0} (Driver {1})</value></data>
+  <data name="hw.summary.hwHeader" xml:space="preserve"><value>=== Hardware ===</value></data>
+  <data name="hw.summary.installDate" xml:space="preserve"><value>Install Date: {0}</value></data>
+  <data name="hw.summary.machine" xml:space="preserve"><value>Computer: {0}</value></data>
+  <data name="hw.summary.memSlots" xml:space="preserve"><value>({0} / {1} slots)</value></data>
+  <data name="hw.summary.memSticks" xml:space="preserve"><value>({0} sticks)</value></data>
+  <data name="hw.summary.memory" xml:space="preserve"><value>Memory: {0:0.#} GB total {1}</value></data>
+  <data name="hw.summary.os" xml:space="preserve"><value>OS: {0} {1} (Build {2}, {3})</value></data>
+  <data name="hw.summary.security" xml:space="preserve"><value>Firmware: {0} | Secure Boot: {1} | TPM: {2}</value></data>
+  <data name="hw.summary.sysHeader" xml:space="preserve"><value>=== System Info ===</value></data>
+  <data name="hw.tpm.disabled" xml:space="preserve"><value>Disabled ({0})</value></data>
+  <data name="hw.tpm.enabled" xml:space="preserve"><value>Enabled ({0})</value></data>
+  <data name="hw.tpm.notFound" xml:space="preserve"><value>Not detected</value></data>
+  <data name="hw.tpm.notFoundOrAdmin" xml:space="preserve"><value>Not detected (or admin required)</value></data>
+  <data name="numeric.performance.maxPrefetchFiles.desc" xml:space="preserve"><value>Maximum number of files tracked by Windows MMAgent Operation Recorder.</value></data>
+  <data name="numeric.performance.maxPrefetchFiles.title" xml:space="preserve"><value>Max Prefetch Operation Files</value></data>
+  <data name="numeric.performance.rdpPort.desc" xml:space="preserve"><value>Changes the RDP listening port and updates matching inbound firewall rules. Takes effect after reboot.</value></data>
+  <data name="numeric.performance.rdpPort.done" xml:space="preserve"><value>RDP port updated. Restart your PC for the change to take effect.</value></data>
+  <data name="numeric.performance.rdpPort.title" xml:space="preserve"><value>Remote Desktop (RDP) Port</value></data>
+  <data name="startup.delete.folderOk" xml:space="preserve"><value>Deleted startup folder item '{0}'.</value></data>
+  <data name="startup.delete.genericFail" xml:space="preserve"><value>Failed to delete '{0}': {1}</value></data>
+  <data name="startup.delete.registryOk" xml:space="preserve"><value>Deleted registry startup entry '{0}'.</value></data>
+  <data name="startup.delete.taskFail" xml:space="preserve"><value>Failed to delete scheduled task '{0}': {1}</value></data>
+  <data name="startup.delete.taskOk" xml:space="preserve"><value>Deleted scheduled task '{0}'.</value></data>
+  <data name="startup.error.missingApprovalPath" xml:space="preserve"><value>Missing StartupApproved registry path.</value></data>
+  <data name="startup.error.taskToggleFail" xml:space="preserve"><value>Failed to toggle scheduled task '{0}': {1}</value></data>
+  <data name="startup.openLocation.fail" xml:space="preserve"><value>Failed to open file location: {0}</value></data>
+  <data name="startup.openLocation.noPath" xml:space="preserve"><value>Could not resolve a local file path for this entry.</value></data>
+  <data name="startup.openLocation.notFound" xml:space="preserve"><value>Target file not found: {0}</value></data>
+  <data name="startup.source.folderCommon" xml:space="preserve"><value>Common Startup Folder</value></data>
+  <data name="startup.source.folderUser" xml:space="preserve"><value>User Startup Folder</value></data>
+  <data name="startup.source.hkcu" xml:space="preserve"><value>HKCU Run Registry</value></data>
+  <data name="startup.source.hklm32" xml:space="preserve"><value>HKLM Run (32-bit)</value></data>
+  <data name="startup.source.hklm64" xml:space="preserve"><value>HKLM Run (64-bit)</value></data>
+  <data name="startup.source.task" xml:space="preserve"><value>Scheduled Task</value></data>
+  <data name="tweak.advanced.bbr2.desc" xml:space="preserve"><value>Improves throughput on high-latency links (Win11 22H2+). Caution: may affect loopback connections on Win11 24H2.</value></data>
+  <data name="tweak.advanced.bbr2.title" xml:space="preserve"><value>BBR2 TCP Congestion Control</value></data>
+  <data name="tweak.advanced.dep.desc" xml:space="preserve"><value>Turning off weakens memory protection and is blocked when UEFI Secure Boot is active.</value></data>
+  <data name="tweak.advanced.dep.fail" xml:space="preserve"><value>Failed to disable DEP. DEP cannot be disabled while UEFI Secure Boot is enabled in BIOS.</value></data>
+  <data name="tweak.advanced.dep.title" xml:space="preserve"><value>Data Execution Prevention (DEP)</value></data>
+  <data name="tweak.advanced.hvci.desc" xml:space="preserve"><value>May need to be turned off for legacy drivers or certain hypervisors; recommended on for daily security.</value></data>
+  <data name="tweak.advanced.hvci.title" xml:space="preserve"><value>Memory Integrity (HVCI)</value></data>
+  <data name="tweak.advanced.reservedStorage.desc" xml:space="preserve"><value>Reserves ~7 GB on the OS drive for Windows updates and temp caches. Disable if disk space is tight.</value></data>
+  <data name="tweak.advanced.reservedStorage.fail" xml:space="preserve"><value>Failed to change Reserved Storage state; free disk space may be insufficient.</value></data>
+  <data name="tweak.advanced.reservedStorage.title" xml:space="preserve"><value>Windows Reserved Storage</value></data>
+  <data name="tweak.advanced.speculativeMitigations.desc" xml:space="preserve"><value>Disabling may improve performance on older CPUs but reduces hardware side-channel security.</value></data>
+  <data name="tweak.advanced.speculativeMitigations.title" xml:space="preserve"><value>Meltdown / Spectre Mitigations</value></data>
+  <data name="tweak.advanced.uac.desc" xml:space="preserve"><value>Disabling suppresses elevation prompts but significantly lowers system security. Recommended on.</value></data>
+  <data name="tweak.advanced.uac.title" xml:space="preserve"><value>User Account Control (UAC)</value></data>
+  <data name="tweak.advanced.vbs.desc" xml:space="preserve"><value>Turning off can improve gaming performance or hypervisor compatibility, at the cost of kernel isolation.</value></data>
+  <data name="tweak.advanced.vbs.title" xml:space="preserve"><value>Virtualization-Based Security (VBS)</value></data>
+  <data name="tweak.advanced.wdac.desc" xml:space="preserve"><value>Enabled in evaluation mode since Win11 22H2; can cause compile or app launch stutters. Recommended off for developers.</value></data>
+  <data name="tweak.advanced.wdac.title" xml:space="preserve"><value>Smart App Control / WDAC Evaluation</value></data>
+  <data name="tweak.explorer.disableOneDrive.desc" xml:space="preserve"><value>Disables OneDrive file synchronization via Group Policy when turned off.</value></data>
+  <data name="tweak.explorer.disableOneDrive.title" xml:space="preserve"><value>Enable OneDrive file sync</value></data>
+  <data name="tweak.explorer.hideProtectedSystemFiles.desc" xml:space="preserve"><value>Recommended on to keep desktop.ini hidden and prevent accidental deletion of critical OS files.</value></data>
+  <data name="tweak.explorer.hideProtectedSystemFiles.title" xml:space="preserve"><value>Hide protected operating system files</value></data>
+  <data name="tweak.explorer.iconsOnly.title" xml:space="preserve"><value>Always show icons, never thumbnails</value></data>
+  <data name="tweak.explorer.noShortcutText.desc" xml:space="preserve"><value>Stops Windows from appending '- Shortcut' to newly created shortcut filenames.</value></data>
+  <data name="tweak.explorer.noShortcutText.title" xml:space="preserve"><value>Append '- Shortcut' text to new shortcuts</value></data>
+  <data name="tweak.explorer.removeShieldIcon.desc" xml:space="preserve"><value>Hides the blue-and-yellow elevation shield overlay on desktop and Explorer icons.</value></data>
+  <data name="tweak.explorer.removeShieldIcon.title" xml:space="preserve"><value>Show UAC shield badge on icons</value></data>
+  <data name="tweak.explorer.removeShortcutArrow.desc" xml:space="preserve"><value>Replaces the shortcut arrow with a built-in transparent system icon when turned off.</value></data>
+  <data name="tweak.explorer.removeShortcutArrow.title" xml:space="preserve"><value>Show shortcut arrow overlay</value></data>
+  <data name="tweak.explorer.showEmptyDrives.title" xml:space="preserve"><value>Show empty drives</value></data>
+  <data name="tweak.explorer.showFileExtensions.desc" xml:space="preserve"><value>Hiding extensions makes it easy to mistake executables for images or documents. Strongly recommended on.</value></data>
+  <data name="tweak.explorer.showFileExtensions.title" xml:space="preserve"><value>Show file name extensions</value></data>
+  <data name="tweak.explorer.showFrequentFolders.title" xml:space="preserve"><value>Show frequently used folders in Quick Access</value></data>
+  <data name="tweak.explorer.showFullPath.desc" xml:space="preserve"><value>Shows the full directory path in File Explorer window titles.</value></data>
+  <data name="tweak.explorer.showFullPath.title" xml:space="preserve"><value>Display full path in title bar</value></data>
+  <data name="tweak.explorer.showHiddenFiles.title" xml:space="preserve"><value>Show hidden files, folders, and drives</value></data>
+  <data name="tweak.explorer.showOfficeFiles.desc" xml:space="preserve"><value>Stops File Explorer Home from mixing in recent OneDrive / Office.com cloud items.</value></data>
+  <data name="tweak.explorer.showOfficeFiles.title" xml:space="preserve"><value>Show files from Office.com in Home</value></data>
+  <data name="tweak.explorer.showRecentFiles.title" xml:space="preserve"><value>Show recently used files in Quick Access</value></data>
+  <data name="tweak.explorer.syncProviderNotifications.desc" xml:space="preserve"><value>Removes OneDrive and Microsoft 365 backup promotional banners inside File Explorer.</value></data>
+  <data name="tweak.explorer.syncProviderNotifications.title" xml:space="preserve"><value>Show sync provider notifications</value></data>
+  <data name="tweak.explorer.win10Style.desc" xml:space="preserve"><value>Restores the classic Windows 10 Ribbon command bar inside File Explorer.</value></data>
+  <data name="tweak.explorer.win10Style.title" xml:space="preserve"><value>Use classic Windows 10 Explorer Ribbon</value></data>
+  <data name="tweak.explorer.win10Style.unsupported" xml:space="preserve"><value>Not supported on Windows 11 21H2 (Build 22000).</value></data>
+  <data name="tweak.performance.appPrefetch.desc" xml:space="preserve"><value>Displays Windows application launch prefetch status. Informational only.</value></data>
+  <data name="tweak.performance.appPrefetch.title" xml:space="preserve"><value>Application Launch Prefetching (Read-only)</value></data>
+  <data name="tweak.performance.appPrelaunch.desc" xml:space="preserve"><value>Preloads frequently used Store apps in the background for faster launch times.</value></data>
+  <data name="tweak.performance.appPrelaunch.title" xml:space="preserve"><value>Application PreLaunch</value></data>
+  <data name="tweak.performance.disableUcpd.desc" xml:space="preserve"><value>Blocks third-party edits to certain user-choice registry keys. Turn off and reboot if tweaks fail to apply.</value></data>
+  <data name="tweak.performance.disableUcpd.title" xml:space="preserve"><value>Microsoft UCPD Protection Driver</value></data>
+  <data name="tweak.performance.fastStartup.desc" xml:space="preserve"><value>Saves kernel state on shutdown for faster boot times. Requires Hibernation to be enabled.</value></data>
+  <data name="tweak.performance.fastStartup.title" xml:space="preserve"><value>Fast Startup</value></data>
+  <data name="tweak.performance.gameMode.desc" xml:space="preserve"><value>Prioritizes game processes and suppresses background update restarts while gaming.</value></data>
+  <data name="tweak.performance.gameMode.title" xml:space="preserve"><value>Windows Game Mode</value></data>
+  <data name="tweak.performance.hags.desc" xml:space="preserve"><value>Offloads GPU memory scheduling to reduce latency and enable DLSS Frame Generation.</value></data>
+  <data name="tweak.performance.hags.title" xml:space="preserve"><value>Hardware-Accelerated GPU Scheduling (HAGS)</value></data>
+  <data name="tweak.performance.hibernate.desc" xml:space="preserve"><value>Turning off deletes hiberfil.sys to reclaim gigabytes of disk space, disabling Hibernation and Fast Startup.</value></data>
+  <data name="tweak.performance.hibernate.title" xml:space="preserve"><value>Hibernation</value></data>
+  <data name="tweak.performance.memoryCompression.desc" xml:space="preserve"><value>Compresses memory pages in RAM to reduce paging to disk at a small CPU cost.</value></data>
+  <data name="tweak.performance.memoryCompression.title" xml:space="preserve"><value>Memory Compression</value></data>
+  <data name="tweak.performance.mouseAcceleration.desc" xml:space="preserve"><value>Recommended off for FPS gaming to achieve consistent 1:1 linear cursor movement.</value></data>
+  <data name="tweak.performance.mouseAcceleration.title" xml:space="preserve"><value>Mouse Acceleration (Enhance Pointer Precision)</value></data>
+  <data name="tweak.performance.pageCombining.desc" xml:space="preserve"><value>Deduplicates identical memory pages across processes to save RAM.</value></data>
+  <data name="tweak.performance.pageCombining.title" xml:space="preserve"><value>Memory Page Combining</value></data>
+  <data name="tweak.performance.remoteAssistance.desc" xml:space="preserve"><value>Allows remote helpers to connect via Windows Remote Assistance. Recommended off if unused.</value></data>
+  <data name="tweak.performance.remoteAssistance.title" xml:space="preserve"><value>Remote Assistance</value></data>
+  <data name="tweak.performance.remoteDesktop.desc" xml:space="preserve"><value>Allows incoming Remote Desktop Protocol (RDP) connections to this PC.</value></data>
+  <data name="tweak.performance.remoteDesktop.title" xml:space="preserve"><value>Remote Desktop (RDP)</value></data>
+  <data name="tweak.performance.stickyKeysShortcut.desc" xml:space="preserve"><value>Prevents tapping Shift five times in full-screen games from triggering the Sticky Keys dialog.</value></data>
+  <data name="tweak.performance.stickyKeysShortcut.title" xml:space="preserve"><value>Sticky Keys 5x Shift Shortcut Prompt</value></data>
+  <data name="tweak.performance.sysMain.desc" xml:space="preserve"><value>Manages preloading and memory optimization. Turning off locks the MMAgent options below.</value></data>
+  <data name="tweak.performance.sysMain.title" xml:space="preserve"><value>SysMain Service (SuperFetch)</value></data>
+  <data name="tweak.privacy.activityHistory.desc" xml:space="preserve"><value>Stops Windows from logging and uploading your app usage and file browsing history.</value></data>
+  <data name="tweak.privacy.activityHistory.title" xml:space="preserve"><value>Activity History &amp; Timeline Collection</value></data>
+  <data name="tweak.privacy.advertisingId.desc" xml:space="preserve"><value>Disables the per-user advertising identifier used to track activity across apps.</value></data>
+  <data name="tweak.privacy.advertisingId.title" xml:space="preserve"><value>Allow Advertising ID for Personalized Ads</value></data>
+  <data name="tweak.privacy.blockFeatureUpdate.desc" xml:space="preserve"><value>Locks Windows to the current feature release (e.g. preventing 23H2 -&gt; 24H2) while still receiving security updates.</value></data>
+  <data name="tweak.privacy.blockFeatureUpdate.title" xml:space="preserve"><value>Receive Windows feature upgrades (turn off to lock on {0})</value></data>
+  <data name="tweak.privacy.clickToDo.desc" xml:space="preserve"><value>Disables Windows 11 on-screen content recognition and AI quick-action overlays.</value></data>
+  <data name="tweak.privacy.clickToDo.title" xml:space="preserve"><value>Click to Do (Screen AI Actions)</value></data>
+  <data name="tweak.privacy.clipboardCloudSync.desc" xml:space="preserve"><value>Blocks syncing clipboard items to the cloud while keeping local Win + V clipboard history working.</value></data>
+  <data name="tweak.privacy.clipboardCloudSync.title" xml:space="preserve"><value>Cross-Device Clipboard Cloud Sync</value></data>
+  <data name="tweak.privacy.cloudSearch.desc" xml:space="preserve"><value>Disables cloud search results from OneDrive, SharePoint, Outlook, and Microsoft services.</value></data>
+  <data name="tweak.privacy.cloudSearch.title" xml:space="preserve"><value>Allow Cloud Content Search</value></data>
+  <data name="tweak.privacy.consumerFeatures.desc" xml:space="preserve"><value>Prevents Windows from promoting or silently installing sponsored third-party apps in Start.</value></data>
+  <data name="tweak.privacy.consumerFeatures.title" xml:space="preserve"><value>Microsoft Consumer Experiences (App Promotions)</value></data>
+  <data name="tweak.privacy.copilotPolicy.desc" xml:space="preserve"><value>Disables Windows Copilot system-wide via Group Policy rather than only hiding its taskbar button.</value></data>
+  <data name="tweak.privacy.copilotPolicy.title" xml:space="preserve"><value>Windows Copilot (Group Policy)</value></data>
+  <data name="tweak.privacy.deliveryOptimization.desc" xml:space="preserve"><value>Stops your PC from uploading cached Windows updates to other PCs, saving upload bandwidth.</value></data>
+  <data name="tweak.privacy.deliveryOptimization.title" xml:space="preserve"><value>Windows Update Delivery Optimization (P2P)</value></data>
+  <data name="tweak.privacy.diagTrack.desc" xml:space="preserve"><value>Core Windows telemetry upload service. Disabling reduces background diagnostic data collection.</value></data>
+  <data name="tweak.privacy.diagTrack.title" xml:space="preserve"><value>Connected User Experiences &amp; Telemetry (DiagTrack)</value></data>
+  <data name="tweak.privacy.errorReporting.desc" xml:space="preserve"><value>Prevents Windows from collecting and uploading crash dumps and error reports to Microsoft.</value></data>
+  <data name="tweak.privacy.errorReporting.title" xml:space="preserve"><value>Windows Error Reporting (WER)</value></data>
+  <data name="tweak.privacy.excludeMrt.desc" xml:space="preserve"><value>Stops monthly quality updates from downloading and running the Windows Malicious Software Removal Tool.</value></data>
+  <data name="tweak.privacy.excludeMrt.title" xml:space="preserve"><value>Offer Malicious Software Removal Tool (MRT)</value></data>
+  <data name="tweak.privacy.inkingDictionary.desc" xml:space="preserve"><value>Stops Windows from building a personal dictionary from your typing and handwriting.</value></data>
+  <data name="tweak.privacy.inkingDictionary.title" xml:space="preserve"><value>Inking &amp; Typing Personalization Dictionary</value></data>
+  <data name="tweak.privacy.languageList.desc" xml:space="preserve"><value>Reduces browser fingerprinting by hiding your installed Windows language list from websites.</value></data>
+  <data name="tweak.privacy.languageList.title" xml:space="preserve"><value>Let Websites Access Language List</value></data>
+  <data name="tweak.privacy.lockScreenTips.desc" xml:space="preserve"><value>Removes fun facts, tips, and promotional overlays on the lock screen without affecting wallpapers.</value></data>
+  <data name="tweak.privacy.lockScreenTips.title" xml:space="preserve"><value>Lock Screen Tips &amp; Spotlight Fun Facts</value></data>
+  <data name="tweak.privacy.notepadAi.desc" xml:space="preserve"><value>Removes Copilot rewrite, summarize, and generative AI prompts from Windows Notepad.</value></data>
+  <data name="tweak.privacy.notepadAi.title" xml:space="preserve"><value>Notepad AI Features (Rewrite / Summarize)</value></data>
+  <data name="tweak.privacy.oobeSuggestions.desc" xml:space="preserve"><value>Stops the full-screen 'Let's finish setting up your device' Microsoft account/365 prompt after updates.</value></data>
+  <data name="tweak.privacy.oobeSuggestions.title" xml:space="preserve"><value>Post-Update 'Finish Setting Up' Nag Screen</value></data>
+  <data name="tweak.privacy.paintAi.desc" xml:space="preserve"><value>Disables Cocreator, Image Creator, and Generative Fill AI features in Windows Paint.</value></data>
+  <data name="tweak.privacy.paintAi.title" xml:space="preserve"><value>Paint AI Features (Cocreator / Generative Fill)</value></data>
+  <data name="tweak.privacy.searchHistory.desc" xml:space="preserve"><value>Prevents Windows from saving your Start menu search queries locally.</value></data>
+  <data name="tweak.privacy.searchHistory.title" xml:space="preserve"><value>Store Local Search History</value></data>
+  <data name="tweak.privacy.settingsSuggestions.desc" xml:space="preserve"><value>Hides promotional Microsoft service cards and recommendations inside Windows Settings.</value></data>
+  <data name="tweak.privacy.settingsSuggestions.title" xml:space="preserve"><value>Show Suggested Content in Settings</value></data>
+  <data name="tweak.privacy.startRecommendations.desc" xml:space="preserve"><value>Hides sponsored app recommendations in Start and backup/account nags on the profile icon.</value></data>
+  <data name="tweak.privacy.startRecommendations.title" xml:space="preserve"><value>Start Menu Recommendations &amp; Account Badges</value></data>
+  <data name="tweak.privacy.telemetryPolicy.desc" xml:space="preserve"><value>Sets AllowTelemetry to the minimum policy level supported by your Windows edition.</value></data>
+  <data name="tweak.privacy.telemetryPolicy.title" xml:space="preserve"><value>Diagnostic &amp; Telemetry Data (Group Policy)</value></data>
+  <data name="tweak.privacy.trackAppLaunch.desc" xml:space="preserve"><value>Stops Windows from tracking which apps you launch most frequently.</value></data>
+  <data name="tweak.privacy.trackAppLaunch.title" xml:space="preserve"><value>Track App Launches for Start &amp; Search</value></data>
+  <data name="tweak.privacy.webSearch.desc" xml:space="preserve"><value>Keeps Start search local-only. Pair with the firewall rule below to fully block SearchHost outbound traffic.</value></data>
+  <data name="tweak.privacy.webSearch.title" xml:space="preserve"><value>Allow Web Search in Start (Bing)</value></data>
+  <data name="tweak.privacy.windowsRecall.desc" xml:space="preserve"><value>Disables Windows Recall screen snapshots and local AI data analysis via Group Policy.</value></data>
+  <data name="tweak.privacy.windowsRecall.title" xml:space="preserve"><value>Windows Recall &amp; Snapshots</value></data>
+  <data name="tweak.system.autoRebootAfterUpdate.desc" xml:space="preserve"><value>Prevents Windows Update from forcefully rebooting your PC while you are signed in.</value></data>
+  <data name="tweak.system.autoRebootAfterUpdate.title" xml:space="preserve"><value>Auto-restart after updates while signed in</value></data>
+  <data name="tweak.system.ceip.desc" xml:space="preserve"><value>Recommended off for everyday users to reduce background usage telemetry uploads.</value></data>
+  <data name="tweak.system.ceip.title" xml:space="preserve"><value>Customer Experience Improvement Program (CEIP)</value></data>
+  <data name="tweak.system.dps.desc" xml:space="preserve"><value>Enables automated problem detection and troubleshooters. Disabling turns off built-in network troubleshooters.</value></data>
+  <data name="tweak.system.dps.title" xml:space="preserve"><value>Diagnostic Policy Service (DPS)</value></data>
+  <data name="tweak.system.newsAndInterests.desc" xml:space="preserve"><value>Controls the taskbar Widgets board and background news feed service via Group Policy.</value></data>
+  <data name="tweak.system.newsAndInterests.title" xml:space="preserve"><value>Widgets (News &amp; Interests)</value></data>
+  <data name="tweak.system.pauseUpdates.desc" xml:space="preserve"><value>Turning this off pauses Windows Update until 2042, effectively halting all updates including security patches.</value></data>
+  <data name="tweak.system.pauseUpdates.title" xml:space="preserve"><value>Receive Windows Updates</value></data>
+  <data name="tweak.system.pcaSvc.desc" xml:space="preserve"><value>Monitors installed programs for known compatibility issues. Can be disabled if unused.</value></data>
+  <data name="tweak.system.pcaSvc.title" xml:space="preserve"><value>Program Compatibility Assistant (PcaSvc)</value></data>
+  <data name="tweak.system.restore.desc" xml:space="preserve"><value>Allows creating restore points. Disabling frees disk space but removes rollback protection.</value></data>
+  <data name="tweak.system.restore.title" xml:space="preserve"><value>System Restore</value></data>
+  <data name="tweak.system.searchHighlights.desc" xml:space="preserve"><value>Removes Microsoft's daily trending graphics and web highlights from the Search box and panel.</value></data>
+  <data name="tweak.system.searchHighlights.title" xml:space="preserve"><value>Show Search Highlights</value></data>
+  <data name="tweak.system.wuDrivers.desc" xml:space="preserve"><value>Prevents Windows Update from automatically overwriting GPU, audio, or chipset drivers.</value></data>
+  <data name="tweak.system.wuDrivers.title" xml:space="preserve"><value>Include driver updates in Windows Update</value></data>
+  <data name="tweak.taskbar.autoHide.desc" xml:space="preserve"><value>Hides the taskbar until you move the pointer to the screen edge.</value></data>
+  <data name="tweak.taskbar.autoHide.title" xml:space="preserve"><value>Automatically hide the taskbar</value></data>
+  <data name="tweak.taskbar.chat.desc" xml:space="preserve"><value>Hides the personal Microsoft Teams Chat icon on the taskbar.</value></data>
+  <data name="tweak.taskbar.chat.title" xml:space="preserve"><value>Show Chat button</value></data>
+  <data name="tweak.taskbar.copilot.desc" xml:space="preserve"><value>Hides the taskbar Copilot icon. For system-wide removal, disable the Copilot policy under Privacy.</value></data>
+  <data name="tweak.taskbar.copilot.title" xml:space="preserve"><value>Show Copilot button</value></data>
+  <data name="tweak.taskbar.secondsInClock.title" xml:space="preserve"><value>Show seconds in system tray clock</value></data>
+  <data name="tweak.taskbar.taskView.title" xml:space="preserve"><value>Show Task View button</value></data>
+  <data name="tweak.taskbar.widgets.title" xml:space="preserve"><value>Show Widgets button</value></data>
+  <data name="update.error.checksumMismatch" xml:space="preserve"><value>SHA-256 verification failed (expected {0}..., got {1}...). Temporary files have been removed.</value></data>
+  <data name="update.error.downloadFailed" xml:space="preserve"><value>Failed to download or extract update: {0}</value></data>
+  <data name="update.error.httpStatus" xml:space="preserve"><value>Update check failed (GitHub returned HTTP {0}).</value></data>
+  <data name="update.error.invalidDownloadUrl" xml:space="preserve"><value>Invalid update download URL.</value></data>
+  <data name="update.error.invalidVersion" xml:space="preserve"><value>Unable to parse latest release version.</value></data>
+  <data name="update.error.missingChecksum" xml:space="preserve"><value>Official SHA-256 digest is missing for this release asset. Auto-update aborted for safety; please download from GitHub Releases.</value></data>
+  <data name="update.error.missingExecutable" xml:space="preserve"><value>Extracted package is missing Win11EasyConfig.exe. Update cancelled.</value></data>
+  <data name="update.error.network" xml:space="preserve"><value>Failed to reach GitHub for updates: {0}</value></data>
+  <data name="update.stage.downloading" xml:space="preserve"><value>Downloading official update package...</value></data>
+  <data name="update.stage.extracting" xml:space="preserve"><value>Extracting and validating executable...</value></data>
+  <data name="update.stage.verifying" xml:space="preserve"><value>Verifying SHA-256 checksum...</value></data>
+</root>

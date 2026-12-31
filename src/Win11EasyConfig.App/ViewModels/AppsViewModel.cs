@@ -27,7 +27,7 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
     public partial int StatusKind { get; set; }
 
     [ObservableProperty]
-    public partial string StatusText { get; set; } = "检测中…";
+    public partial string StatusText { get; set; } = AppLocalization.Get("Apps.Status.Checking");
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(InstallEnabled))]
@@ -43,7 +43,11 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
     public partial bool ShowInstall { get; set; } = true;
 
     [ObservableProperty]
-    public partial string UninstallLabel { get; set; } = "卸载";
+    public partial string UninstallLabel { get; set; } = AppLocalization.Get("Apps.Uninstall");
+
+    public string InstallLabel => AppLocalization.Get("Apps.Install");
+
+    public string SelectTooltip => AppLocalization.Get("Apps.SelectTooltip");
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(InstallEnabled))]
@@ -86,14 +90,14 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
         if (isSystemScope)
         {
             StatusKind = 2;
-            StatusText = "已预配置";
-            UninstallLabel = "移除预配置";
+            StatusText = AppLocalization.Get("Apps.Filter.Provisioned");
+            UninstallLabel = AppLocalization.Get("Apps.Deprovision");
         }
         else
         {
             StatusKind = 1;
-            StatusText = "已安装";
-            UninstallLabel = "卸载";
+            StatusText = AppLocalization.Get("Apps.Filter.Installed");
+            UninstallLabel = AppLocalization.Get("Apps.Uninstall");
         }
 
         CanInstall = false;
@@ -179,18 +183,18 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
     public void SetCurrentUserState(bool installed)
     {
         ShowInstall = App?.CanInstallFromStore ?? false;
-        UninstallLabel = "卸载";
+        UninstallLabel = AppLocalization.Get("Apps.Uninstall");
         if (installed)
         {
             StatusKind = 1;
-            StatusText = "已安装";
+            StatusText = AppLocalization.Get("Apps.Filter.Installed");
             CanInstall = false;
             CanUninstall = true;
         }
         else
         {
             StatusKind = 0;
-            StatusText = "未安装";
+            StatusText = AppLocalization.Get("Apps.Filter.NotInstalled");
             CanInstall = true;
             CanUninstall = false;
             IsSelected = false;
@@ -200,18 +204,18 @@ public sealed partial class StoreAppItemViewModel : ObservableObject
     public void SetSystemState(bool provisioned)
     {
         ShowInstall = false;
-        UninstallLabel = "移除预配置";
+        UninstallLabel = AppLocalization.Get("Apps.Deprovision");
         if (provisioned)
         {
             StatusKind = 2;
-            StatusText = "已预配置";
+            StatusText = AppLocalization.Get("Apps.Filter.Provisioned");
             CanInstall = false;
             CanUninstall = true;
         }
         else
         {
             StatusKind = 0;
-            StatusText = "未预配置";
+            StatusText = AppLocalization.Get("Apps.Filter.NotProvisioned");
             CanInstall = false;
             CanUninstall = false;
             IsSelected = false;
@@ -326,23 +330,19 @@ public sealed partial class AppsViewModel : ObservableObject
     public bool CanBatchRemove => SelectedCount > 0 && !IsLoading && !IsBatchRunning;
 
     public string BatchActionLabel => IsCurrentUserScope
-        ? $"批量卸载已选 ({SelectedCount})"
-        : $"批量移除预配置 ({SelectedCount})";
+        ? AppLocalization.Format("Apps.BatchUninstallLabel", SelectedCount)
+        : AppLocalization.Format("Apps.BatchDeprovisionLabel", SelectedCount);
 
-    public string PresentFilterLabel => IsCurrentUserScope ? "已安装" : "已预配置";
+    public string PresentFilterLabel => AppLocalization.Get(IsCurrentUserScope ? "Apps.Filter.Installed" : "Apps.Filter.Provisioned");
 
-    public string AbsentFilterLabel => IsCurrentUserScope ? "未安装" : "未预配置";
+    public string AbsentFilterLabel => AppLocalization.Get(IsCurrentUserScope ? "Apps.Filter.NotInstalled" : "Apps.Filter.NotProvisioned");
 
     public string ScopeDescription => (IsCuratedView, IsCurrentUserScope) switch
     {
-        (true, true) =>
-            "管理 60 项精选内置应用与媒体扩展（绿色表示已安装可直接卸载，勾选卡片右上角可批量卸载）。",
-        (true, false) =>
-            "管理系统预配置（Provisioned）应用：紫色表示新用户首次登录会自动安装，移除仅影响新用户且不可恢复。",
-        (false, true) =>
-            "全量扫描本机当前用户全部可卸载的 AppX 应用（含 OEM 厂商预装，已自动排除系统核心共享运行库）。",
-        (false, false) =>
-            "全量扫描本机全部可移除的系统预配置（Provisioned）包（已排除共享运行库），适合彻底清理 OEM 预装软件。"
+        (true, true) => AppLocalization.Get("Apps.ScopeDesc.CuratedUser"),
+        (true, false) => AppLocalization.Get("Apps.ScopeDesc.CuratedSystem"),
+        (false, true) => AppLocalization.Get("Apps.ScopeDesc.AllUser"),
+        (false, false) => AppLocalization.Get("Apps.ScopeDesc.AllSystem")
     };
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
@@ -499,8 +499,8 @@ public sealed partial class AppsViewModel : ObservableObject
 
         IsEmptyResult = Apps.Count == 0 && !IsLoading;
         FilterSummary = Apps.Count == _activeSource.Count
-            ? $"共 {_activeSource.Count} 项"
-            : $"显示 {Apps.Count} / {_activeSource.Count} 项";
+            ? AppLocalization.Format("Apps.Summary.All", _activeSource.Count)
+            : AppLocalization.Format("Apps.Summary.Filtered", Apps.Count, _activeSource.Count);
     }
 
     private bool MatchesStatusFilter(StoreAppItemViewModel item) => StatusFilterIndex switch
@@ -557,15 +557,15 @@ public sealed partial class AppsViewModel : ObservableObject
 
     public string BuildBatchUninstallPrompt(IReadOnlyList<StoreAppItemViewModel> selected)
     {
-        var actionWord = Scope == AppScope.System ? "移除系统预配置" : "卸载";
-        var previewNames = selected.Take(10).Select(i => $"· {i.Name}");
-        var suffix = selected.Count > 10 ? $"\n… 等共 {selected.Count} 项" : string.Empty;
+        var previewNames = string.Join('\n', selected.Take(10).Select(i => $"· {i.Name}"));
+        var suffix = selected.Count > 10 ? AppLocalization.Format("Apps.Prompt.BatchMore", selected.Count) : string.Empty;
         var extraNote = Scope == AppScope.System
-            ? "\n\n注意：移除预配置仅影响新用户且不可恢复，不会卸载当前用户已安装的相同应用。"
-            : (AlsoRemoveProvisioned ? "\n\n同时也会尝试移除对应的系统预配置包。" : string.Empty);
+            ? AppLocalization.Get("Apps.Prompt.BatchSystemNote")
+            : (AlsoRemoveProvisioned ? AppLocalization.Get("Apps.Prompt.BatchAlsoProvNote") : string.Empty);
 
-        return $"确定要批量{actionWord}以下 {selected.Count} 项应用吗？\n\n" +
-               string.Join('\n', previewNames) + suffix + extraNote;
+        return AppLocalization.Format(
+            Scope == AppScope.System ? "Apps.Prompt.BatchHeaderSystem" : "Apps.Prompt.BatchHeaderUser",
+            selected.Count, previewNames, suffix, extraNote);
     }
 
     public async Task ExecuteBatchUninstallAsync(IReadOnlyList<StoreAppItemViewModel> selected)
@@ -585,7 +585,7 @@ public sealed partial class AppsViewModel : ObservableObject
             {
                 var item = selected[i];
                 ActionSeverity = InfoBarSeverity.Informational;
-                ActionMessage = $"正在处理 {i + 1} / {selected.Count}：{item.Name}…";
+                ActionMessage = AppLocalization.Format("Apps.Batch.Progress", i + 1, selected.Count, item.Name);
 
                 item.IsBusy = true;
                 try
@@ -597,7 +597,7 @@ public sealed partial class AppsViewModel : ObservableObject
                     }
                     else
                     {
-                        failures.Add($"{item.Name}（{result.Message}）");
+                        failures.Add($"{item.Name} ({result.Message})");
                     }
                 }
                 finally
@@ -616,12 +616,12 @@ public sealed partial class AppsViewModel : ObservableObject
         if (failures.Count == 0)
         {
             ActionSeverity = InfoBarSeverity.Success;
-            ActionMessage = $"批量处理完成：已成功处理全部 {succeeded} 项应用。";
+            ActionMessage = AppLocalization.Format("Apps.Batch.AllOk", succeeded);
         }
         else
         {
             ActionSeverity = succeeded > 0 ? InfoBarSeverity.Warning : InfoBarSeverity.Error;
-            ActionMessage = $"批量处理完成：成功 {succeeded} 项，失败 {failures.Count} 项。首条错误：{failures[0]}";
+            ActionMessage = AppLocalization.Format("Apps.Batch.Partial", succeeded, failures.Count, failures[0]);
         }
     }
 
@@ -651,14 +651,10 @@ public sealed partial class AppsViewModel : ObservableObject
     {
         if (Scope == AppScope.System)
         {
-            return $"确定要移除系统预装应用「{item.Name}」吗？\n\n" +
-                   "预装应用会在新用户首次登录时自动安装。移除后：\n" +
-                   "· 仅影响新用户，且无法恢复为“预装”状态；\n" +
-                   "· 不会卸载当前用户已安装的相同应用；\n" +
-                   "· 可释放其占用的磁盘空间。";
+            return AppLocalization.Format("Apps.Prompt.SingleSystem", item.Name);
         }
 
-        return AskBeforeUninstall ? $"确定要卸载应用「{item.Name}」吗？" : null;
+        return AskBeforeUninstall ? AppLocalization.Format("Apps.Prompt.SingleUser", item.Name) : null;
     }
 
     private static string ExtractShortName(string packageFullName)

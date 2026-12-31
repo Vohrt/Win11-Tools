@@ -35,19 +35,19 @@ public sealed partial class SystemInfoViewModel : ObservableObject
     public partial string EditionId { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string InstallDate { get; set; } = "读取中…";
+    public partial string InstallDate { get; set; } = AppLocalization.Get("SysInfo.Reading");
 
     [ObservableProperty]
-    public partial string ActivationStatus { get; set; } = "读取中…";
+    public partial string ActivationStatus { get; set; } = AppLocalization.Get("SysInfo.Reading");
 
     [ObservableProperty]
-    public partial string FirmwareMode { get; set; } = "读取中…";
+    public partial string FirmwareMode { get; set; } = AppLocalization.Get("SysInfo.Reading");
 
     [ObservableProperty]
-    public partial string SecureBootStatus { get; set; } = "读取中…";
+    public partial string SecureBootStatus { get; set; } = AppLocalization.Get("SysInfo.Reading");
 
     [ObservableProperty]
-    public partial string TpmStatus { get; set; } = "读取中…";
+    public partial string TpmStatus { get; set; } = AppLocalization.Get("SysInfo.Reading");
 
     [ObservableProperty]
     public partial string MachineName { get; set; } = string.Empty;
@@ -88,13 +88,17 @@ public sealed partial class SystemInfoViewModel : ObservableObject
         WindowsInfoService windowsInfo,
         ICommandRunner commandRunner,
         HardwareInfoService hardware,
-        AppLaunchOptions launchOptions)
+        AppLaunchOptions launchOptions,
+        UpdateSessionService updateSession)
     {
         _windowsInfo = windowsInfo;
         _commandRunner = commandRunner;
         _hardware = hardware;
         _launchOptions = launchOptions;
+        UpdateSession = updateSession;
     }
+
+    public UpdateSessionService UpdateSession { get; }
 
     public ObservableCollection<string> MemorySticks { get; } = [];
 
@@ -123,9 +127,11 @@ public sealed partial class SystemInfoViewModel : ObservableObject
         EditionId = string.IsNullOrWhiteSpace(version.EditionId) ? "-" : version.EditionId;
         MachineName = _launchOptions.UseDemoData ? AppLaunchOptions.DemoMachineName : Environment.MachineName;
         var logicalCount = _launchOptions.UseDemoData ? AppLaunchOptions.DemoLogicalProcessors : Environment.ProcessorCount;
-        ProcessorCount = $"{logicalCount} 逻辑处理器";
+        ProcessorCount = AppLocalization.Format("SysInfo.LogicalCpuCount", logicalCount);
         var elevated = _launchOptions.UseDemoData || WindowsInfoService.IsElevated();
-        ElevationStatus = elevated ? "已以管理员身份运行" : "未提权（部分功能不可用）";
+        ElevationStatus = elevated
+            ? AppLocalization.Get("SysInfo.ElevatedYes")
+            : AppLocalization.Get("SysInfo.ElevatedNo");
         SystemDirectory = _launchOptions.UseDemoData ? @"C:\Windows\system32" : Environment.SystemDirectory;
 
         await LoadHardwareAsync().ConfigureAwait(true);
@@ -152,9 +158,9 @@ public sealed partial class SystemInfoViewModel : ObservableObject
             Motherboard = info.Motherboard;
             BiosInfo = info.BiosInfo;
             MemorySummary = info.MemoryTotalSlots > 0
-                ? $"共 {info.TotalMemoryGb:0.#} GB（{info.MemorySticks.Count} / {info.MemoryTotalSlots} 插槽）"
-                : $"共 {info.TotalMemoryGb:0.#} GB，{info.MemorySticks.Count} 根内存条";
-            DiskSummary = $"共 {info.Disks.Count} 块硬盘，总容量约 {info.TotalDiskGb:0} GB";
+                ? AppLocalization.Format("SysInfo.MemSlotsSummary", info.TotalMemoryGb, info.MemorySticks.Count, info.MemoryTotalSlots)
+                : AppLocalization.Format("SysInfo.MemSticksSummary", info.TotalMemoryGb, info.MemorySticks.Count);
+            DiskSummary = AppLocalization.Format("SysInfo.DiskTotalSummary", info.Disks.Count, info.TotalDiskGb);
 
             MemorySticks.Clear();
             foreach (var stick in info.MemorySticks)
@@ -166,7 +172,7 @@ public sealed partial class SystemInfoViewModel : ObservableObject
             Gpus.Clear();
             foreach (var gpu in info.Gpus)
             {
-                Gpus.Add($"{gpu.Name}（驱动 {gpu.DriverVersion}）");
+                Gpus.Add(AppLocalization.Format("SysInfo.GpuItem", gpu.Name, gpu.DriverVersion));
             }
 
             Disks.Clear();
@@ -181,7 +187,7 @@ public sealed partial class SystemInfoViewModel : ObservableObject
                 var label = string.IsNullOrWhiteSpace(drive.VolumeLabel) ? drive.Name : $"{drive.Name} ({drive.VolumeLabel})";
                 Drives.Add(new DriveVolumeItem(
                     label,
-                    $"可用 {drive.FreeGb:0.0} GB / 共 {drive.TotalGb:0.0} GB（已用 {drive.UsedPercent:0.#}%）",
+                    AppLocalization.Format("SysInfo.DriveDetail", drive.FreeGb, drive.TotalGb, drive.UsedPercent),
                     drive.UsedPercent));
             }
         }
@@ -213,7 +219,7 @@ public sealed partial class SystemInfoViewModel : ObservableObject
         Clipboard.Flush();
 
         CopyMessage = null;
-        CopyMessage = "系统与硬件配置摘要已复制到剪贴板。";
+        CopyMessage = AppLocalization.Get("SysInfo.CopiedMessage");
     }
 
     [RelayCommand]

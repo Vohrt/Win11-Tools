@@ -5,17 +5,22 @@
 <h1 align="center">Windows11 轻松设置</h1>
 
 <p align="center">
-  用于快速设置、隐私治理与日常维护 Windows 10 / 11 的中文图形化助手工具。<br/>
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  用于快速设置、隐私治理与日常维护 Windows 10 / 11 的图形化助手工具，支持 <strong>简体中文 / 繁體中文 / English</strong> 实时切换与 <strong>SHA-256 校验安全自更新</strong>。<br/>
   采用 <strong>.NET 10 + WinUI 3（Windows App SDK）</strong> 与 MVVM 架构，<strong>纯内存无状态运行，不在本地写入任何持久化配置或日志文件</strong>。
 </p>
 
 <p align="center">
   <a href="https://github.com/Vohrt/Win11-Tools/releases/latest">
-    <img src="https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v1.7.1-0078D6?style=flat-square&logo=github" alt="最新版本" />
+    <img src="https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v1.8.0-0078D6?style=flat-square&logo=github" alt="最新版本" />
   </a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square" alt="Windows 10 / 11 x64" />
   <img src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?style=flat-square&logo=dotnet" alt=".NET 10 + WinUI 3" />
   <img src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E6%AE%8B%E7%95%99-%E9%9B%B6%E9%85%8D%E7%BD%AE%E5%86%99%E5%85%A5-107C10?style=flat-square" alt="零本地配置写入" />
+  <img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%20%7C%20%E7%B9%81%20%7C%20EN-0078D6?style=flat-square" alt="支持简体中文、繁体中文与英文" />
 </p>
 
 ## 界面预览（自适应亮 / 暗主题）
@@ -151,6 +156,8 @@
 | 架构模式 | MVVM（CommunityToolkit.Mvvm 8.4.2，使用 `partial` 属性源生成） |
 | 依赖注入 | Microsoft.Extensions.DependencyInjection |
 | 打包方式 | 非打包（unpackaged）+ 自包含分发，解压即用、零本地配置残留 |
+| 国际化 | 标准 `.resx` 卫星程序集（`zh-CN` / `zh-TW` / `en-US`），启动自动跟随系统语言并支持运行期即时切换 |
+| 应用内更新 | 直连官方 GitHub Releases 稳定版，自动识别独立版/精简版，强制 SHA-256 校验后安全覆盖重启 |
 | 权限 | 清单声明 `requireAdministrator`，启动即提权 |
 
 ## 项目结构
@@ -213,10 +220,11 @@ factory.Policy(
 每次切换开关后都会重新读取系统真实状态再回填界面。若写入被系统策略（如 UCPD 驱动）静默拦截，
 开关会自动弹回并显示错误，避免「界面显示已改、实际没改」。
 
-**4. 文档与截图自动化防漂移**
+**4. 文档与双语截图自动化防漂移**
 
-运行 `.\scripts\update-readme.ps1` 会自动使用脱敏演示数据渲染亮/暗双主题截图至 `docs/screenshots/`，
-并从代码目录直接生成本页的「功能总览」清单；`ReadmeSyncTests` 在单元测试中强校验 README 与代码目录一致。
+运行 `.\scripts\update-readme.ps1` 会自动使用脱敏演示数据渲染中文与英文亮/暗双主题截图至 `docs/screenshots/`，
+并从代码目录直接生成 `README.md` 与 `README.en.md` 的「功能总览」清单；`ReadmeSyncTests` 与
+`LocalizationIntegrityTests` 在单元测试中强校验双语 README、截图与三语资源完整性。
 
 ## 生成与运行
 

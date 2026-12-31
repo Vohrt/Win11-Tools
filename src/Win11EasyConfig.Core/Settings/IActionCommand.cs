@@ -1,3 +1,4 @@
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Tweaks;
 
@@ -34,17 +35,30 @@ public sealed class ActionCommand(
     string groupName,
     Func<CancellationToken, Task<TweakApplyResult>> execute) : IActionCommand
 {
+    private readonly string _defaultTitle = title;
+    private readonly string? _defaultDescription;
+    private readonly string _defaultGroupName = groupName;
+    private readonly string? _defaultConfirmationMessage;
+
     public string Id { get; } = id;
 
-    public string Title { get; } = title;
+    public string Title => CoreLocalization.TryGet($"action.{Id}.title") ?? _defaultTitle;
 
-    public string? Description { get; init; }
+    public string? Description
+    {
+        get => CoreLocalization.TryGet($"action.{Id}.desc") ?? _defaultDescription;
+        init => _defaultDescription = value;
+    }
 
     public TweakCategory Category { get; } = category;
 
-    public string GroupName { get; } = groupName;
+    public string GroupName => CoreLocalization.TranslateGroupName(_defaultGroupName);
 
-    public string? ConfirmationMessage { get; init; }
+    public string? ConfirmationMessage
+    {
+        get => CoreLocalization.TryGet($"action.{Id}.confirm") ?? _defaultConfirmationMessage;
+        init => _defaultConfirmationMessage = value;
+    }
 
     public bool IsDestructive { get; init; }
 
@@ -87,11 +101,18 @@ public sealed class NumericSetting(
     Func<Task<int>> read,
     Func<int, Task<TweakApplyResult>> write) : INumericSetting
 {
+    private readonly string _defaultTitle = title;
+    private readonly string? _defaultDescription;
+
     public string Id { get; } = id;
 
-    public string Title { get; } = title;
+    public string Title => CoreLocalization.TryGet($"numeric.{Id}.title") ?? _defaultTitle;
 
-    public string? Description { get; init; }
+    public string? Description
+    {
+        get => CoreLocalization.TryGet($"numeric.{Id}.desc") ?? _defaultDescription;
+        init => _defaultDescription = value;
+    }
 
     public TweakCategory Category { get; } = category;
 

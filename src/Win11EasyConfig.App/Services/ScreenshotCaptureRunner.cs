@@ -6,21 +6,22 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Graphics.Imaging;
 using Windows.UI;
 using Win11EasyConfig.Core.Catalog;
+using Win11EasyConfig.Core.Localization;
 
 namespace Win11EasyConfig.App.Services;
 
 /// <summary>
 /// Developer-only automation runner activated exclusively by <c>--capture-screenshots &lt;dir&gt;</c>.
 /// Renders showcase pages in both Light and Dark themes using <see cref="RenderTargetBitmap"/>
-/// and optionally exports the live catalog Markdown block, then exits cleanly.
+/// and optionally exports the live catalog Markdown blocks (Chinese / English), then exits cleanly.
 /// </summary>
 internal static class ScreenshotCaptureRunner
 {
-    private static readonly (string PageTag, string FileSlug, int SettleDelayMs)[] ShowcasePages =
+    private static readonly (string PageTag, string FileSlug, int SettleDelayMs)[] AllShowcasePages =
     [
-        ("Overview", "overview", 320),
+        ("Overview", "overview", 340),
         ("Privacy", "privacy", 260),
-        ("Apps", "apps", 650),
+        ("Apps", "apps", 680),
         ("Startup", "startup", 260),
         ("Health", "health", 260),
         ("SystemInfo", "system-info", 280)
@@ -32,32 +33,36 @@ internal static class ScreenshotCaptureRunner
         (ElementTheme.Dark, "dark", Color.FromArgb(255, 0x20, 0x20, 0x20))
     ];
 
-    public static void ExportCatalogMarkdown(string outputPath)
+    public static void ExportRequestedCatalogs(AppLaunchOptions options)
     {
         var catalog = AppHost.GetRequiredService<TweakCatalog>();
-        var markdown = ReadmeCatalogGenerator.BuildMarkdownSection(catalog);
-        var directory = Path.GetDirectoryName(Path.GetFullPath(outputPath));
-        if (!string.IsNullOrEmpty(directory))
+
+        if (!string.IsNullOrWhiteSpace(options.ExportCatalogMarkdownPath))
         {
-            Directory.CreateDirectory(directory);
+            WriteUtf8(
+                options.ExportCatalogMarkdownPath,
+                ReadmeCatalogGenerator.BuildMarkdownSection(catalog, AppLanguage.SimplifiedChinese));
         }
 
-        File.WriteAllText(outputPath, markdown, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        if (!string.IsNullOrWhiteSpace(options.ExportCatalogEnglishMarkdownPath))
+        {
+            WriteUtf8(
+                options.ExportCatalogEnglishMarkdownPath,
+                ReadmeCatalogGenerator.BuildMarkdownSection(catalog, AppLanguage.English));
+        }
     }
 
     public static async Task RunAndExitAsync(MainWindow window, AppLaunchOptions options)
     {
         try
         {
-            if (!string.IsNullOrWhiteSpace(options.ExportCatalogMarkdownPath))
-            {
-                ExportCatalogMarkdown(options.ExportCatalogMarkdownPath);
-            }
+            ExportRequestedCatalogs(options);
 
             var outputDir = Path.GetFullPath(options.CaptureScreenshotsDirectory!);
             Directory.CreateDirectory(outputDir);
 
-            window.ResizeLogical(1180, 780);
+            var pages = SelectPages(options.CapturePageFilter);
+            window.ResizeLogical(1180, 820);
             await Task.Delay(400).ConfigureAwait(true);
 
             foreach (var (theme, suffix, bgColor) in Themes)
@@ -66,7 +71,7 @@ internal static class ScreenshotCaptureRunner
                 window.CaptureRoot.Background = new SolidColorBrush(bgColor);
                 await Task.Delay(180).ConfigureAwait(true);
 
-                foreach (var (pageTag, slug, settleMs) in ShowcasePages)
+                foreach (var (pageTag, slug, settleMs) in pages)
                 {
                     window.NavigateToTag(pageTag, suppressTransition: true);
                     await Task.Delay(settleMs).ConfigureAwait(true);
@@ -91,6 +96,35 @@ internal static class ScreenshotCaptureRunner
         }
     }
 
+    private static (string PageTag, string FileSlug, int SettleDelayMs)[] SelectPages(string? filter)
+    {
+        if (string.IsNullOrWhiteSpace(filter))
+        {
+            return AllShowcasePages;
+        }
+
+        var wanted = filter
+            .Split([',', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var matched = AllShowcasePages
+            .Where(p => wanted.Contains(p.FileSlug) || wanted.Contains(p.PageTag))
+            .ToArray();
+
+        return matched.Length > 0 ? matched : AllShowcasePages;
+    }
+
+    private static void WriteUtf8(string outputPath, string content)
+    {
+        var directory = Path.GetDirectoryName(Path.GetFullPath(outputPath));
+        if (!string.IsNullOrEmpty(directory))
+        {
+            Directory.CreateDirectory(directory);
+        }
+
+        File.WriteAllText(outputPath, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+    }
+
     private static async Task CaptureElementToPngAsync(UIElement element, string outputPath)
     {
         var rtb = new RenderTargetBitmap();
@@ -99,7 +133,6 @@ internal static class ScreenshotCaptureRunner
         var pixelBuffer = await rtb.GetPixelsAsync();
         var pixels = pixelBuffer.ToArray();
 
-        // Composite onto an opaque alpha channel since CaptureRoot supplies a solid theme backdrop.
         for (var i = 3; i < pixels.Length; i += 4)
         {
             pixels[i] = 255;

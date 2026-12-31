@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 
 namespace Win11EasyConfig.Core.Tweaks;
@@ -65,7 +66,10 @@ public sealed class CommandTweak : TweakBase
 
             if (SuccessMarker is not null && !result.Contains(SuccessMarker))
             {
-                return TweakApplyResult.Fail(FailureMessage ?? "命令执行未返回成功标志。");
+                var failure = CoreLocalization.TryGet($"tweak.{Id}.fail")
+                    ?? FailureMessage
+                    ?? CoreLocalization.Get("error.commandFailed");
+                return TweakApplyResult.Fail(failure);
             }
 
             return TweakApplyResult.Ok();

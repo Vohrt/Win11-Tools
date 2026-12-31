@@ -1,13 +1,16 @@
 using System.Runtime.Versioning;
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 
 namespace Win11EasyConfig.Core.Features;
 
 public sealed record EdgeComponentState(string Name, string? Version, bool Installed, bool IsEnterprise = false)
 {
     public string DisplayStatus => !Installed
-        ? "未安装"
-        : IsEnterprise ? $"{Version}（企业版）" : $"已安装版本：{Version}";
+        ? CoreLocalization.Get("edge.status.notInstalled")
+        : IsEnterprise
+            ? CoreLocalization.Format("edge.status.enterprise", Version ?? "-")
+            : CoreLocalization.Format("edge.status.installed", Version ?? "-");
 }
 
 public sealed record EdgeOverview(
@@ -25,12 +28,26 @@ public enum EdgeChannel { Stable, Beta, Dev, Canary }
 /// A reversible Edge Group Policy toggle stored under HKLM\SOFTWARE\Policies\Microsoft\Edge.
 /// Positive semantics: enabled removes the restricting policy; disabled writes <see cref="OffValue"/>.
 /// </summary>
-public sealed record EdgePolicyItem(
+public sealed class EdgePolicyItem(
     string Id,
     string Title,
     string Description,
     string ValueName,
-    int OffValue);
+    int OffValue)
+{
+    private readonly string _defaultTitle = Title;
+    private readonly string _defaultDescription = Description;
+
+    public string Id { get; } = Id;
+
+    public string Title => CoreLocalization.TryGet($"edge.{Id}.title") ?? _defaultTitle;
+
+    public string Description => CoreLocalization.TryGet($"edge.{Id}.desc") ?? _defaultDescription;
+
+    public string ValueName { get; } = ValueName;
+
+    public int OffValue { get; } = OffValue;
+}
 
 /// <summary>
 /// Edge and WebView2 management. Install/upgrade downloads the official installers;
@@ -105,9 +122,9 @@ public sealed class EdgeService(IRegistryService registry, ICommandRunner runner
             Beta: DetectChannel("Beta", @"Microsoft Edge Beta", "{EE5F1C18-EF37-3048-894A-2F363967691D}"),
             Dev: DetectChannel("Dev", @"Microsoft Edge Dev", "{D2B0A5B7-2117-36FF-8FBB-95978645C45C}"),
             Canary: DetectCanary(),
-            GlobalWebView2: DetectVersion("全局 WebView2",
+            GlobalWebView2: DetectVersion(CoreLocalization.Get("edge.channel.globalWebView2"),
                 $@"{Wow6432Uninstall}\Microsoft EdgeWebView", "Version"),
-            UserWebView2: DetectVersion("当前用户 WebView2",
+            UserWebView2: DetectVersion(CoreLocalization.Get("edge.channel.userWebView2"),
                 @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft EdgeWebView", "Version"),
             StartupBoostEnabled: registry.GetInt(EdgePolicyKey, "StartupBoostEnabled") != 0);
     }
@@ -221,10 +238,11 @@ public sealed class EdgeService(IRegistryService registry, ICommandRunner runner
 
     private EdgeComponentState DetectStable()
     {
+        var stableLabel = CoreLocalization.Get("edge.channel.stable");
         var version = registry.GetString($@"{Wow6432Uninstall}\Microsoft Edge", "Version");
         if (version is not null)
         {
-            return new EdgeComponentState("正式版（Stable）", version, true);
+            return new EdgeComponentState(stableLabel, version, true);
         }
 
         foreach (var (key, name) in new (string, string)[]
@@ -237,19 +255,19 @@ public sealed class EdgeService(IRegistryService registry, ICommandRunner runner
             var enterprise = registry.GetString(key, name);
             if (enterprise is not null)
             {
-                return new EdgeComponentState("正式版（Stable）", enterprise, true, IsEnterprise: true);
+                return new EdgeComponentState(stableLabel, enterprise, true, IsEnterprise: true);
             }
         }
 
-        return new EdgeComponentState("正式版（Stable）", null, false);
+        return new EdgeComponentState(stableLabel, null, false);
     }
 
     private EdgeComponentState DetectChannel(string label, string uninstallName, string enterpriseGuid)
     {
         var display = label switch
         {
-            "Beta" => "测试版（Beta）",
-            "Dev" => "开发版（Dev）",
+            "Beta" => CoreLocalization.Get("edge.channel.beta"),
+            "Dev" => CoreLocalization.Get("edge.channel.dev"),
             _ => label
         };
 
@@ -269,7 +287,7 @@ public sealed class EdgeService(IRegistryService registry, ICommandRunner runner
     {
         var version = registry.GetString(
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge SxS", "Version");
-        return new EdgeComponentState("金丝雀版（Canary）", version, version is not null);
+        return new EdgeComponentState(CoreLocalization.Get("edge.channel.canary"), version, version is not null);
     }
 
     private EdgeComponentState DetectVersion(string label, string key, string valueName)

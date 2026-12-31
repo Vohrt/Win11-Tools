@@ -33,7 +33,7 @@
         <!-- Sticky header with folded options dropdown -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,0,0,8">
             <StackPanel Grid.Column="0">
-                <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="应用商店" />
+                <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind L('Apps.Title')}" />
                 <TextBlock
                     Margin="0,4,0,0"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -44,31 +44,32 @@
 
             <StackPanel Grid.Column="1" VerticalAlignment="Top" Orientation="Horizontal" Spacing="8">
                 <muxc:DropDownButton
-                    Content="选项"
+                    Content="{x:Bind L('Apps.OptionsButton')}"
                     Visibility="{x:Bind ViewModel.IsCurrentUserScope, Mode=OneWay}">
                     <muxc:DropDownButton.Flyout>
                         <Flyout Placement="BottomEdgeAlignedRight">
-                            <StackPanel Width="260" Spacing="8">
+                            <StackPanel Width="280" Spacing="8">
                                 <TextBlock
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Text="安装与卸载偏好（仅当前会话内存生效）" />
+                                    TextWrapping="Wrap"
+                                    Text="{x:Bind L('Apps.OptionsHeader')}" />
                                 <CheckBox
-                                    Content="使用 WinGet 安装应用"
+                                    Content="{x:Bind L('Apps.Option.UseWinGet')}"
                                     IsChecked="{x:Bind ViewModel.UseWinGet, Mode=TwoWay}"
                                     Visibility="{x:Bind ViewModel.IsCuratedView, Mode=OneWay}" />
                                 <CheckBox
-                                    Content="卸载时同步移除系统预配置包"
+                                    Content="{x:Bind L('Apps.Option.AlsoDeprovision')}"
                                     IsChecked="{x:Bind ViewModel.AlsoRemoveProvisioned, Mode=TwoWay}" />
                                 <CheckBox
-                                    Content="单项卸载前弹出确认提示"
+                                    Content="{x:Bind L('Apps.Option.AskBefore')}"
                                     IsChecked="{x:Bind ViewModel.AskBeforeUninstall, Mode=TwoWay}" />
                             </StackPanel>
                         </Flyout>
                     </muxc:DropDownButton.Flyout>
                 </muxc:DropDownButton>
 
-                <Button Command="{x:Bind ViewModel.RefreshCommand}" Content="刷新状态" />
+                <Button Command="{x:Bind ViewModel.RefreshCommand}" Content="{x:Bind L('Apps.Refresh')}" />
             </StackPanel>
         </Grid>
 
@@ -89,8 +90,8 @@
                         MinWidth="172"
                         SelectedIndex="0"
                         SelectionChanged="OnScopeSelectionChanged">
-                        <x:String>当前用户应用管理</x:String>
-                        <x:String>系统预装应用卸载</x:String>
+                        <ComboBoxItem Content="{x:Bind L('Apps.Scope.CurrentUser')}" />
+                        <ComboBoxItem Content="{x:Bind L('Apps.Scope.System')}" />
                     </ComboBox>
 
                     <ComboBox
@@ -99,17 +100,17 @@
                         MinWidth="196"
                         SelectedIndex="0"
                         SelectionChanged="OnViewModeSelectionChanged">
-                        <x:String>精选清单（60 项）</x:String>
-                        <x:String>本机全部应用（含 OEM）</x:String>
+                        <ComboBoxItem Content="{x:Bind L('Apps.View.Curated')}" />
+                        <ComboBoxItem Content="{x:Bind L('Apps.View.AllLocal')}" />
                     </ComboBox>
 
                     <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
                         <Button
                             Command="{x:Bind ViewModel.SelectAllVisibleCommand}"
-                            Content="全选可卸载项" />
+                            Content="{x:Bind L('Apps.SelectAll')}" />
                         <Button
                             Command="{x:Bind ViewModel.ClearSelectionCommand}"
-                            Content="取消选择"
+                            Content="{x:Bind L('Apps.ClearSelection')}"
                             Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}" />
                         <Button
                             Style="{StaticResource AccentButtonStyle}"
@@ -123,7 +124,7 @@
                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
                     <TextBox
                         Grid.Column="0"
-                        PlaceholderText="搜索应用名称、功能说明或包名…"
+                        PlaceholderText="{x:Bind L('Apps.SearchPlaceholder')}"
                         Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
                     <ComboBox
@@ -133,7 +134,7 @@
                         SelectedIndex="0"
                         Visibility="{x:Bind ViewModel.IsCuratedView, Mode=OneWay}"
                         SelectionChanged="OnStatusFilterSelectionChanged">
-                        <ComboBoxItem Content="全部状态" />
+                        <ComboBoxItem Content="{x:Bind L('Apps.Filter.All')}" />
                         <ComboBoxItem Content="{x:Bind ViewModel.PresentFilterLabel, Mode=OneWay}" />
                         <ComboBoxItem Content="{x:Bind ViewModel.AbsentFilterLabel, Mode=OneWay}" />
                     </ComboBox>
@@ -250,7 +251,7 @@
                                                 Padding="12,2"
                                                 FontSize="12"
                                                 Command="{x:Bind InstallCommand}"
-                                                Content="安装"
+                                                Content="{x:Bind InstallLabel}"
                                                 IsEnabled="{x:Bind InstallEnabled, Mode=OneWay}"
                                                 Visibility="{x:Bind ShowInstall, Mode=OneWay}" />
                                             <Button
@@ -270,7 +271,7 @@
                                             Padding="0"
                                             IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
                                             Visibility="{x:Bind CanSelect, Mode=OneWay}"
-                                            ToolTipService.ToolTip="勾选以批量卸载或移除" />
+                                            ToolTipService.ToolTip="{x:Bind SelectTooltip}" />
                                         <muxc:ProgressRing
                                             Width="18"
                                             Height="18"
@@ -289,7 +290,7 @@
                 VerticalAlignment="Center"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Style="{StaticResource BodyTextBlockStyle}"
-                Text="没有匹配当前筛选条件的应用。"
+                Text="{x:Bind L('Apps.EmptyResult')}"
                 Visibility="{x:Bind ViewModel.IsEmptyResult, Mode=OneWay}" />
         </Grid>
     </Grid>

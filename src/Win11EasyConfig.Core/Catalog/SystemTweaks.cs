@@ -1,4 +1,5 @@
 using Win11EasyConfig.Core.Abstractions;
+using Win11EasyConfig.Core.Localization;
 using Win11EasyConfig.Core.Models;
 using Win11EasyConfig.Core.Services;
 using Win11EasyConfig.Core.Settings;
@@ -33,7 +34,8 @@ internal static class SystemTweaks
         WindowsInfoService windowsInfo)
     {
         var rawDisplayVersion = windowsInfo.GetVersion().DisplayVersion;
-        var displayVersion = string.IsNullOrWhiteSpace(rawDisplayVersion) ? "当前版本" : rawDisplayVersion;
+        var hasDisplayVersion = !string.IsNullOrWhiteSpace(rawDisplayVersion);
+        var displayVersion = hasDisplayVersion ? rawDisplayVersion : "24H2";
 
         // ---- Windows Update & Drivers ----
         yield return factory.Custom(
@@ -86,7 +88,10 @@ internal static class SystemTweaks
                 RegistryWrite.String(WindowsUpdatePolicyKey, "TargetReleaseVersionInfo", displayVersion)
             ],
             description: "关闭后将把功能更新锁定在当前版本（例如阻止 23H2 自动升级到 24H2），仍可正常接收当前版本的安全补丁。",
-            groupName: GroupUpdate);
+            groupName: GroupUpdate,
+            titleResolver: () => CoreLocalization.Format(
+                "tweak.privacy.blockFeatureUpdate.title",
+                hasDisplayVersion ? rawDisplayVersion : CoreLocalization.Get("common.currentVersion")));
 
         yield return factory.Custom(
             "system.wuDrivers",

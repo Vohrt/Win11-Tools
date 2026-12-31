@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Win11EasyConfig.App.Services;
 using Win11EasyConfig.App.ViewModels;
 
 namespace Win11EasyConfig.App.Views;
@@ -15,6 +16,8 @@ public sealed partial class EdgePage : Page
 
     public EdgeViewModel ViewModel { get; }
 
+    public string L(string key) => AppLocalization.Get(key);
+
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
@@ -24,10 +27,9 @@ public sealed partial class EdgePage : Page
     private async void OnDisableAutoUpdateClick(object sender, RoutedEventArgs e)
     {
         var confirmed = await ConfirmAsync(
-            "确认禁止 Edge 自动更新",
-            "此操作将强制结束并删除 Edge 更新服务、相关计划任务以及 EdgeUpdate / EdgeCore 目录。\n\n" +
-            "该操作不可直接撤销，后续如需恢复自动更新需要重新安装 Edge。确定继续吗？",
-            "继续禁用");
+            AppLocalization.Get("Edge.Dialog.DisableUpdateTitle"),
+            AppLocalization.Get("Edge.Dialog.DisableUpdateBody"),
+            AppLocalization.Get("Edge.Dialog.DisableUpdatePrimary"));
 
         if (confirmed)
         {
@@ -38,9 +40,9 @@ public sealed partial class EdgePage : Page
     private async void OnUninstallGlobalWebView2Click(object sender, RoutedEventArgs e)
     {
         var confirmed = await ConfirmAsync(
-            "确认卸载全局 WebView2",
-            "卸载全局 WebView2 运行时后，Windows 小组件及依赖 WebView2 的第三方应用可能无法正常工作（可随时在本页重新安装）。确定卸载吗？",
-            "确定卸载");
+            AppLocalization.Get("Edge.Dialog.UninstallWv2Title"),
+            AppLocalization.Get("Edge.Dialog.UninstallWv2Body"),
+            AppLocalization.Get("Edge.Dialog.UninstallWv2Primary"));
 
         if (confirmed)
         {
@@ -55,7 +57,7 @@ public sealed partial class EdgePage : Page
             Title = title,
             Content = content,
             PrimaryButtonText = primaryButtonText,
-            CloseButtonText = "取消",
+            CloseButtonText = AppLocalization.Get("Dialog.Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };

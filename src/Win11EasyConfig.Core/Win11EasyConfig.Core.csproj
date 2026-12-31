@@ -5,6 +5,7 @@
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <RootNamespace>Win11EasyConfig.Core</RootNamespace>
     <AssemblyName>Win11EasyConfig.Core</AssemblyName>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
   </PropertyGroup>
 
   <ItemGroup>
